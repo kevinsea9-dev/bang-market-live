@@ -2576,5 +2576,18 @@
   ],
   "cut": 83,
   "note": "30/11: 🆕 VÙNG ĐẦU TIÊN theo lệnh Tom — IPO 19/11 giá $83, đỉnh ngày IPO $115,10; đáy capitulation $73,85 (25/11); đóng 27/11 $91,88 (lấy lại giá IPO); 30/11 ~$102,29 (+11,3%), cao $103,75 — momentum mạnh. Vào $88–96 = retest kệ breakout (đóng 27/11 $91,88 + đáy phiên 30/11 $95,66); giá hiện TRÊN vùng — chờ retest, không đuổi. Chốt $111 (mở cửa ngày IPO $111,50) → $115 (đỉnh IPO $115,10). Cắt ĐÓNG <$83 (mất mốc IPO → nguy cơ về đáy $73,85). R tại $92 ~2,1R. ⚠️ Mở khóa đợt 1 ngày 15/12. 🔴 mốc canh/tham chiếu."
+ },
+ "UNH": {
+  "book": "Sổ 1",
+  "entry": [
+   335,
+   350
+  ],
+  "targets": [
+   370,
+   386
+  ],
+  "cut": 325,
+  "note": "30/11: 🆕 VẼ VÙNG ĐẦU TIÊN theo lệnh Tom. SỰ KIỆN: CMS đề xuất quy định CRUSH (CMS-6098-P, công bố 16/11) — kiểm toán RADV Medicare Advantage áp ngoại suy ngược từ năm thanh toán 2018, CMS ước thu hồi ~$9 tỷ/năm toàn ngành; UNH rơi 3 phiên −5,4% (17/11) · −10,2% (18/11) · −5,6% (19/11), từ đóng 16/11 $412,02 xuống đáy capitulation $319,13 (23/11), volume xả 17–20 triệu cp/phiên (TB ~6 triệu). Quy định còn là DỰ THẢO — hạn góp ý 19/1/2027, chưa phải luật. HỒI: đóng 23/11 $336,08 → 27/11 $351,41 → 30/11 ~$352,96, bậc thang đi lên trên đáy. VÙNG Sổ 1: Vào $335–350 (retest kệ hồi phục) · Chốt $370 (MA200 $370,24) → $386 (MA50 $385,53 + cụm $387 đáy gãy 17/11) · Cắt ĐÓNG <$325 (dưới đáy 19/11 $324,67 — đóng dưới = nền hồi gãy). R tại $342,5 ~1,6R tới chốt 1, ~2,5R tới chốt 2. Giá còn dưới MA20 $378,64 — vùng tham chiếu/canh trong 🔴, không phải tín hiệu vào lệnh. Xe 2x: UNHG (Leverage Shares 2X Long UNH) đã đăng ký hệ thống 30/11."
  }
 }
