@@ -5757,6 +5757,10 @@ LEV_MAP = {"SOXL": "SOXL", "SNXX": "SNDK", "MUU": "MU", "CONL": "COIN",
            "ENTL": "ENTG", "GFSG": "GFS", "MNSX": "MNST", "NFXL": "NFLX",
            "NVOX": "NVO", "QCMU": "QCOM", "USAX": "USAR", "WULX": "WULF",
            "BOEU": "BA",
+           # bổ sung 30/11 (Tom lệnh rà mục ĐÒN BẨY): LLYX = Defiance
+           # Daily Target 2X Long LLY — kiểm chứng Yahoo search 30/11
+           # (tên quỹ khớp + có options giao dịch). LLY chưa có vùng.
+           "LLYX": "LLY",
            # (b) xe MỚI tìm được 11/11 (chưa từng có trong hệ):
            "BEX": "BE", "BEG": "BE", "CATG": "CAT", "SNOU": "SNOW",
            "PANG": "PANW", "CRWG": "CRWV", "CWVX": "CRWV", "CRWU": "CRWV",
@@ -5811,7 +5815,7 @@ COMP_MAP = {
     "COHR": "COHX", "NBIS": "NBIL", "SMCI": "SMCX", "MRVL": "MVLL",
     "AAOI": "AAOX", "MSTR": "MSTX", "BABA": "BABX", "NFLX": "NFXL",
     "GLD": "UGL", "SLV": "AGQ", "BA": "BOEU", "BMNR": "BMNU",
-    "QCOM": "QCMU", "ARM": "ARMG", "APP": "APPX",
+    "QCOM": "QCMU", "ARM": "ARMG", "APP": "APPX", "LLY": "LLYX",
     # bổ sung đêm 4/11 (THỐNG NHẤT TOÀN WEB — Tom lệnh 22:50): mọi xe đã
     # kiểm chứng qua Yahoo search (tên quỹ ghi đúng "2x Long <mã gốc>") +
     # v8 chart (giá + vol TB 5 phiên); vol ghi ở COMP_WARN nếu mỏng.
