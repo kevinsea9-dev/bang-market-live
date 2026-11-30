@@ -12,6 +12,50 @@
    "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 27/11 (MarketBeat 27/11: EPS $0,08, DT $430,43 triệu; Tapeboard ghi $439,0 triệu — chênh nguồn, lấy MarketBeat làm chuẩn; ngày đã xác nhận AMC; biến động kỳ vọng ±12,7% — Flashalpha). Điểm nhìn: Q3 FY2027, mảng bảo mật dữ liệu/AI — xem tăng trưởng doanh thu đăng ký + biên lợi nhuận vận hành. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 30/11: xác minh lại — kỳ vọng EPS $0,08 / DT $430,43 triệu (Zacks/MarketBeat/TipRanks 30/11); biến động kỳ vọng ±13,1% (Flashalpha 30/11); call 14:00 PT.]"
   },
   {
+   "ticker": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.1,
+   "rev_est": "$3.15B",
+   "implied": "±10.7%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat/TipRanks 30/11: EPS non-GAAP $1,10, +44,7% YoY; DT $3,15 tỷ, +52%). Guidance công ty: DT $3,15 tỷ ±5%, EPS non-GAAP $1,10 ±$0,05. Điểm nhìn: chip AI tùy chỉnh + networking cho hyperscaler — guidance quý tới quan trọng hơn số quý này. Tom giữ 2 cp Sổ 2 @ ~$266,50. ⚪ Vùng Sổ 2 cũ đã tạm vô hiệu — chờ dựng nền, chưa có vùng duyệt mới."
+  },
+  {
+   "ticker": "NIO",
+   "name": "NIO Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.03,
+   "rev_est": "$4.94B",
+   "implied": "±11.5%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat 30/11: lỗ $0,03/cp; DT $4,94–4,97 tỷ, +62% YoY). Giao xe Q3: 109.178 xe (+25,4% YoY, trong guidance 108–111k). Call 04:00 PT. Điểm nhìn: biên lãi xe (quý trước 18,5%) + giao xe tháng 11 + guidance Q4 công bố cùng sáng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "OKTA",
+   "name": "Okta, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.93,
+   "rev_est": "$816M",
+   "implied": "±15.2%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat/TipRanks 30/11: EPS $0,93; DT $816 triệu, +10% YoY; Tapeboard ghi $0,95/$834 triệu — lấy MarketBeat làm chuẩn). Điểm nhìn: tăng trưởng doanh thu đăng ký + mảng định danh cho AI agent."
+  },
+  {
+   "ticker": "CRDO",
+   "name": "Credo Technology Group Holding Ltd",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.29,
+   "rev_est": "$531.84M",
+   "implied": "±16.8%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat 30/11: EPS $1,29; DT $531,84 triệu, +98% YoY). Điểm nhìn: cáp AEC + quang học cho trung tâm dữ liệu AI; rủi ro tập trung khách hàng lớn. ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — chưa có vùng duyệt mới, chỉ theo dõi kết quả."
+  },
+  {
    "ticker": "TCOM",
    "name": "Trip.com Group Limited",
    "date": "2026-12-01",
