@@ -6304,11 +6304,13 @@ def _unified_veh(t, prices, zones):
 
 
 def _zone_pills(t, zones):
-    """Dải highlight 4 ô màu kiểu mục Cổ tức (Tom lệnh 30/11/2026 cho
-    sec-daytrade): 🎯 Vùng mua (xanh lá) · 🔴 Bán (đỏ) · 🏁 Target
-    (vàng) · ⛔ Cắt (cam) — mỗi ô 1 span nền màu riêng để mắt quét
-    nhanh từng thành phần, số lấy đúng zones.json như zchip. Mã
-    không có entry (watch-only) -> '' (zchip đã khai rõ)."""
+    """Dải highlight 4 ô màu kiểu mục Cổ tức (Tom lệnh 30/11/2026 —
+    đầu ngày cho sec-daytrade, nhắc lại cùng ngày mở rộng MỌI mục
+    khối mã vì daytrade + swing cứ thiếu hoài): 🎯 Vùng mua (xanh
+    lá) · 🔴 Bán (đỏ) · 🏁 Target (vàng) · ⛔ Cắt (cam) — mỗi ô 1
+    span nền màu riêng để mắt quét nhanh từng thành phần, số lấy
+    đúng zones.json như zchip. Mã không có entry (watch-only)
+    -> '' (zchip đã khai rõ)."""
     z = zones.get(t)
     if not z or not z.get("entry"):
         return ""
@@ -6343,8 +6345,8 @@ def render_unified_block(t, prices, zones, note_html="", extra_top="",
     """RENDERER CHUNG DUY NHẤT cho khối mã (mẫu sec-special 4 phần).
     Generator nào sinh khối mã cũng phải qua hàm này; khối do writer
     ngoài ghi tay sẽ bị normalize_unified_blocks ép về cùng mẫu.
-    pills=True (chỉ sec-daytrade, lệnh Tom 30/11): chèn dải highlight
-    4 ô màu _zone_pills ngay dưới header, giống mục Cổ tức."""
+    pills=True (lệnh Tom 30/11): chèn dải highlight 4 ô màu
+    _zone_pills ngay dưới header, giống mục Cổ tức."""
     hdr = _unified_header(t, prices, zones)
     if not hdr:
         return ""
@@ -6447,9 +6449,9 @@ def _unified_rebuild(full, t, prices, zones, pills=False):
         if ne is None:
             break
         inner = inner[:nm.start()] + inner[ne:]
-    # (b3) gỡ MỌI dải .zonepills sẵn có (lệnh Tom 30/11, chỉ
-    # sec-daytrade): dải được sinh lại ở cuối hàm khi pills=True nên
-    # gỡ sạch bản cũ là an toàn và giữ rebuild IDEMPOTENT như (b2).
+    # (b3) gỡ MỌI dải .zonepills sẵn có (lệnh Tom 30/11): dải được
+    # sinh lại ở cuối hàm khi pills=True nên gỡ sạch bản cũ là an
+    # toàn và giữ rebuild IDEMPOTENT như (b2).
     while True:
         pm2 = re.search(r'<div class="zonepills[^>]*>', inner)
         if not pm2:
@@ -6622,7 +6624,7 @@ def normalize_unified_blocks(h, prices):
                             return new
                     return full
                 new = _unified_rebuild(full, t, prices, zones,
-                                        pills=(sec == "sec-daytrade"))
+                                        pills=True)
                 if new != full:
                     n[0] += 1
                 return new
