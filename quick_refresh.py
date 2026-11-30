@@ -244,7 +244,19 @@ def discover_tickers(h):
     """Tự quét TẤT CẢ mã trong các bảng của board — board thêm mã nào, script theo mã đó.
     Fix 14/10: trước đây chỉ 15 mã cố định nên các mã hunt (PCVX, RCL...) nằm lì."""
     found = re.findall(r"<tr><td><b>([A-Z]{2,5})</b></td>", h)
-    return sorted(set(found) | set(ZONES.keys()))
+    out = set(found) | set(ZONES.keys())
+    # 30/11/2026 (lệnh Tom 10:51 PT): cộng vũ trụ WATCH-ONLY watch_extra.json
+    # để lượt refresh cũng fetch giá cho ~120 mã giám sát mở rộng -> chúng vào
+    # prices_cache + all_px (quét capitulation/đảo chiều/khẩn + radar đỏ ≥3%).
+    # Mã watch-only KHÔNG có vùng trong ZONES -> không sinh tín hiệu vùng.
+    try:
+        _we = json.load(open(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "watch_extra.json")))
+        _we_t = _we.get("tickers", []) if isinstance(_we, dict) else _we
+        out |= {x for x in _we_t if isinstance(x, str) and x}
+    except Exception:
+        pass
+    return sorted(out)
 
 
 def update_tables(h, prices):
