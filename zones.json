@@ -78,16 +78,16 @@
  },
  "COHR": {
   "book": "Sổ 3",
-  "cut": 200,
+  "cut": 218,
   "entry": [
-   203,
-   212
+   225,
+   242
   ],
   "targets": [
-   228,
-   240
+   290,
+   332
   ],
-  "note": "VẼ LẠI 30/10: vùng cũ $240–255/cắt $228 BROKEN 30/10 (đóng ~$206, −13%). Nền mới: kệ $203–208 test 3 lần (22/10 đáy $204,38 · 23/10 $203,55 · 30/10 $203,87), đóng giữ trên kệ cả 3 lần. Chế độ 🔴: chỉ là MỐC CANH/THAM CHIẾU, không phải tín hiệu vào lệnh."
+  "note": "30/11: 🔁 VẼ LẠI SAU BREAKOUT (lệnh Tom) — 30/11 $244,30 (+9,2% lúc 11:06, cao $247,36, đáy $230,42) VƯỢT chốt 2 $240. Vùng cũ $203–212 + chốt $228→$240 ĐÃ HOÀN THÀNH. Vùng mới Sổ 3 = RETEST KỆ $225–242 (cụm chốt cũ $228–240 + đáy phiên $230,42); chốt $290 (đo đà nền $175–225) → $332 (cụm đỉnh 60 phiên $332–341); cắt ĐÓNG <$218. COHR biến động rất mạnh — size Sổ 3 như thường lệ. | VẼ LẠI 30/10: vùng cũ $240–255/cắt $228 BROKEN 30/10 (đóng ~$206, −13%). Nền mới: kệ $203–208 test 3 lần (22/10 đáy $204,38 · 23/10 $203,55 · 30/10 $203,87), đóng giữ trên kệ cả 3 lần. Chế độ 🔴: chỉ là MỐC CANH/THAM CHIẾU, không phải tín hiệu vào lệnh."
  },
  "CRDO": {
   "book": "Sổ 2",
@@ -769,7 +769,7 @@
    590
   ],
   "cut": 490,
-  "note": "Uptrend (+5.4% vs MA50), sát đỉnh 52w $543; earnings 28/10"
+  "note": "30/11: 🔴 BREAKDOWN — thủng cắt $490 TRONG PHIÊN (đáy $486,26, $488,92 lúc 11:06 PT, −0,8%); vùng $505–525 VÔ HIỆU. Đóng hôm nay dưới $490 = gãy cắt chính thức (xét ở phán quyết đóng 13:00). KHÔNG vẽ vùng mới khi chưa có nền — CHỜ DỰNG NỀN, mốc canh $477–481 (đáy 25/11 $477,39 · đáy 20/11 $481,03). MA20 $513,62 ở xa phía trên. | Uptrend (+5.4% vs MA50), sát đỉnh 52w $543; earnings 28/10"
  },
  "QCOM": {
   "book": "Sổ 2",
@@ -2050,15 +2050,15 @@
  "PANW": {
   "book": "Sổ 2",
   "entry": [
-   310,
-   325
+   375,
+   395
   ],
   "targets": [
-   365,
-   390
+   432,
+   455
   ],
-  "cut": 300,
-  "note": "AI36 L10 — Iggy vẽ 09/11 chờ Tom duyệt. Bảo mật nền tảng cho AI agent (platformization). Đáy kép $312-314 (phiên 05-06/11), trên MA200 $274. Chốt 1 $365 gần MA50 $369; chốt 2 $390 = đỉnh sóng tháng 10. Chế độ 🔴: mốc canh/tham chiếu."
+  "cut": 365,
+  "note": "30/11: 🔁 VẼ LẠI SAU BREAKOUT (lệnh Tom) — đóng 27/11 $366,76 chạm chốt 1 $365; 30/11 bay $409,13 (+11,6% lúc 11:06, cao $411,85, đáy phiên $378,01 giữ trên kệ). Vùng cũ $310–325 + chốt $365→$390 ĐÃ HOÀN THÀNH. Vùng mới Sổ 2 = RETEST KỆ $375–395 (đáy phiên 30/11 $378 + mốc chốt 2 cũ $390); chốt $432 (đỉnh 6 tháng $432,33) → $455 (đo đà nền); cắt ĐÓNG <$365 (dưới kệ — breakout hỏng). R tại ~$385: rủi ro $20 / ăn $47 → ~2,3R. Mã tăng mạnh nhất S&P hôm nay, chưa rõ catalyst. | AI36 L10 — Iggy vẽ 09/11 chờ Tom duyệt. Bảo mật nền tảng cho AI agent (platformization). Đáy kép $312-314 (phiên 05-06/11), trên MA200 $274. Chốt 1 $365 gần MA50 $369; chốt 2 $390 = đỉnh sóng tháng 10. Chế độ 🔴: mốc canh/tham chiếu."
  },
  "DOCN": {
   "book": "Sổ 3",
