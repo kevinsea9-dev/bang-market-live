@@ -5,11 +5,18 @@
    "name": "Rubrik, Inc.",
    "date": "2026-11-30",
    "when": "T2 30/11 AMC",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": 0.08,
    "rev_est": "$430.43M",
    "implied": "±13.1%",
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 27/11 (MarketBeat 27/11: EPS $0,08, DT $430,43 triệu; Tapeboard ghi $439,0 triệu — chênh nguồn, lấy MarketBeat làm chuẩn; ngày đã xác nhận AMC; biến động kỳ vọng ±12,7% — Flashalpha). Điểm nhìn: Q3 FY2027, mảng bảo mật dữ liệu/AI — xem tăng trưởng doanh thu đăng ký + biên lợi nhuận vận hành. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 30/11: xác minh lại — kỳ vọng EPS $0,08 / DT $430,43 triệu (Zacks/MarketBeat/TipRanks 30/11); biến động kỳ vọng ±13,1% (Flashalpha 30/11); call 14:00 PT.]"
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 27/11 (MarketBeat 27/11: EPS $0,08, DT $430,43 triệu; Tapeboard ghi $439,0 triệu — chênh nguồn, lấy MarketBeat làm chuẩn; ngày đã xác nhận AMC; biến động kỳ vọng ±12,7% — Flashalpha). Điểm nhìn: Q3 FY2027, mảng bảo mật dữ liệu/AI — xem tăng trưởng doanh thu đăng ký + biên lợi nhuận vận hành. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 30/11: xác minh lại — kỳ vọng EPS $0,08 / DT $430,43 triệu (Zacks/MarketBeat/TipRanks 30/11); biến động kỳ vọng ±13,1% (Flashalpha 30/11); call 14:00 PT.] [13:37 PT 30/11: ĐÃ RA SỐ — EPS non-GAAP $0,27 vs kỳ vọng $0,08; DT $461,5 triệu vs $430,43 triệu; ARR đăng ký $1,78 tỷ +32% YoY, net new ARR +25%; FCF $96 triệu. Nâng guidance cả năm. Đóng phiên $116,73 (+3,40%), AH $106,50 (-8,76%, Finnhub 13:24 PT, thanh khoản mỏng) — call 14:00 PT chưa diễn ra. ⚪ Chưa có vùng duyệt.]",
+   "eps_act": 0.27,
+   "rev_act": "$461.5M",
+   "verdict": "BEAT",
+   "guidance": "Nâng cả năm FY27: DT $1.732–1.734 tỷ (từ $1.685–1.693 tỷ), EPS non-GAAP $0,70–0,72 (từ $0,47–0,53), ARR $1.900–1.904 tỷ; Q4: DT $456–458 triệu, EPS $0,07–0,09.",
+   "reaction_pct": "-8,76% AH (thanh khoản mỏng)",
+   "price_after": 106.5,
+   "essence": "Vượt cả EPS (+$0,19) lẫn doanh thu (+7%), ARR đăng ký $1,78 tỷ +32% YoY, FCF $96 triệu — nhưng cổ phiếu vẫn rớt AH kiểu sell-the-news, lặp lại đúng kịch bản kỳ Q2 (beat-and-raise rồi -13%)."
   },
   {
    "ticker": "MRVL",
@@ -21,17 +28,6 @@
    "rev_est": "$3.15B",
    "implied": "±10.7%",
    "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat/TipRanks 30/11: EPS non-GAAP $1,10, +44,7% YoY; DT $3,15 tỷ, +52%). Guidance công ty: DT $3,15 tỷ ±5%, EPS non-GAAP $1,10 ±$0,05. Điểm nhìn: chip AI tùy chỉnh + networking cho hyperscaler — guidance quý tới quan trọng hơn số quý này. Tom giữ 2 cp Sổ 2 @ ~$266,50. ⚪ Vùng Sổ 2 cũ đã tạm vô hiệu — chờ dựng nền, chưa có vùng duyệt mới."
-  },
-  {
-   "ticker": "NIO",
-   "name": "NIO Inc.",
-   "date": "2026-12-01",
-   "when": "T3 01/12 BMO",
-   "status": "PENDING",
-   "eps_est": -0.03,
-   "rev_est": "$4.94B",
-   "implied": "±11.5%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat 30/11: lỗ $0,03/cp; DT $4,94–4,97 tỷ, +62% YoY). Giao xe Q3: 109.178 xe (+25,4% YoY, trong guidance 108–111k). Call 04:00 PT. Điểm nhìn: biên lãi xe (quý trước 18,5%) + giao xe tháng 11 + guidance Q4 công bố cùng sáng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
   },
   {
    "ticker": "OKTA",
@@ -76,6 +72,39 @@
    "rev_est": "$1.19B",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — DỜI LỊCH: công ty xác nhận báo cáo 01/12 (StockDecider 19/11: ngày đổi từ 19/11 → 01/12; MarketBeat: 01/12 Confirmed). Điểm nhìn: khối lượng xe salvage + giá đấu giá. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "NTAP",
+   "name": "NetApp, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "PENDING",
+   "eps_est": 2.61,
+   "rev_est": "$2.11B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat/Zacks 30/11: EPS $2,61, +27% YoY; DT $2,11 tỷ, +24% YoY). Điểm nhìn: mảng lưu trữ all-flash + nhu cầu AI/hyperscaler; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "MDB",
+   "name": "MongoDB, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.61,
+   "rev_est": "$762.47M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat 30/11: EPS $1,61; DT $762,47 triệu). Điểm nhìn: Atlas + AI (vector search) — tăng trưởng doanh thu đăng ký là số quyết định; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "NIO",
+   "name": "NIO Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.03,
+   "rev_est": "$4.94B",
+   "implied": "±11.5%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat 30/11: lỗ $0,03/cp; DT $4,94–4,97 tỷ, +62% YoY). Giao xe Q3: 109.178 xe (+25,4% YoY, trong guidance 108–111k). Call 04:00 PT. Điểm nhìn: biên lãi xe (quý trước 18,5%) + giao xe tháng 11 + guidance Q4 công bố cùng sáng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
   },
   {
    "ticker": "BRC",
