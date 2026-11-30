@@ -2763,7 +2763,8 @@ def _day_block(t, prices, zones, notes, binary):
     for ln in notes.get(t, []):
         note_parts.append(ln if ln.startswith("·") else "· " + ln)
     blk = render_unified_block(t, prices, zones,
-                               note_html="<br>\n".join(note_parts))
+                               note_html="<br>\n".join(note_parts),
+                               pills=True)
     if blk:
         return blk
     # Fallback không giá (caller đã lọc t in prices — gần như không xảy ra)
@@ -6302,11 +6303,48 @@ def _unified_veh(t, prices, zones):
     return ""
 
 
+def _zone_pills(t, zones):
+    """Dải highlight 4 ô màu kiểu mục Cổ tức (Tom lệnh 30/11/2026 cho
+    sec-daytrade): 🎯 Vùng mua (xanh lá) · 🔴 Bán (đỏ) · 🏁 Target
+    (vàng) · ⛔ Cắt (cam) — mỗi ô 1 span nền màu riêng để mắt quét
+    nhanh từng thành phần, số lấy đúng zones.json như zchip. Mã
+    không có entry (watch-only) -> '' (zchip đã khai rõ)."""
+    z = zones.get(t)
+    if not z or not z.get("entry"):
+        return ""
+    lo, hi = z["entry"]
+    _P = "padding:0 5px;border-radius:4px;font-weight:700"
+    parts = [f'<span style="background:rgba(34,197,94,.28);'
+             f'color:#bbf7d0;{_P}">🎯 Vùng mua '
+             f'{_lt_money(lo)}–{_lt_money(hi)}</span>']
+    tg = z.get("targets") or []
+    if tg:
+        parts.append(f'<span style="background:rgba(239,68,68,.28);'
+                     f'color:#fecaca;{_P}">🔴 Bán '
+                     f'{_lt_money(tg[0])}</span>')
+    if len(tg) >= 2:
+        parts.append(f'<span style="background:rgba(245,197,66,.30);'
+                     f'color:#fde68a;{_P}">🏁 Target '
+                     f'{_lt_money(tg[0])}→{_lt_money(tg[1])}</span>')
+    elif len(tg) == 1:
+        parts.append(f'<span style="background:rgba(245,197,66,.30);'
+                     f'color:#fde68a;{_P}">🏁 Target '
+                     f'{_lt_money(tg[0])}</span>')
+    if z.get("cut"):
+        parts.append(f'<span style="background:rgba(251,146,60,.28);'
+                     f'color:#fed7aa;{_P}">⛔ Cắt '
+                     f'<{_lt_money(z["cut"])}</span>')
+    return ('<div class="zonepills" style="margin:3px 0 1px;'
+            'line-height:2">' + " · ".join(parts) + "</div>")
+
+
 def render_unified_block(t, prices, zones, note_html="", extra_top="",
-                         alert_attrs='class="alert"'):
+                         alert_attrs='class="alert"', pills=False):
     """RENDERER CHUNG DUY NHẤT cho khối mã (mẫu sec-special 4 phần).
     Generator nào sinh khối mã cũng phải qua hàm này; khối do writer
-    ngoài ghi tay sẽ bị normalize_unified_blocks ép về cùng mẫu."""
+    ngoài ghi tay sẽ bị normalize_unified_blocks ép về cùng mẫu.
+    pills=True (chỉ sec-daytrade, lệnh Tom 30/11): chèn dải highlight
+    4 ô màu _zone_pills ngay dưới header, giống mục Cổ tức."""
     hdr = _unified_header(t, prices, zones)
     if not hdr:
         return ""
@@ -6314,6 +6352,10 @@ def render_unified_block(t, prices, zones, note_html="", extra_top="",
     if extra_top:
         out.append(extra_top)
     out.append(hdr)
+    if pills:
+        _pr = _zone_pills(t, zones)
+        if _pr:
+            out.append(_pr)
     veh = _unified_veh(t, prices, zones)
     if veh:
         out.append(veh)
@@ -6357,7 +6399,7 @@ def _unified_subject(full):
     return None
 
 
-def _unified_rebuild(full, t, prices, zones):
+def _unified_rebuild(full, t, prices, zones, pills=False):
     """Ép 1 alert về mẫu thống nhất: giữ class alert + div phụ đầu khối
     (specpick...) + dòng xe sẵn có + toàn bộ ghi chú; thay header bằng
     zchip chuẩn (giá tươi), thêm dòng xe nếu companion pass bỏ sót,
@@ -6405,6 +6447,17 @@ def _unified_rebuild(full, t, prices, zones):
         if ne is None:
             break
         inner = inner[:nm.start()] + inner[ne:]
+    # (b3) gỡ MỌI dải .zonepills sẵn có (lệnh Tom 30/11, chỉ
+    # sec-daytrade): dải được sinh lại ở cuối hàm khi pills=True nên
+    # gỡ sạch bản cũ là an toàn và giữ rebuild IDEMPOTENT như (b2).
+    while True:
+        pm2 = re.search(r'<div class="zonepills[^>]*>', inner)
+        if not pm2:
+            break
+        pe = _levcomp_balanced_end(inner, pm2.start())
+        if pe is None:
+            break
+        inner = inner[:pm2.start()] + inner[pe:]
     # (c) bỏ header zchip cũ (thay bằng chip chuẩn giá tươi) — đồng
     # thời LƯU giá in trong chip làm mốc dự phòng cho bước (d).
     zm = re.search(r'<div class="zchip[^>]*>', inner)
@@ -6497,7 +6550,10 @@ def _unified_rebuild(full, t, prices, zones):
                    f'chờ giá tươi, chưa gắn trong khối này</div>')
         else:
             veh = '<div class="noveh">↳ Không có xe 2x</div>'
-    out = open_tag + extras + hdr + veh
+    out = open_tag + extras + hdr
+    if pills:
+        out += _zone_pills(t, zones)
+    out += veh
     if inner:
         out += inner
     out += "<br>" + _unified_footer() + "</div>"
@@ -6565,7 +6621,8 @@ def normalize_unified_blocks(h, prices):
                                 n[0] += 1
                             return new
                     return full
-                new = _unified_rebuild(full, t, prices, zones)
+                new = _unified_rebuild(full, t, prices, zones,
+                                        pills=(sec == "sec-daytrade"))
                 if new != full:
                     n[0] += 1
                 return new
