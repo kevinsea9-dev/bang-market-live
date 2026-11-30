@@ -2716,7 +2716,12 @@ DAY_HOT_POOL = ["ANET", "AMZN", "BABA", "MSFT", "CRM", "MELI", "NOW",
                 "UAL", "NKE", "GLD", "SLV", "TNA", "SNDK", "SKHY",
                 "MU", "NVDA", "AVGO", "COHR", "TSLA", "PLTR", "ALAB",
                 "IREN", "FRSH", "HOOD", "QCOM", "AMD", "GOOGL", "SMCI",
-                "TSM", "COIN", "MSTR", "APP", "ARM"]
+                "TSM", "COIN", "MSTR", "APP", "ARM", "SPCX", "ANT"]
+# Mã GHIM CỨNG vào sec-daytrade (Tom lệnh 30/11 — sau vụ dán tay bị lượt
+# dựng lại cuốn mất 3 lần trong 1 ngày): khối của các mã này được dựng
+# TRƯỚC các nhóm BAY/EP/DAP mỗi lượt rebuild, mã nào đã có trong nhóm
+# thì không dựng trùng. Muốn bỏ ghim thì xóa khỏi list này.
+DAY_PINNED = ["TSLA", "SPCX", "SKHY", "ANT"]
 DAY_CORE_KEEP = {"AMD", "ANET", "AMZN", "GOOGL", "AVGO", "NVDA",
                  "COHR", "QCOM"}
 DAY_BINARY = {"MELI": (11, 4), "COHR": (11, 4), "QCOM": (11, 4),
@@ -2887,7 +2892,12 @@ def rebuild_daytrade(h, prices):
                 total += 1
         labels = {"BAY": "🚀 ĐANG BAY", "EP": "🎯 ÉP VÀO VÙNG",
                   "DAP": "🔻 ĐẬP MẠNH / SÁT CẮT"}
-        blocks, cnt = [], 0
+        # Mã ghim cứng (DAY_PINNED): dựng trước, không trùng với nhóm.
+        _have_all = {t for g in groups.values() for _k, t in g}
+        pin_blocks = [_day_block(t, prices, zones, notes, _binary(t))
+                      for t in DAY_PINNED
+                      if t in prices and t not in _have_all]
+        blocks, cnt = list(pin_blocks), len(pin_blocks)
         for g in ("BAY", "EP", "DAP"):
             if not groups[g]:
                 continue
