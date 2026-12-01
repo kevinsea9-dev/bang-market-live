@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "NIO",
-   "name": "NIO Inc.",
-   "date": "2026-12-01",
-   "when": "T3 01/12 BMO",
-   "status": "PENDING",
-   "eps_est": -0.03,
-   "rev_est": "$4.94B",
-   "implied": "±11.5%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat 30/11: lỗ $0,03/cp; DT $4,94–4,97 tỷ, +62% YoY). Giao xe Q3: 109.178 xe (+25,4% YoY, trong guidance 108–111k). Call 04:00 PT. Điểm nhìn: biên lãi xe (quý trước 18,5%) + giao xe tháng 11 + guidance Q4 công bố cùng sáng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
    "ticker": "MRVL",
    "name": "Marvell Technology, Inc.",
    "date": "2026-12-01",
@@ -56,17 +45,6 @@
    "note": "⏳ CHỜ KẾT QUẢ — nạp lượt chốt 05:37 16/11 (Nasdaq ghi 16/11, vốn hóa $27,2B ≥ $20B; call 19:00 ET). Điểm nhìn: đặt phòng/du lịch TQ + biên lợi nhuận; kỳ vọng EPS $1,07 (Nasdaq) — MarketBeat/Zacks ghi $1,23, DT $2,82 tỷ. [13:55 PT 16/11: CHƯA RA SỐ — tới 16:53 ET vẫn chưa có bản tin Q3 trên IR/PR Newswire; call 19:00 ET chưa xác nhận được (MarketBeat ghi call 23/11 — mâu thuẫn chưa rõ); TipRanks ghi 23/11 đã xác nhận — nếu tối nay không ra số thì dời sang 23/11. Đóng 16/11 $44,27 (+1,58%), AH ~$44,28 (+0,02%, thanh khoản mỏng, các nguồn chênh nhau).] ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [15:45 PT 16/11: VẪN CHƯA RA SỐ — MarketBeat vẫn N/A, call 19:00 ET (~15 phút nữa); AH ~$44,03 (Finnhub 16:36 ET), gần như đứng yên.] [17:37 PT 16/11: VẪN CHƯA RA SỐ — sau call 19:00 ET vẫn không có bản tin Q3 trên MarketBeat/Finnhub (EPS vẫn N/A); TipRanks ghi 23/11 đã xác nhận — nhiều khả năng dời sang 23/11. Giữ PENDING, chờ xác nhận sáng mai.] [01:40 PT 17/11: ĐÃ XÁC MINH — 16/11 KHÔNG ra số: MarketBeat EPS/DT vẫn N/A, Finnhub không có giá trị thực, không có bản tin Q3 trên IR/PR Newswire; TipRanks xác nhận ngày mới 23/11 — dời entry sang 23/11 AMC, giữ PENDING.] [13:37 PT 23/11: CHƯA RA SỐ — MarketBeat/Finnhub/arincen 23/11 đều ghi ngày mới 01/12 (chiều); AH $41,10 đứng yên (+0,00%) — dời entry sang 01/12 AMC, kỳ vọng EPS $1,23 (MarketBeat/Zacks; Nasdaq từng ghi $1,07). Call 02/12 07:00 ET.]"
   },
   {
-   "ticker": "CPRT",
-   "name": "Copart, Inc.",
-   "date": "2026-12-01",
-   "when": "T3 01/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.4,
-   "rev_est": "$1.19B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — DỜI LỊCH: công ty xác nhận báo cáo 01/12 (StockDecider 19/11: ngày đổi từ 19/11 → 01/12; MarketBeat: 01/12 Confirmed). Điểm nhìn: khối lượng xe salvage + giá đấu giá. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
    "ticker": "NTAP",
    "name": "NetApp, Inc.",
    "date": "2026-12-01",
@@ -87,6 +65,42 @@
    "rev_est": "$762.47M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat 30/11: EPS $1,61; DT $762,47 triệu). Điểm nhìn: Atlas + AI (vector search) — tăng trưởng doanh thu đăng ký là số quyết định; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "NIO",
+   "name": "NIO Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 BMO",
+   "status": "DONE",
+   "eps_est": -0.03,
+   "rev_est": "$4.94B",
+   "implied": "±11.5%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat 30/11: lỗ $0,03/cp; DT $4,94–4,97 tỷ, +62% YoY). Giao xe Q3: 109.178 xe (+25,4% YoY, trong guidance 108–111k). Call 04:00 PT. Điểm nhìn: biên lãi xe (quý trước 18,5%) + giao xe tháng 11 + guidance Q4 công bố cùng sáng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả. [05:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $0,05 vs kỳ vọng -$0,03 (MarketBeat); DT $5,06 tỷ vs $4,94 tỷ; lỗ ròng GAAP RMB 32,8 triệu (gần hòa vốn) vs 3,48 tỷ cùng kỳ; biên xe 17,2%. Guidance Q4 DT $4,39–4,56 tỷ (-11,7% đến -15,1% YoY), giao xe 101–104k. Premarket $2,74 (-5,19%, Finnhub 08:29 ET).]",
+   "eps_act": 0.05,
+   "rev_act": "$5.06B",
+   "verdict": "BEAT",
+   "guidance": "Q4: doanh thu $4,39–4,56 tỷ (-11,7% đến -15,1% YoY), giao xe 101–104k — thấp hơn hẳn Q3.",
+   "reaction_pct": "-5,19% premarket (thanh khoản mỏng)",
+   "price_after": 2.74,
+   "essence": "Vượt cả EPS lẫn doanh thu (DT +55,8% YoY, lỗ ròng thu hẹp còn RMB 32,8 triệu từ 3,48 tỷ, biên xe 17,2%) — nhưng guidance Q4 giảm 2 con số kéo giá premarket -5,2%."
+  },
+  {
+   "ticker": "CPRT",
+   "name": "Copart, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 BMO",
+   "status": "DONE",
+   "eps_est": 0.4,
+   "rev_est": "$1.19B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — DỜI LỊCH: công ty xác nhận báo cáo 01/12 (StockDecider 19/11: ngày đổi từ 19/11 → 01/12; MarketBeat: 01/12 Confirmed). Điểm nhìn: khối lượng xe salvage + giá đấu giá. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 01/12: SỬA — CPRT báo BMO (Nasdaq time-pre-market; Zacks/MarketBeat xác nhận đã ra số sáng nay), không phải AMC như entry ban đầu. ĐÃ RA SỐ — EPS non-GAAP $0,37 vs kỳ vọng $0,40 (Zacks); DT $1,21 tỷ vs $1,19 tỷ; GAAP EPS $0,35 vs $0,41 cùng kỳ. Premarket $30,62 (-4,16%, Finnhub 08:29 ET).]",
+   "eps_act": 0.37,
+   "rev_act": "$1.21B",
+   "verdict": "MIXED",
+   "guidance": "Bản tin Q1 không đưa guidance mới; lợi nhuận ròng -19% YoY do chi phí mua lại ACV (đóng 16/10) + biên gộp co 6,5%.",
+   "reaction_pct": "-4,16% premarket (thanh khoản mỏng)",
+   "price_after": 30.62,
+   "essence": "EPS hụt ($0,37 vs $0,40 kỳ vọng; lợi nhuận ròng -19% YoY), doanh thu $1,21 tỷ vượt nhẹ (+4,8% YoY) → premarket -4,2%."
   },
   {
    "ticker": "BRC",
