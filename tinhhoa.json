@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "TCOM",
-   "name": "Trip.com Group Limited",
-   "date": "2026-12-01",
-   "when": "T3 01/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.23,
-   "rev_est": "$2.82B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp lượt chốt 05:37 16/11 (Nasdaq ghi 16/11, vốn hóa $27,2B ≥ $20B; call 19:00 ET). Điểm nhìn: đặt phòng/du lịch TQ + biên lợi nhuận; kỳ vọng EPS $1,07 (Nasdaq) — MarketBeat/Zacks ghi $1,23, DT $2,82 tỷ. [13:55 PT 16/11: CHƯA RA SỐ — tới 16:53 ET vẫn chưa có bản tin Q3 trên IR/PR Newswire; call 19:00 ET chưa xác nhận được (MarketBeat ghi call 23/11 — mâu thuẫn chưa rõ); TipRanks ghi 23/11 đã xác nhận — nếu tối nay không ra số thì dời sang 23/11. Đóng 16/11 $44,27 (+1,58%), AH ~$44,28 (+0,02%, thanh khoản mỏng, các nguồn chênh nhau).] ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [15:45 PT 16/11: VẪN CHƯA RA SỐ — MarketBeat vẫn N/A, call 19:00 ET (~15 phút nữa); AH ~$44,03 (Finnhub 16:36 ET), gần như đứng yên.] [17:37 PT 16/11: VẪN CHƯA RA SỐ — sau call 19:00 ET vẫn không có bản tin Q3 trên MarketBeat/Finnhub (EPS vẫn N/A); TipRanks ghi 23/11 đã xác nhận — nhiều khả năng dời sang 23/11. Giữ PENDING, chờ xác nhận sáng mai.] [01:40 PT 17/11: ĐÃ XÁC MINH — 16/11 KHÔNG ra số: MarketBeat EPS/DT vẫn N/A, Finnhub không có giá trị thực, không có bản tin Q3 trên IR/PR Newswire; TipRanks xác nhận ngày mới 23/11 — dời entry sang 23/11 AMC, giữ PENDING.] [13:37 PT 23/11: CHƯA RA SỐ — MarketBeat/Finnhub/arincen 23/11 đều ghi ngày mới 01/12 (chiều); AH $41,10 đứng yên (+0,00%) — dời entry sang 01/12 AMC, kỳ vọng EPS $1,23 (MarketBeat/Zacks; Nasdaq từng ghi $1,07). Call 02/12 07:00 ET.] [13:45 PT 01/12: CHƯA RA SỐ — tới giờ này chưa có bản tin Q3 trên MarketBeat/PR Newswire (EPS vẫn N/A); AH $41,26 (-0,12%, Finnhub 16:21 ET) gần như đứng yên. Call 19:00 ET (16:00 PT) chưa diễn ra — giống mẫu trễ 16/11 và 23/11. Giữ PENDING, Cú Đêm kiểm tra lại.]"
-  },
-  {
    "ticker": "NIO",
    "name": "NIO Inc.",
    "date": "2026-12-01",
@@ -20,13 +9,13 @@
    "eps_est": -0.03,
    "rev_est": "$4.94B",
    "implied": "±11.5%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat 30/11: lỗ $0,03/cp; DT $4,94–4,97 tỷ, +62% YoY). Giao xe Q3: 109.178 xe (+25,4% YoY, trong guidance 108–111k). Call 04:00 PT. Điểm nhìn: biên lãi xe (quý trước 18,5%) + giao xe tháng 11 + guidance Q4 công bố cùng sáng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả. [05:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $0,05 vs kỳ vọng -$0,03 (MarketBeat); DT $5,06 tỷ vs $4,94 tỷ; lỗ ròng GAAP RMB 32,8 triệu (gần hòa vốn) vs 3,48 tỷ cùng kỳ; biên xe 17,2%. Guidance Q4 DT $4,39–4,56 tỷ (-11,7% đến -15,1% YoY), giao xe 101–104k. Premarket $2,74 (-5,19%, Finnhub 08:29 ET).]",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat 30/11: lỗ $0,03/cp; DT $4,94–4,97 tỷ, +62% YoY). Giao xe Q3: 109.178 xe (+25,4% YoY, trong guidance 108–111k). Call 04:00 PT. Điểm nhìn: biên lãi xe (quý trước 18,5%) + giao xe tháng 11 + guidance Q4 công bố cùng sáng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả. [05:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $0,05 vs kỳ vọng -$0,03 (MarketBeat); DT $5,06 tỷ vs $4,94 tỷ; lỗ ròng GAAP RMB 32,8 triệu (gần hòa vốn) vs 3,48 tỷ cùng kỳ; biên xe 17,2%. Guidance Q4 DT $4,39–4,56 tỷ (-11,7% đến -15,1% YoY), giao xe 101–104k. Premarket $2,74 (-5,19%, Finnhub 08:29 ET).] [15:37 PT 01/12: AH $2,66 (-7,96% vs đóng $2,89; Yahoo 15:33 PT, thanh khoản mỏng) — rơi tiếp sau premarket -5,19%.]",
    "eps_act": 0.05,
    "rev_act": "$5.06B",
    "verdict": "BEAT",
    "guidance": "Q4: doanh thu $4,39–4,56 tỷ (-11,7% đến -15,1% YoY), giao xe 101–104k — thấp hơn hẳn Q3.",
-   "reaction_pct": "-5,19% premarket (thanh khoản mỏng)",
-   "price_after": 2.74,
+   "reaction_pct": "-7,96% after-hours (thanh khoản mỏng)",
+   "price_after": 2.66,
    "essence": "Vượt cả EPS lẫn doanh thu (DT +55,8% YoY, lỗ ròng thu hẹp còn RMB 32,8 triệu từ 3,48 tỷ, biên xe 17,2%) — nhưng guidance Q4 giảm 2 con số kéo giá premarket -5,2%."
   },
   {
@@ -48,6 +37,24 @@
    "essence": "EPS hụt ($0,37 vs $0,40 kỳ vọng; lợi nhuận ròng -19% YoY), doanh thu $1,21 tỷ vượt nhẹ (+4,8% YoY) → premarket -4,2%."
   },
   {
+   "ticker": "TCOM",
+   "name": "Trip.com Group Limited",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "DONE",
+   "eps_est": 1.23,
+   "rev_est": "$2.82B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp lượt chốt 05:37 16/11 (Nasdaq ghi 16/11, vốn hóa $27,2B ≥ $20B; call 19:00 ET). Điểm nhìn: đặt phòng/du lịch TQ + biên lợi nhuận; kỳ vọng EPS $1,07 (Nasdaq) — MarketBeat/Zacks ghi $1,23, DT $2,82 tỷ. [13:55 PT 16/11: CHƯA RA SỐ — tới 16:53 ET vẫn chưa có bản tin Q3 trên IR/PR Newswire; call 19:00 ET chưa xác nhận được (MarketBeat ghi call 23/11 — mâu thuẫn chưa rõ); TipRanks ghi 23/11 đã xác nhận — nếu tối nay không ra số thì dời sang 23/11. Đóng 16/11 $44,27 (+1,58%), AH ~$44,28 (+0,02%, thanh khoản mỏng, các nguồn chênh nhau).] ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [15:45 PT 16/11: VẪN CHƯA RA SỐ — MarketBeat vẫn N/A, call 19:00 ET (~15 phút nữa); AH ~$44,03 (Finnhub 16:36 ET), gần như đứng yên.] [17:37 PT 16/11: VẪN CHƯA RA SỐ — sau call 19:00 ET vẫn không có bản tin Q3 trên MarketBeat/Finnhub (EPS vẫn N/A); TipRanks ghi 23/11 đã xác nhận — nhiều khả năng dời sang 23/11. Giữ PENDING, chờ xác nhận sáng mai.] [01:40 PT 17/11: ĐÃ XÁC MINH — 16/11 KHÔNG ra số: MarketBeat EPS/DT vẫn N/A, Finnhub không có giá trị thực, không có bản tin Q3 trên IR/PR Newswire; TipRanks xác nhận ngày mới 23/11 — dời entry sang 23/11 AMC, giữ PENDING.] [13:37 PT 23/11: CHƯA RA SỐ — MarketBeat/Finnhub/arincen 23/11 đều ghi ngày mới 01/12 (chiều); AH $41,10 đứng yên (+0,00%) — dời entry sang 01/12 AMC, kỳ vọng EPS $1,23 (MarketBeat/Zacks; Nasdaq từng ghi $1,07). Call 02/12 07:00 ET.] [13:45 PT 01/12: CHƯA RA SỐ — tới giờ này chưa có bản tin Q3 trên MarketBeat/PR Newswire (EPS vẫn N/A); AH $41,26 (-0,12%, Finnhub 16:21 ET) gần như đứng yên. Call 19:00 ET (16:00 PT) chưa diễn ra — giống mẫu trễ 16/11 và 23/11. Giữ PENDING, Cú Đêm kiểm tra lại.] [15:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,32 vs kỳ vọng $1,23 (PR Newswire/Seeking Alpha); DT $2,9 tỷ vs $2,82 tỷ (+5% YoY theo RMB, +12,8% theo USD); GAAP EPS $1,12; lợi nhuận ròng RMB4,9 tỷ giảm mạnh so với RMB19,9 tỷ cùng kỳ (quý trước có lãi bán đầu tư); đặt phòng quốc tế +~50%. Đóng phiên $41,31 (+0,17%); AH $41,75 (+1,07%, Finnhub 15:14 PT, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả.]",
+   "eps_act": 1.32,
+   "rev_act": "$2.9B",
+   "verdict": "BEAT",
+   "guidance": "Bản tin Q3 không đưa guidance số mới; lãnh đạo nhấn mạnh tăng trưởng quốc tế (gross bookings +~50% YoY) + đầu tư AI; call 19:00 ET (16:00 PT) chưa diễn ra.",
+   "reaction_pct": "+1,07% after-hours (thanh khoản mỏng)",
+   "price_after": 41.75,
+   "essence": "Vượt cả EPS non-GAAP ($1,32 vs $1,23) lẫn doanh thu ($2,9 tỷ, +12,8% YoY theo USD); đặt phòng quốc tế +~50% — nhưng lợi nhuận ròng RMB4,9 tỷ giảm mạnh so với RMB19,9 tỷ cùng kỳ do quý trước có khoản lãi bán đầu tư."
+  },
+  {
    "ticker": "MRVL",
    "name": "Marvell Technology, Inc.",
    "date": "2026-12-01",
@@ -56,13 +63,13 @@
    "eps_est": 1.1,
    "rev_est": "$3.15B",
    "implied": "±10.7%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat/TipRanks 30/11: EPS non-GAAP $1,10, +44,7% YoY; DT $3,15 tỷ, +52%). Guidance công ty: DT $3,15 tỷ ±5%, EPS non-GAAP $1,10 ±$0,05. Điểm nhìn: chip AI tùy chỉnh + networking cho hyperscaler — guidance quý tới quan trọng hơn số quý này. Tom giữ 2 cp Sổ 2 @ ~$266,50. ⚪ Vùng Sổ 2 cũ đã tạm vô hiệu — chờ dựng nền, chưa có vùng duyệt mới. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,11 vs kỳ vọng $1,10 (BusinessWire/TipRanks); DT $3,155 tỷ vs $3,15 tỷ (+52% YoY), data center $2,65 tỷ (+75%). Guidance Q4 DT $3,9 tỷ ±5% vs $3,73 tỷ, EPS $1,47 ±$0,09 vs $1,36. Đóng phiên $153,67 (+6,03%); AH $148,59 (-3,31%, Finnhub 16:24 ET, thanh khoản mỏng). ⚪ Vùng Sổ 2 cũ $218–228 đã tạm vô hiệu — giá sau báo cáo xa dưới vùng, không phải báu vật.]",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat/TipRanks 30/11: EPS non-GAAP $1,10, +44,7% YoY; DT $3,15 tỷ, +52%). Guidance công ty: DT $3,15 tỷ ±5%, EPS non-GAAP $1,10 ±$0,05. Điểm nhìn: chip AI tùy chỉnh + networking cho hyperscaler — guidance quý tới quan trọng hơn số quý này. Tom giữ 2 cp Sổ 2 @ ~$266,50. ⚪ Vùng Sổ 2 cũ đã tạm vô hiệu — chờ dựng nền, chưa có vùng duyệt mới. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,11 vs kỳ vọng $1,10 (BusinessWire/TipRanks); DT $3,155 tỷ vs $3,15 tỷ (+52% YoY), data center $2,65 tỷ (+75%). Guidance Q4 DT $3,9 tỷ ±5% vs $3,73 tỷ, EPS $1,47 ±$0,09 vs $1,36. Đóng phiên $153,67 (+6,03%); AH $148,59 (-3,31%, Finnhub 16:24 ET, thanh khoản mỏng). ⚪ Vùng Sổ 2 cũ $218–228 đã tạm vô hiệu — giá sau báo cáo xa dưới vùng, không phải báu vật.] [15:37 PT 01/12: AH rơi tiếp về $145,21 (-5,51% vs đóng $153,67; Yahoo 15:38 PT, thanh khoản mỏng) — từ $148,59 lúc 16:24 ET.]",
    "eps_act": 1.11,
    "rev_act": "$3.155B",
    "verdict": "BEAT",
    "guidance": "Q4 FY27: DT $3,9 tỷ ±5% (vượt kỳ vọng $3,73 tỷ), EPS non-GAAP $1,47 ±$0,09 (vượt $1,36); nâng triển vọng FY28; Lumentum (all-stock, ký 01/11) dự kiến chốt cuối 2027.",
-   "reaction_pct": "-3,31% after-hours (thanh khoản mỏng)",
-   "price_after": 148.59,
+   "reaction_pct": "-5,51% after-hours (thanh khoản mỏng)",
+   "price_after": 145.21,
    "essence": "DT kỷ lục $3,155 tỷ (+52% YoY), data center +75% lên $2,65 tỷ; guidance Q4 vượt hẳn kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news sau khi đã +6% trong phiên."
   },
   {
@@ -74,13 +81,13 @@
    "eps_est": 1.29,
    "rev_est": "$531.84M",
    "implied": "±16.8%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat 30/11: EPS $1,29; DT $531,84 triệu, +98% YoY). Điểm nhìn: cáp AEC + quang học cho trung tâm dữ liệu AI; rủi ro tập trung khách hàng lớn. ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — chưa có vùng duyệt mới, chỉ theo dõi kết quả. [13:37 PT 01/12: ĐÃ RA SỐ — EPS điều chỉnh $1,36 vs kỳ vọng $1,29 (IBD/FactSet); DT $540,2 triệu vs $531,8 triệu (+102% YoY, từ $268 triệu cùng kỳ). Guidance Q3 DT ~$650 triệu. Đóng phiên $117,02 (-2,83%); AH $108,90 (-6,94%, Finnhub 16:23 ET, thanh khoản mỏng). ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — giá sau báo cáo dưới cắt, không phải báu vật.]",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat 30/11: EPS $1,29; DT $531,84 triệu, +98% YoY). Điểm nhìn: cáp AEC + quang học cho trung tâm dữ liệu AI; rủi ro tập trung khách hàng lớn. ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — chưa có vùng duyệt mới, chỉ theo dõi kết quả. [13:37 PT 01/12: ĐÃ RA SỐ — EPS điều chỉnh $1,36 vs kỳ vọng $1,29 (IBD/FactSet); DT $540,2 triệu vs $531,8 triệu (+102% YoY, từ $268 triệu cùng kỳ). Guidance Q3 DT ~$650 triệu. Đóng phiên $117,02 (-2,83%); AH $108,90 (-6,94%, Finnhub 16:23 ET, thanh khoản mỏng). ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — giá sau báo cáo dưới cắt, không phải báu vật.] [15:37 PT 01/12: AH rơi tiếp về $104,28 (-10,89% vs đóng $117,02; Yahoo 15:38 PT, thanh khoản mỏng) — từ $108,90 lúc 16:23 ET.]",
    "eps_act": 1.36,
    "rev_act": "$540.2M",
    "verdict": "BEAT",
    "guidance": "Q3 FY27: DT ~$650 triệu (điểm giữa), vượt kỳ vọng.",
-   "reaction_pct": "-6,94% after-hours (thanh khoản mỏng)",
-   "price_after": 108.9,
+   "reaction_pct": "-10,89% after-hours (thanh khoản mỏng)",
+   "price_after": 104.28,
    "essence": "Vượt cả EPS ($1,36 vs $1,29) lẫn DT ($540,2 triệu, +102% YoY); guidance quý tới ~$650 triệu vượt kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news."
   },
   {
@@ -92,13 +99,13 @@
    "eps_est": 2.61,
    "rev_est": "$2.11B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat/Zacks 30/11: EPS $2,61, +27% YoY; DT $2,11 tỷ, +24% YoY). Điểm nhìn: mảng lưu trữ all-flash + nhu cầu AI/hyperscaler; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $2,84 vs kỳ vọng $2,61 (MarketBeat/FiscalAI); DT $2,30 tỷ vs $2,11 tỷ (+35% YoY), all-flash $1,48 tỷ (+45%), public cloud $204 triệu (+19%). Nâng FY27: DT $8,925–9,175 tỷ, EPS non-GAAP $11,10–11,40. Đóng phiên $179,74 (+6,23%); AH $177,02 (-1,51%, Finnhub 16:04 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả.]",
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat/Zacks 30/11: EPS $2,61, +27% YoY; DT $2,11 tỷ, +24% YoY). Điểm nhìn: mảng lưu trữ all-flash + nhu cầu AI/hyperscaler; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $2,84 vs kỳ vọng $2,61 (MarketBeat/FiscalAI); DT $2,30 tỷ vs $2,11 tỷ (+35% YoY), all-flash $1,48 tỷ (+45%), public cloud $204 triệu (+19%). Nâng FY27: DT $8,925–9,175 tỷ, EPS non-GAAP $11,10–11,40. Đóng phiên $179,74 (+6,23%); AH $177,02 (-1,51%, Finnhub 16:04 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả.] [15:37 PT 01/12: AH $174,80 (-2,75% vs đóng $179,74; Yahoo 15:36 PT, thanh khoản mỏng) — từ $177,02 lúc 16:04 ET.]",
    "eps_act": 2.84,
    "rev_act": "$2.30B",
    "verdict": "BEAT",
    "guidance": "Nâng cả năm FY27: DT $8,925–9,175 tỷ, EPS non-GAAP $11,10–11,40 (vượt xa kỳ vọng $9,70/$8,2 tỷ); Q3 EPS $2,85–2,95.",
-   "reaction_pct": "-1,51% after-hours (thanh khoản mỏng)",
-   "price_after": 177.02,
+   "reaction_pct": "-2,75% after-hours (thanh khoản mỏng)",
+   "price_after": 174.8,
    "essence": "DT kỷ lục $2,30 tỷ (+35% YoY), all-flash +45% lên $1,48 tỷ; nâng mạnh guidance cả năm — cổ phiếu chỉ lùi nhẹ AH sau khi đã +6,2% trong phiên."
   },
   {
@@ -110,13 +117,13 @@
    "eps_est": 1.61,
    "rev_est": "$762.47M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat 30/11: EPS $1,61; DT $762,47 triệu). Điểm nhìn: Atlas + AI (vector search) — tăng trưởng doanh thu đăng ký là số quyết định; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,68 vs kỳ vọng $1,61 (PR Newswire/MarketBeat); DT $781,7 triệu vs $762,47 triệu (+24% YoY), Atlas +29%, FCF $169,2 triệu; quý GAAP lãi thứ 4 liên tiếp. Guidance Q4 DT $814–819 triệu, EPS $1,75–1,79; FY27 DT $3,055–3,060 tỷ, EPS $6,64–6,68. Đóng phiên $336,00 (+2,47%); AH $317,00 (-5,65%, Finnhub 16:24 ET, thanh khoản mỏng) — Seeking Alpha ghi AH rơi sâu hơn -12,4% lúc muộn hơn trong phiên AH. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả.]",
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat 30/11: EPS $1,61; DT $762,47 triệu). Điểm nhìn: Atlas + AI (vector search) — tăng trưởng doanh thu đăng ký là số quyết định; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,68 vs kỳ vọng $1,61 (PR Newswire/MarketBeat); DT $781,7 triệu vs $762,47 triệu (+24% YoY), Atlas +29%, FCF $169,2 triệu; quý GAAP lãi thứ 4 liên tiếp. Guidance Q4 DT $814–819 triệu, EPS $1,75–1,79; FY27 DT $3,055–3,060 tỷ, EPS $6,64–6,68. Đóng phiên $336,00 (+2,47%); AH $317,00 (-5,65%, Finnhub 16:24 ET, thanh khoản mỏng) — Seeking Alpha ghi AH rơi sâu hơn -12,4% lúc muộn hơn trong phiên AH. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả.] [15:37 PT 01/12: AH rơi tiếp về $303,49 (-9,68% vs đóng $336,00; Yahoo 15:38 PT, thanh khoản mỏng) — từ $317,00 lúc 16:24 ET.]",
    "eps_act": 1.68,
    "rev_act": "$781.7M",
    "verdict": "BEAT",
    "guidance": "Q4 FY27: DT $814–819 triệu, EPS non-GAAP $1,75–1,79 (vượt kỳ vọng $805,5 triệu/$1,73); cả năm FY27 EPS $6,64–6,68 (vượt xa $5,34).",
-   "reaction_pct": "-5,65% after-hours (thanh khoản mỏng)",
-   "price_after": 317,
+   "reaction_pct": "-9,68% after-hours (thanh khoản mỏng)",
+   "price_after": 303.49,
    "essence": "Vượt cả EPS ($1,68 vs $1,61) lẫn DT ($781,7 triệu, +24% YoY; Atlas +29%) và nâng guidance cả năm — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news."
   },
   {
@@ -128,13 +135,13 @@
    "eps_est": 0.93,
    "rev_est": "$816M",
    "implied": "±15.2%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat/TipRanks 30/11: EPS $0,93; DT $816 triệu, +10% YoY; Tapeboard ghi $0,95/$834 triệu — lấy MarketBeat làm chuẩn). Điểm nhìn: tăng trưởng doanh thu đăng ký + mảng định danh cho AI agent. [13:12 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,04 vs kỳ vọng $0,93 (BusinessWire); DT $834 triệu vs $816 triệu (+12% YoY), doanh thu đăng ký $819 triệu (+13%), cRPO $2,671 tỷ (+15%). Guidance Q4 DT $837–841 triệu, EPS $0,97–0,99. Đóng phiên $206,28 (-4,59%); AH $191,38 (-7,22%, Finnhub 16:04 ET, thanh khoản mỏng) — RƠI VÀO VÙNG Sổ 2 $186–196.]",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat/TipRanks 30/11: EPS $0,93; DT $816 triệu, +10% YoY; Tapeboard ghi $0,95/$834 triệu — lấy MarketBeat làm chuẩn). Điểm nhìn: tăng trưởng doanh thu đăng ký + mảng định danh cho AI agent. [13:12 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,04 vs kỳ vọng $0,93 (BusinessWire); DT $834 triệu vs $816 triệu (+12% YoY), doanh thu đăng ký $819 triệu (+13%), cRPO $2,671 tỷ (+15%). Guidance Q4 DT $837–841 triệu, EPS $0,97–0,99. Đóng phiên $206,28 (-4,59%); AH $191,38 (-7,22%, Finnhub 16:04 ET, thanh khoản mỏng) — RƠI VÀO VÙNG Sổ 2 $186–196.] [15:37 PT 01/12: AH $189,09 (-8,33% vs đóng $206,28; Yahoo 15:36 PT, thanh khoản mỏng) — từ $191,38 lúc 16:04 ET; VẪN TRONG VÙNG Sổ 2 $186–196 → 💎 BÁU VẬT.]",
    "eps_act": 1.04,
    "rev_act": "$834M",
    "verdict": "BEAT",
    "guidance": "Q4 FY27: DT $837–841 triệu (+10–11% YoY), EPS non-GAAP $0,97–0,99; FY27: DT $3,241–3,245 tỷ, EPS non-GAAP $3,98–4,00.",
-   "reaction_pct": "-7,22% after-hours (thanh khoản mỏng)",
-   "price_after": 191.38,
+   "reaction_pct": "-8,33% after-hours (thanh khoản mỏng)",
+   "price_after": 189.09,
    "essence": "Vượt cả EPS ($1,04 vs $0,93 kỳ vọng) lẫn doanh thu ($834 triệu, +12% YoY; cRPO +15% lên $2,671 tỷ) — nhưng guidance Q4 thận trọng kéo giá after-hours -7,2% về $191,38."
   },
   {
