@@ -5809,6 +5809,12 @@ LEV_MAP = {"SOXL": "SOXL", "SNXX": "SNDK", "MUU": "MU", "CONL": "COIN",
            # Long UNH Daily ETF — kiểm chứng Yahoo search 30/11.
            # UNH chưa có vùng.
            "UNHG": "UNH",
+           # bổ sung 01/12 (Tom lệnh đưa ANT vào ĐÒN BẨY): ANTO =
+           # Direxion Daily Anthropic Bull 2X — thanh khoản cao nhất rổ
+           # xe ANT (vol 01/12 ~4,5tr cp, kiểm chứng Yahoo chart 01/12);
+           # ANTC = Defiance 2X ANT Long (phí 0,71%). Cả hai niêm yết
+           # 23/11, 4 phiên sau IPO ANT 19/11.
+           "ANTO": "ANT", "ANTC": "ANT",
            # (b) xe MỚI tìm được 11/11 (chưa từng có trong hệ):
            "BEX": "BE", "BEG": "BE", "CATG": "CAT", "SNOU": "SNOW",
            "PANG": "PANW", "CRWG": "CRWV", "CWVX": "CRWV", "CRWU": "CRWV",
@@ -5856,6 +5862,7 @@ COMP_MAP = {
     "CRWD": "CRWC", "IREN": "IRE", "DRAM": "RAM", "CRDO": "CRDU", "HOOD": "ROBN", "LRCX": "LRCU",
     "KLAC": "KLAG", "LITE": "LITX", "CSCO": "CSCL", "VRT": "VRTL",
     "ANET": "ANEL", "ALAB": "LABX", "CRM": "CRMG",
+    "ANT": "ANTO",
     "RTX": "RTXG", "LMT": "LMTL", "GLW": "GLWG", "WDC": "WDCX",
     # bổ sung 4/11 (mở rộng toàn bảng — mọi xe đã kiểm chứng Yahoo quote
     # 4/11: tên quỹ 2x Long đúng mã gốc + giá thật; vol TB 5 phiên 4/11
