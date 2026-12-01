@@ -194,23 +194,36 @@ def fetch_close_map(tickers):
                             if datetime.fromtimestamp(tsx, ny).date() == dc[-1][0]:
                                 idx = k
                                 break
-                        if idx is not None and idx >= 1 and cl5[idx - 1] is None:
-                            dprev = datetime.fromtimestamp(ts5[idx - 1], ny).date()
-                            url1 = (f"https://query1.finance.yahoo.com/v8/finance/chart/{t}"
-                                    f"?interval=1m&range=5d")
-                            with urlopen(Request(url1, headers=UA), timeout=15) as r1:
-                                res1 = json.load(r1)["chart"]["result"][0]
-                            ts1 = res1["timestamp"]
-                            cl1 = res1["indicators"]["quote"][0]["close"]
-                            last = None
-                            for tsx, cx in zip(ts1, cl1):
-                                if cx is None:
-                                    continue
-                                dt1 = datetime.fromtimestamp(tsx, ny)
-                                if dt1.date() == dprev and (dt1.hour, dt1.minute) < (16, 0):
-                                    last = float(cx)
-                            if last:
-                                prev = last
+                        if idx is not None and idx >= 1:
+                            if cl5[idx - 1] is not None:
+                                # VÁ GỐC 01/12 14:20 PT (kiểm số 13:45 bắt):
+                                # series 1y của SNDK VẪN THIẾU nến 20–30/11
+                                # sau tách (dc[-2] lùi về 19/11 $94,39) trong
+                                # khi series 5d đã đủ nến (30/11 $89,83) →
+                                # % tính sai cả dấu (−0,56% thay vì +4,50%).
+                                # Nhánh cũ chỉ xử lý khi nến trước là null;
+                                # khi 5d có đóng cửa thật thì lấy luôn làm
+                                # prev — đó mới là đóng cửa ngày giao dịch
+                                # ngay trước. (Null thì vẫn rơi xuống đường
+                                # 1m bên dưới như cũ.)
+                                prev = float(cl5[idx - 1])
+                            else:
+                                dprev = datetime.fromtimestamp(ts5[idx - 1], ny).date()
+                                url1 = (f"https://query1.finance.yahoo.com/v8/finance/chart/{t}"
+                                        f"?interval=1m&range=5d")
+                                with urlopen(Request(url1, headers=UA), timeout=15) as r1:
+                                    res1 = json.load(r1)["chart"]["result"][0]
+                                ts1 = res1["timestamp"]
+                                cl1 = res1["indicators"]["quote"][0]["close"]
+                                last = None
+                                for tsx, cx in zip(ts1, cl1):
+                                    if cx is None:
+                                        continue
+                                    dt1 = datetime.fromtimestamp(tsx, ny)
+                                    if dt1.date() == dprev and (dt1.hour, dt1.minute) < (16, 0):
+                                        last = float(cx)
+                                if last:
+                                    prev = last
                     except Exception:
                         pass
             pct = (price - prev) / prev * 100 if prev else 0.0
@@ -5804,6 +5817,50 @@ def restyle_pills(h):
         return h
 
 
+def ensure_sec_deflines(h):
+    """DÒNG ĐỊNH NGHĨA ĐẦU 3 MỤC DỄ NHẦM (Tom lệnh 01/12 14:12 —
+    "khác nhau ở phần nào, em làm rõ cho dễ hiểu"): ĐẶC BIỆT /
+    BÙNG NỔ / ĐÒN BẨY mỗi mục 1 dòng ngay dưới tiêu đề nói rõ mục
+    coi cái gì + khác 2 mục kia ở đâu. ĐÒN BẨY mang dòng này trong
+    dải ĐÒN BẨY MẠNH (renderer tự gắn); BÙNG NỔ do boom_build gắn;
+    hàm này là lưới an toàn: mục nào thiếu thì chèn, có rồi thì
+    thôi (idempotent theo dấu 'secdef' / 'MỤC NÀY COI')."""
+    try:
+        defs = {
+            "sec-special": (
+                "⭐ MỤC NÀY COI <b>CHẤT LƯỢNG CỦA NGÀY</b>: tối đa "
+                "10 mã ĐẸP NHẤT hôm nay — chất lượng tốt + có vùng "
+                "duyệt + giá trong/sát vùng. Khác 💥 BÙNG NỔ (coi "
+                "thời điểm mã sắp chạy) và 🔥 ĐÒN BẨY (kệ xe 2x "
+                "để tra cứu)."),
+            "sec-boom": (
+                "💥 MỤC NÀY COI <b>THỜI ĐIỂM</b>: mã SẮP CHẠY "
+                "trong vài ngày tới — sự kiện có ngày rõ hoặc cá "
+                "mập đang gom mạnh. Khác ⭐ ĐẶC BIỆT (mã đẹp nhất "
+                "của ngày) và 🔥 ĐÒN BẨY (kệ xe 2x để tra cứu)."),
+        }
+        for sid, text in defs.items():
+            b = _sec_bounds(h, sid)
+            if not b:
+                continue
+            s, e = b
+            seg = h[s:e]
+            if "secdef" in seg or "MỤC NÀY COI" in seg:
+                continue
+            j = seg.find("</h2>")
+            if j < 0:
+                continue
+            ins = ('<div class="alert secdef" style="border-left:'
+                   '5px solid #f59e0b;background:rgba(245,158,11,.09);'
+                   'font-size:14px;line-height:1.5">' + text + "</div>")
+            seg = seg[:j + 5] + ins + seg[j + 5:]
+            h = h[:s] + seg + h[e:]
+        return h
+    except Exception as e:
+        print(f"  ! ensure_sec_deflines: {e}", file=sys.stderr)
+        return h
+
+
 def stamp_version(h, repo_dir):
     """Tom lệnh 15/10 (~12:30): bạn bè không nhận được update — cache kẹt.
     Mỗi lượt ghi version.json + đóng dấu meta board-v vào HTML.
@@ -8033,6 +8090,24 @@ def update_leverage_pairs(h, prices):
             i = h.find("</style>")
             if i > 0:
                 h = h[:i] + css + h[i:]
+        if ".levhot-boom{" not in h:
+            # hộp riêng từng nhóm trong dải ĐÒN BẨY MẠNH (Tom 01/12
+            # 14:12 — mỗi phần phải nhìn tách bạch rõ ràng)
+            css = (".levhot-box{border-radius:8px;padding:6px 9px;"
+                   "margin-top:8px}"
+                   ".levhot-boom{border:2px solid #ef4444;"
+                   "background:rgba(239,68,68,.13);"
+                   "box-shadow:0 0 10px rgba(239,68,68,.35)}"
+                   ".levhot-in{border:1.5px solid rgba(34,197,94,.65);"
+                   "background:rgba(34,197,94,.08)}"
+                   ".levhot-near{border:1.5px solid rgba(245,158,11,.55);"
+                   "background:rgba(245,158,11,.07)}"
+                   ".levhot .levhot-g{font-size:15.5px;margin-top:0}"
+                   ".levhot-def{font-size:13.5px;opacity:.88;"
+                   "margin:2px 0 2px;line-height:1.45}")
+            i = h.find("</style>")
+            if i > 0:
+                h = h[:i] + css + h[i:]
         h = _ensure_baseflash_css(h)
         b = _sec_bounds(h, "sec-leverage")
         if not b:
@@ -8206,21 +8281,38 @@ def update_leverage_pairs(h, prices):
                           and r[6] >= r[3]["entry"][0] * 0.97
                           and r[1] not in _boom]
             if _in_rows or _boom_rows or _near_rows:
+                # THỨ TỰ + FOCUS (Tom lệnh 01/12 14:12): 💥 SẮP BÙNG
+                # NỔ lên ĐẦU dải, mỗi nhóm nằm trong 1 hộp riêng màu
+                # riêng để ai nhìn cũng tách được từng phần; kèm 1
+                # dòng định nghĩa mục ĐÒN BẨY khác gì BÙNG NỔ/ĐẶC BIỆT.
                 _parts = ['<div class="levhot"><div class="levhot-h">'
-                          "🔥 ĐÒN BẨY MẠNH — TRONG VÙNG MUA / "
-                          "SẮP BÙNG NỔ</div>"]
-                if _in_rows:
-                    _parts.append('<div class="levhot-g">🟢 ĐANG '
-                                  "TRONG VÙNG MUA</div>")
-                    _parts += [_hot_line(r) for r in _in_rows]
+                          "🔥 ĐÒN BẨY MẠNH — MÃ NÓNG NHẤT LÊN ĐẦU"
+                          "</div>"
+                          '<div class="levhot-def">Mục ĐÒN BẨY = '
+                          "KỆ XE 2X của từng mã gốc · dải này rút mã "
+                          "nóng nhất lên đầu: 💥 sắp bùng nổ trước, "
+                          "rồi 🟢 đang trong vùng mua, ⏳ sát vùng. "
+                          "(Khác mục BÙNG NỔ = coi thời điểm mã sắp "
+                          "chạy · mục ĐẶC BIỆT = mã đẹp nhất của ngày)"
+                          "</div>"]
                 if _boom_rows:
-                    _parts.append('<div class="levhot-g">💥 SẮP '
+                    _parts.append('<div class="levhot-box levhot-boom">'
+                                  '<div class="levhot-g">💥 SẮP '
                                   "BÙNG NỔ (danh sách boom)</div>")
                     _parts += [_hot_line(r) for r in _boom_rows]
+                    _parts.append("</div>")
+                if _in_rows:
+                    _parts.append('<div class="levhot-box levhot-in">'
+                                  '<div class="levhot-g">🟢 ĐANG '
+                                  "TRONG VÙNG MUA</div>")
+                    _parts += [_hot_line(r) for r in _in_rows]
+                    _parts.append("</div>")
                 if _near_rows:
-                    _parts.append('<div class="levhot-g">⏳ SÁT VÙNG '
+                    _parts.append('<div class="levhot-box levhot-near">'
+                                  '<div class="levhot-g">⏳ SÁT VÙNG '
                                   "(dưới mép ≤3%)</div>")
                     _parts += [_hot_line(r) for r in _near_rows]
+                    _parts.append("</div>")
                 _parts.append("</div>")
                 blocks.insert(0, "".join(_parts))
                 print(f"  leverage hot strip: in={len(_in_rows)} "
@@ -8590,6 +8682,7 @@ def main():
             open(repo_html, "w", encoding="utf-8").write(h)
         h = boom_reapply(h)
         h = restyle_pills(h)
+        h = ensure_sec_deflines(h)
         h = dash_top_merge(h)
         h, _v = stamp_version(h, a.repo_dir)
         # Đồng bộ version.json cạnh file canon (bản Files) — stamp_version chỉ ghi
@@ -8975,6 +9068,7 @@ def main():
     # đóng dấu version để bảng tự phát hiện bản mới (fix kẹt cache — Tom 15/10)
     h = boom_reapply(h)
     h = restyle_pills(h)
+    h = ensure_sec_deflines(h)
     h = dash_top_merge(h)
     h, _v = stamp_version(h, a.repo_dir)
     # Đồng bộ version.json cạnh file canon (bản Files) — xem chú thích ở lượt stamp trên.
