@@ -6374,15 +6374,11 @@ def _unified_veh(t, prices, zones):
     return ""
 
 
-def _zone_pills(t, zones):
-    """Dải highlight 4 ô màu kiểu mục Cổ tức (Tom lệnh 30/11/2026 —
-    đầu ngày cho sec-daytrade, nhắc lại cùng ngày mở rộng MỌI mục
-    khối mã vì daytrade + swing cứ thiếu hoài): 🎯 Vùng mua (xanh
-    lá) · 🔴 Bán (đỏ) · 🏁 Target (vàng) · ⛔ Cắt (cam) — mỗi ô 1
-    span nền màu riêng để mắt quét nhanh từng thành phần, số lấy
-    đúng zones.json như zchip. Mã không có entry (watch-only)
-    -> '' (zchip đã khai rõ)."""
-    z = zones.get(t)
+def _zone_pills_z(z):
+    """Như _zone_pills nhưng nhận thẳng dict vùng (dùng cho các
+    renderer đã có sẵn z trong tay — khối cặp Đòn Bẩy, dải ĐÒN BẨY
+    MẠNH; Tom lệnh 01/12: mục Đòn Bẩy thiếu highlight kiểu Cổ tức
+    thì khó coi — mọi khối/dòng có vùng duyệt đều phải có dải 4 ô)."""
     if not z or not z.get("entry"):
         return ""
     lo, hi = z["entry"]
@@ -6409,6 +6405,17 @@ def _zone_pills(t, zones):
                      f'<{_lt_money(z["cut"])}</span>')
     return ('<div class="zonepills" style="margin:3px 0 1px;'
             'line-height:2">' + " · ".join(parts) + "</div>")
+
+
+def _zone_pills(t, zones):
+    """Dải highlight 4 ô màu kiểu mục Cổ tức (Tom lệnh 30/11/2026 —
+    đầu ngày cho sec-daytrade, nhắc lại cùng ngày mở rộng MỌI mục
+    khối mã vì daytrade + swing cứ thiếu hoài): 🎯 Vùng mua (xanh
+    lá) · 🔴 Bán (đỏ) · 🏁 Target (vàng) · ⛔ Cắt (cam) — mỗi ô 1
+    span nền màu riêng để mắt quét nhanh từng thành phần, số lấy
+    đúng zones.json như zchip. Mã không có entry (watch-only)
+    -> '' (zchip đã khai rõ)."""
+    return _zone_pills_z(zones.get(t))
 
 
 def render_unified_block(t, prices, zones, note_html="", extra_top="",
@@ -7673,6 +7680,11 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
         zcls, ztxt = _zone_chip_text(u, upx, _zone_state_of(z, upx), z)
         lines.append(f'<div class="zchip {zcls}" data-achip="{u}">'
                      f'{ztxt}</div>')
+        # HIGHLIGHT 4 Ô kiểu Cổ tức (Tom lệnh 01/12 — mục Đòn Bẩy
+        # thiếu dải này thì khó coi): ngay dưới khung đầu khối.
+        _pl = _zone_pills_z(z)
+        if _pl:
+            lines.append(_pl)
     else:
         lines.append(f'<div class="zchip zchip-n">{u} · ⚪ CHƯA CÓ VÙNG '
                      f'· Giá {_lt_money(upx)}</div>')
@@ -7929,25 +7941,15 @@ def update_leverage_pairs(h, prices):
                 _o, _u, _vehs, _z, _st, _pz, _upx, _upct = r
                 _seg = [f"<b>{_u}</b> {_lt_money(_upx)} "
                         f"({fmt_pct_vn(_upct)})"]
-                if _z and _z.get("entry"):
-                    _lo, _hi = _z["entry"]
-                    _tg = _z.get("targets") or []
-                    if len(_tg) >= 2:
-                        _t = (f" · Chốt {_lt_money(_tg[0])}→"
-                              f"{_lt_money(_tg[1])}")
-                    elif _tg:
-                        _t = f" · Chốt {_lt_money(_tg[0])}"
-                    else:
-                        _t = ""
-                    _c = (f" · Cắt <{_lt_money(_z['cut'])}"
-                          if _z.get("cut") else "")
-                    _seg.append(f" · Vùng {_lt_money(_lo)}–"
-                                f"{_lt_money(_hi)}{_t}{_c}")
                 _vs = [f"{_v} {_lt_money(px[_v][0])} "
                        f"({fmt_pct_vn(px[_v][1])})"
                        for _v in _vehs if _v in px]
                 if _vs:
                     _seg.append(" · XE: " + " · ".join(_vs))
+                # HIGHLIGHT 4 Ô kiểu Cổ tức thay đoạn text Vùng/Chốt/
+                # Cắt thường (Tom lệnh 01/12: dải ĐÒN BẨY MẠNH thiếu
+                # highlight thì khó coi) — mã chưa có vùng -> ''.
+                _seg.append(_zone_pills_z(_z))
                 return ('<div class="levhot-row">'
                         + "".join(_seg) + "</div>")
 
