@@ -133,7 +133,15 @@ def fetch_close_map(tickers):
                 return t, None
             n = now_pt()
             today = n.date()
-            closed_today = n.weekday() < 5 and (n.hour, n.minute) >= (13, 5)
+            # VÁ GỐC 01/12 13:10 PT — ngưỡng cũ (13,5) để lọt cửa sổ
+            # 13:00–13:05: lượt bơm giá 13:01/13:04 chạy nhánh else với
+            # nến hôm nay chưa có trong series -> ghi giá đóng HÔM QUA
+            # lên live (SPY $732,92 = đóng 30/11 thay vì $738,95 đóng
+            # 01/12). Chuông đóng là 13:00 PT — sau giờ đó nến hôm nay
+            # hoặc đã có (dùng luôn) hoặc chưa có/null (rơi vào nhánh
+            # RMP bên dưới). Ngưỡng 13:05 chỉ nói nến "đã chắc chắn
+            # cuối cùng", không phải lúc bắt đầu dùng nhánh an toàn.
+            closed_today = n.weekday() < 5 and (n.hour, n.minute) >= (13, 0)
             if closed_today and dc[-1][0] < today:
                 # VÁ GỐC 13/11 17:30 PT — NẾN HÔM NAY CLOSE=None: Yahoo
                 # trả nến ngày hôm nay với close null sau giờ đóng (nến
