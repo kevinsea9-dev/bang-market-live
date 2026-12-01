@@ -5956,8 +5956,11 @@ def sync_dividend_live(h):
                 sh = 10000.0 / px
                 y = d * 12.0 / px * 100.0
                 mo = sh * d
+                dstr = _fmt(d, 4)
+                if "," in dstr and dstr.endswith("0"):
+                    dstr = dstr.rstrip("0").rstrip(",")
                 blk = (blk[:im.start()]
-                       + f"${_fmt(d, 4)}/tháng · {_fmt(y, 1)}% · "
+                       + f"${dstr}/tháng · {_fmt(y, 1)}% · "
                        + f"~${_fmt(mo, 0)}/tháng (≈{_fmt(sh, 1)} cp)"
                        + blk[im.end():])
             else:
