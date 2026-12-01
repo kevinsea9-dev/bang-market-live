@@ -7763,6 +7763,16 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
                     _lt_money(t * r) for t in tg[:2])
             if z.get("cut"):
                 body += f" · Cắt xe ≈ <{_lt_money(z['cut'] * r)}"
+            # HIGHLIGHT XE (Tom lệnh 01/12 13:30 — "ETF x2 thiếu
+            # highlight"): dòng xe cũng có dải 4 ô như mã gốc, số dịch
+            # theo đúng tỷ lệ r của lượt này. Gãy cắt thì dải vẫn hiện
+            # làm tham chiếu (câu chữ phía trên đã cảnh báo).
+            _vz = {"entry": [lo * r, hi * r],
+                   "targets": [t * r for t in tg[:2]],
+                   "cut": (z["cut"] * r) if z.get("cut") else None}
+            _vp = _zone_pills_z(_vz)
+            if _vp:
+                body += f"<br>{_vp}"
             # 05/11 (audit điểm 10): số dịch là SNAPSHOT tại lượt refresh
             # này — poller/streamer chỉ cập nhật GIÁ xe (data-px) chứ
             # không tính lại số dịch giữa 2 lượt, nên phải ghi rõ giờ
