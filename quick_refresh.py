@@ -5655,6 +5655,155 @@ def boom_reapply(h):
         return h
 
 
+def restyle_pills(h):
+    """CHUẨN HOÁ HIGHLIGHT TOÀN BẢNG (Tom lệnh 01/12 14:01 — "highlight
+    tên mã cho TẤT CẢ các mã trên web, cùng phong cách hiện đại"; vụ
+    TSM/TSMX trong mục ĐẶC BIỆT còn dải cũ): các khối được GIỮ NGUYÊN
+    qua lượt refresh (đặc biệt/swing/khối guard giữ) mang dải
+    zonepills KIỂU CŨ (nền .28 pastel, không chip tên, không ô giá)
+    trong khi khối mới render đã sang khuôn 15px + chip tên. Hàm này
+    chạy ở cuối pipeline như boom_reapply: quét MỌI dải zonepills
+    kiểu cũ trong tài liệu và THAY bằng dải render mới từ
+    zones.json + prices của chính mã đó (gốc: chip tên vàng + ô giá;
+    xe: dịch tỉ lệ + chip tên xanh + ô trăng). Dải đã đúng khuôn
+    (có font-size:15px) -> bỏ qua, idempotent. Lỗi -> giữ nguyên h.
+    """
+    try:
+        zones = _zones_local()
+        if isinstance(zones, tuple):
+            zones = zones[0]
+        try:
+            _pj = json.load(open(os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "prices.json")))["q"]
+            prices = {k: tuple(v) for k, v in _pj.items()}
+        except Exception:
+            prices = {}
+        if not zones or not prices:
+            return h
+        pat = re.compile(r'<div class="zonepills".*?</div>', re.S)
+        out = []
+        last = 0
+        n_fix = 0
+        _SKIP_SEC = ('sec-dividend', 'sec-ltalloc', 'sec-etf',
+                     'sec-lt9', 'sec-crypto', 'sec-tinhhoa')
+
+        def _sec_of(pos):
+            j = h.rfind('<div class="sec"', 0, pos)
+            if j < 0:
+                return ""
+            m2 = re.search(r'id="([^"]+)"', h[j:j + 200])
+            return m2.group(1) if m2 else ""
+
+        for m in pat.finditer(h):
+            s, e = m.span()
+            old = m.group(0)
+            if "font-size:15px" in old:
+                continue
+            if _sec_of(s) in _SKIP_SEC:
+                continue
+            back = h[max(0, s - 6000):s]
+            am = list(re.finditer(r'data-achip="([A-Z0-9.]+)"', back))
+            if not am:
+                continue
+            # dải của dòng levhot (dải đầu mục Đòn Bẩy) không có
+            # achip riêng — renderer leverage tự lo, đừng suy mã sai
+            if back.rfind("levhot-row") > am[-1].start():
+                continue
+            u = am[-1].group(1)
+            new = None
+            if back[-40:].rstrip().endswith("<br>"):
+                vm = list(re.finditer(r'data-px="([A-Z0-9.]+)"',
+                                      back[-1200:]))
+                z = zones.get(u) or {}
+                if vm and z.get("entry") and u in prices \
+                        and vm[-1].group(1) in prices:
+                    v = vm[-1].group(1)
+                    vpx = prices[v][0]
+                    upx = prices[u][0]
+                    if upx:
+                        r = vpx / upx
+                        vz = {"entry": [z["entry"][0] * r,
+                                        z["entry"][1] * r],
+                              "targets": [x * r for x in
+                                          (z.get("targets") or [])],
+                              "cut": (z.get("cut") or 0) * r or None}
+                        new = _zone_pills_z(
+                            vz, vpx, moon=(v in LEV_24H),
+                            name_chip=_name_chip_sky(v))
+            else:
+                if u in prices:
+                    new = _zone_pills(u, zones, prices[u][0])
+            if new and new != old:
+                out.append(h[last:s])
+                out.append(new)
+                last = e
+                n_fix += 1
+        if n_fix:
+            out.append(h[last:])
+            h = "".join(out)
+            print(f"  restyle_pills: nâng {n_fix} dải cũ lên khuôn mới",
+                  file=sys.stderr)
+        # Dòng xe (levcomp) ngoài mục Đòn Bẩy: gắn thêm dải highlight
+        # của XE (chip tên xanh + ô giá + vùng dịch) ngay sau dòng xe
+        # nếu khối chưa có — TSMX trong ĐẶC BIỆT là ca điển hình.
+        cpat = re.compile(r'<div class="levcomp[^"]*">.*?</div>', re.S)
+        out = []
+        last = 0
+        n_veh = 0
+        for m in cpat.finditer(h):
+            s, e = m.span()
+            seg = m.group(0)
+            vm = re.search(r'data-px="([A-Z0-9.]+)"', seg)
+            if not vm:
+                continue
+            v = vm.group(1)
+            # dòng xe đã chứa sẵn dải xe mới (boom _veh_line) -> bỏ qua
+            if "zonepills" in seg \
+                    and f'font-size:15.5px">{v}</span>' in seg:
+                continue
+            if _sec_of(s) in _SKIP_SEC:
+                continue
+            back = h[max(0, s - 6000):s]
+            am = list(re.finditer(r'data-achip="([A-Z0-9.]+)"', back))
+            if not am:
+                continue
+            u = am[-1].group(1)
+            # đã có dải xe mới ngay sau dòng xe -> bỏ qua
+            nxt = h[e:e + 1600]
+            if (f'font-size:15.5px">{v}</span>' in nxt
+                    and "zonepills" in nxt):
+                continue
+            z = zones.get(u) or {}
+            if not z.get("entry") or u not in prices \
+                    or v not in prices:
+                continue
+            vpx = prices[v][0]
+            upx = prices[u][0]
+            if not upx:
+                continue
+            r = vpx / upx
+            vz = {"entry": [z["entry"][0] * r, z["entry"][1] * r],
+                  "targets": [x * r for x in (z.get("targets") or [])],
+                  "cut": (z.get("cut") or 0) * r or None}
+            strip = _zone_pills_z(vz, vpx, moon=(v in LEV_24H),
+                                  name_chip=_name_chip_sky(v))
+            if strip:
+                out.append(h[last:e])
+                out.append(strip)
+                last = e
+                n_veh += 1
+        if n_veh:
+            out.append(h[last:])
+            h = "".join(out)
+            print(f"  restyle_pills: gắn {n_veh} dải xe mới sau dòng xe",
+                  file=sys.stderr)
+        return h
+    except Exception as e:
+        print(f"  ! restyle_pills: {e}", file=sys.stderr)
+        return h
+
+
 def stamp_version(h, repo_dir):
     """Tom lệnh 15/10 (~12:30): bạn bè không nhận được update — cache kẹt.
     Mỗi lượt ghi version.json + đóng dấu meta board-v vào HTML.
@@ -8440,6 +8589,7 @@ def main():
         if os.path.abspath(a.html) != os.path.abspath(repo_html):
             open(repo_html, "w", encoding="utf-8").write(h)
         h = boom_reapply(h)
+        h = restyle_pills(h)
         h = dash_top_merge(h)
         h, _v = stamp_version(h, a.repo_dir)
         # Đồng bộ version.json cạnh file canon (bản Files) — stamp_version chỉ ghi
@@ -8824,6 +8974,7 @@ def main():
 
     # đóng dấu version để bảng tự phát hiện bản mới (fix kẹt cache — Tom 15/10)
     h = boom_reapply(h)
+    h = restyle_pills(h)
     h = dash_top_merge(h)
     h, _v = stamp_version(h, a.repo_dir)
     # Đồng bộ version.json cạnh file canon (bản Files) — xem chú thích ở lượt stamp trên.
