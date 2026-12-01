@@ -5661,12 +5661,46 @@ def stamp_version(h, repo_dir):
     return h, v
 
 
+def strip_pin_gate(h):
+    """Gỡ HẲN cổng mật khẩu khỏi bảng — Tom lệnh 19/11/2026 ("Ko cần
+    pw login"), nhắc lại 1/12/2026 khi mở bảng lại dính màn hình nhập
+    mã. Xóa: CSS #pinGate, khối div gate (thay bằng marker
+    PIN-GATE-OFF), đoạn script BOARD_PIN/checkPin. Idempotent; main
+    gọi ngay trước validate() mỗi lượt nên writer nào lỡ ghi lại bản
+    cũ còn gate cũng bị gỡ ngay trong lượt — và validate() chặn chiều
+    ngược lại. KHÔNG gắn lại gate dưới mọi hình thức."""
+    if "BOARD_PIN" not in h and 'id="pinGate"' not in h \
+            and "#pinGate" not in h:
+        if "PIN-GATE-OFF" not in h:
+            h = h.replace("</head>", "<!-- PIN-GATE-OFF -->\n</head>", 1)
+        return h
+    h = re.sub(r'#pinGate[^{]*\{[^}]*\}', '', h)
+    h = re.sub(r'<!-- PIN-GATE-START.*?<!-- PIN-GATE-END -->',
+               '<!-- PIN-GATE-OFF — Tom lệnh gỡ hẳn cổng mật khẩu '
+               '(19/11, nhắc lại 1/12): bảng mở thẳng, không mã, '
+               'KHÔNG gắn lại gate -->', h, flags=re.S)
+    if 'id="pinGate"' in h:
+        _i = h.find('<div id="pinGate"')
+        if _i >= 0:
+            _e = _levcomp_balanced_end(h, _i)
+            if _e is not None:
+                h = h[:_i] + h[_e:]
+    _i = h.find('// PIN GATE')
+    if _i >= 0:
+        _j = h.find('})();', _i)
+        if _j > _i:
+            h = h[:_i] + h[_j + len('})();'):]
+    if "PIN-GATE-OFF" not in h:
+        h = h.replace("</head>", "<!-- PIN-GATE-OFF -->\n</head>", 1)
+    return h
+
+
 def validate(h):
     for t in ["div", "table", "tr", "script"]:
         if len(re.findall(f"<{t}[ >]", h)) != h.count(f"</{t}>"):
             return False, f"thẻ {t} lệch"
-    if "PIN-GATE-START" not in h or "BOARD_PIN" not in h:
-        return False, "PIN gate mất"
+    if "BOARD_PIN" in h or 'id="pinGate"' in h:
+        return False, "PIN gate còn sót — Tom đã lệnh gỡ hẳn (19/11 + 1/12)"
     return True, "ok"
 
 
@@ -8174,6 +8208,7 @@ def main():
         except Exception as _e2311:
             print(f"lite: board_fix_2311 skip ({_e2311})",
                   file=sys.stderr)
+        h = strip_pin_gate(h)
         ok, why = validate(h)
         if not ok:
             print(f"VALIDATE FAIL: {why}", file=sys.stderr)
@@ -8553,6 +8588,7 @@ def main():
         h = _bf2311.fix_all(h, {**prices, **nhip_extra})
     except Exception as _e2311:
         print(f"  board_fix_2311 skip ({_e2311})", file=sys.stderr)
+    h = strip_pin_gate(h)
     ok, why = validate(h)
     if not ok:
         print(f"VALIDATE FAIL: {why}", file=sys.stderr)
