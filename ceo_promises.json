@@ -2255,6 +2255,24 @@
       "promise": "Lãi ròng FY27 đạt 4,50–5,25 tỷ đô la (kèm phí hưu trí một lần 250–400 triệu đô la và áp lực thuế quan ròng khoảng 300 triệu đô la)",
       "due": "FY27",
       "status": "open"
+    },
+    {
+      "ticker": "RBRK",
+      "who": "Bipul Sinha (CEO Rubrik) / Kiran Choudary (CFO)",
+      "said_on": "2026-11-30",
+      "source": "Rubrik Q3 FY2027 earnings release + call 30/11/2026 (Business Wire/Stockwatch)",
+      "promise": "Guidance cả năm FY2027: doanh thu 1.732-1.734 tỷ đô la, EPS non-GAAP 0,70-0,72 đô la, ARR đăng ký 1.900-1.904 tỷ đô la, dòng tiền tự do 332-342 triệu đô la",
+      "due": "FY2027 (quý 4 kết thúc 31/01/2027, kiểm chứng tại earnings Q4)",
+      "status": "open"
+    },
+    {
+      "ticker": "RBRK",
+      "who": "Bipul Sinha (CEO Rubrik) / Kiran Choudary (CFO)",
+      "said_on": "2026-11-30",
+      "source": "Rubrik Q3 FY2027 earnings release 30/11/2026 (Business Wire/Stockwatch)",
+      "promise": "Guidance Q4 FY2027: doanh thu 456-458 triệu đô la, EPS non-GAAP 0,07-0,09 đô la, biên đóng góp ARR đăng ký khoảng 17,5%",
+      "due": "Q4 FY2027 (kết thúc 31/01/2027)",
+      "status": "open"
     }
   ]
 }
