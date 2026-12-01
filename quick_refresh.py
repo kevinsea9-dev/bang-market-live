@@ -5861,6 +5861,173 @@ def ensure_sec_deflines(h):
         return h
 
 
+def sync_dividend_live(h):
+    """GIÁ SỐNG CHO MỤC CỔ TỨC (Tom lệnh 01/12 14:20 — "các mã giá
+    đóng toàn bộ 25/11, không phù hợp nữa, phải theo giá hiện tại"):
+    mục sec-dividend là HTML tĩnh viết tay 24-26/11, không renderer
+    nào chạm vào -> giá + trạng thái vùng + lợi tức đóng băng ở
+    25/11 (có khối 23/11). Lượt này chạy cuối pipeline như
+    restyle_pills: quét từng khối trong sec-dividend, viết lại GIÁ
+    theo prices.json lượt này; tính lại các số PHÁI SINH từ chính
+    con số cổ tức đã ghi trong khối (lợi tức % = cổ tức năm / giá
+    mới · số cp per $10K = 10000 / giá mới · thu nhập tháng = số cp
+    × cổ tức tháng); trạng thái vùng (khối kế hoạch góp) tính lại
+    theo zones.json khi mã có vùng; dòng chân "Giá đóng cửa
+    23/11..." -> dấu giá trực tiếp. Mã không có trong prices.json
+    (quỹ/OTC) -> giữ nguyên khối. Không thêm/bớt khối (healthcheck
+    đếm 5 nhóm 18/11/6/10/21)."""
+    try:
+        b = _sec_bounds(h, "sec-dividend")
+        if not b:
+            return h
+        try:
+            _pj = json.load(open(os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "prices.json")))["q"]
+            prices = {k: tuple(v) for k, v in _pj.items()}
+        except Exception:
+            return h
+        if not prices:
+            return h
+        zones = _zones_local()
+        if isinstance(zones, tuple):
+            zones = zones[0]
+        s, e = b
+        seg = h[s:e]
+        # DPS suy ra cho khối chỉ ghi lợi tức % (khối kế hoạch góp):
+        # lưu 1 lần vào dividend_dps.json để các lượt sau không
+        # trôi số vì làm tròn.
+        dps_path = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "dividend_dps.json")
+        try:
+            dps_map = json.load(open(dps_path))
+        except Exception:
+            dps_map = {}
+        dps_dirty = False
+
+        def _num(x):
+            return float(str(x).replace(".", "").replace(",", ".")) \
+                if isinstance(x, str) else float(x)
+
+        def _fmt(x, dec=2):
+            # số thuần kiểu VN, KHÔNG kèm $ (nơi cần $ tự cộng)
+            if dec == 2:
+                s = fmt_price_vn(x)
+                return s[1:] if s.startswith("$") else s
+            return (f"{x:,.{dec}f}".replace(",", "X")
+                    .replace(".", ",").replace("X", "."))
+
+        n_upd = 0
+        parts = re.split(r'(?=<div class="alert)', seg)
+        for idx, blk in enumerate(parts):
+            m = re.search(r'ai36tk">([A-Z0-9.]+)<', blk)
+            if not m or m.group(1) not in prices:
+                continue
+            t = m.group(1)
+            px, pct = prices[t]
+            if not px:
+                continue
+            orig = blk
+            # --- GIÁ: số $ đầu tiên sau chip tên mã
+            pm = re.search(r'(\$)([\d.]+,\d{2}|[\d.]+)(?=\s*(?:·|\(|</b>|—))',
+                           blk[m.end():])
+            old_px = None
+            if pm:
+                try:
+                    old_px = _num(pm.group(2))
+                except Exception:
+                    old_px = None
+                pos = m.end() + pm.start()
+                blk = (blk[:pos] + "$" + _fmt(px)
+                       + blk[m.end() + pm.end():])
+            # DPS của khối kế hoạch góp: suy từ lợi tức % × GIÁ TĨNH
+            # trong khối (giá mới sẽ làm sai DPS ngay lượt đầu)
+            gm0 = re.search(r'💰 Cổ tức ([\d.,]+)%', orig)
+            if gm0 and t not in dps_map and old_px:
+                dps_map[t] = _num(gm0.group(1)) / 100.0 * old_px
+                dps_dirty = True
+            # --- biến thể thu nhập: $D/tháng · Y% · ~$M/tháng (≈S cp)
+            im = re.search(
+                r'\$([\d.,]+)/tháng[^·]*· ([\d.,]+)% · ~\$([\d.,]+)/tháng '
+                r'\(≈([\d.,]+) cp\)', blk)
+            if im:
+                d = _num(im.group(1))
+                sh = 10000.0 / px
+                y = d * 12.0 / px * 100.0
+                mo = sh * d
+                blk = (blk[:im.start()]
+                       + f"${_fmt(d, 4)}/tháng · {_fmt(y, 1)}% · "
+                       + f"~${_fmt(mo, 0)}/tháng (≈{_fmt(sh, 1)} cp)"
+                       + blk[im.end():])
+            else:
+                # biến thể LTCO: Cổ tức $A/năm · lợi tức Y%
+                lm = re.search(r'(Cổ tức \$[\d.,]+/năm · lợi tức )'
+                               r'([\d.,]+)%', blk)
+                if lm:
+                    am = re.search(r'Cổ tức \$([\d.,]+)/năm', blk)
+                    if am:
+                        y = _num(am.group(1)) / px * 100.0
+                        blk = (blk[:lm.start()] + lm.group(1)
+                               + _fmt(y) + "%" + blk[lm.end():])
+                # biến thể kế hoạch góp: 💰 Cổ tức Y%
+                gm = re.search(r'(💰 Cổ tức )([\d.,]+)%', blk)
+                if gm and t in dps_map:
+                    y = dps_map[t] / px * 100.0
+                    blk = (blk[:gm.start()] + gm.group(1) + _fmt(y)
+                           + "%" + blk[gm.end():])
+            # --- trạng thái vùng (khối kế hoạch góp có <b> trạng thái)
+            z = zones.get(t) if zones else None
+            if z and z.get("entry"):
+                st = _zone_state_of(z, px)
+                lbl = {"IN": "🟢 TRONG VÙNG MUA",
+                       "BELOW": "🟡 DƯỚI VÙNG — SẮP VÀO",
+                       "ABOVE": "⚪ TRÊN VÙNG MUA",
+                       "BROKEN": "🔴 GÃY CẮT"}.get(st)
+                if lbl:
+                    _col = {"🟢": "#4ade80", "🟡": "#facc15",
+                            "⚪": "#e5e7eb", "🔴": "#f87171"}[
+                                lbl.split(" ", 1)[0]]
+
+                    def _st_rep(mm, _lbl=lbl, _col=_col):
+                        g1 = re.sub(r'color:#[0-9a-fA-F]{6}',
+                                    f'color:{_col}', mm.group(1),
+                                    count=1)
+                        return (g1 + _lbl.split(" ", 1)[0] + " "
+                                + _lbl.split(" ", 1)[1])
+                    blk = re.sub(
+                        r'(<b[^>]*>)(🟢|🟡|⚪|🔴) [^<·]+',
+                        _st_rep, blk, count=1)
+            # --- dấu ngày cũ -> giá trực tiếp
+            blk = re.sub(r'\(đóng 25/11\)',
+                         f'({fmt_pct_vn(pct)} hôm nay · giá trực tiếp)',
+                         blk)
+            blk = re.sub(r'Giá đóng cửa 23/11/2026[^<]*',
+                         'Giá trực tiếp theo bảng giá · cổ tức theo '
+                         'công bố gần nhất', blk)
+            if blk != orig:
+                parts[idx] = blk
+                n_upd += 1
+        seg2 = "".join(parts)
+        seg2 = seg2.replace(
+            "Giá + lợi tức: ảnh tĩnh đóng 25/11/2026 (StockAnalysis).",
+            "Giá trực tiếp theo bảng giá · lợi tức tính lại theo "
+            "giá hiện tại · cổ tức theo công bố gần nhất.")
+        if dps_dirty:
+            try:
+                json.dump(dps_map, open(dps_path, "w"), indent=1)
+            except Exception:
+                pass
+        if n_upd:
+            print(f"  dividend live sync: {n_upd} khối cập nhật giá",
+                  file=sys.stderr)
+            h = h[:s] + seg2 + h[e:]
+        return h
+    except Exception as e:
+        print(f"  ! sync_dividend_live: {e}", file=sys.stderr)
+        return h
+
+
 def stamp_version(h, repo_dir):
     """Tom lệnh 15/10 (~12:30): bạn bè không nhận được update — cache kẹt.
     Mỗi lượt ghi version.json + đóng dấu meta board-v vào HTML.
@@ -8683,6 +8850,7 @@ def main():
         h = boom_reapply(h)
         h = restyle_pills(h)
         h = ensure_sec_deflines(h)
+        h = sync_dividend_live(h)
         h = dash_top_merge(h)
         h, _v = stamp_version(h, a.repo_dir)
         # Đồng bộ version.json cạnh file canon (bản Files) — stamp_version chỉ ghi
@@ -9069,6 +9237,7 @@ def main():
     h = boom_reapply(h)
     h = restyle_pills(h)
     h = ensure_sec_deflines(h)
+    h = sync_dividend_live(h)
     h = dash_top_merge(h)
     h, _v = stamp_version(h, a.repo_dir)
     # Đồng bộ version.json cạnh file canon (bản Files) — xem chú thích ở lượt stamp trên.
