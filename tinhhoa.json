@@ -1,28 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "MRVL",
-   "name": "Marvell Technology, Inc.",
-   "date": "2026-12-01",
-   "when": "T3 01/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.1,
-   "rev_est": "$3.15B",
-   "implied": "±10.7%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat/TipRanks 30/11: EPS non-GAAP $1,10, +44,7% YoY; DT $3,15 tỷ, +52%). Guidance công ty: DT $3,15 tỷ ±5%, EPS non-GAAP $1,10 ±$0,05. Điểm nhìn: chip AI tùy chỉnh + networking cho hyperscaler — guidance quý tới quan trọng hơn số quý này. Tom giữ 2 cp Sổ 2 @ ~$266,50. ⚪ Vùng Sổ 2 cũ đã tạm vô hiệu — chờ dựng nền, chưa có vùng duyệt mới."
-  },
-  {
-   "ticker": "CRDO",
-   "name": "Credo Technology Group Holding Ltd",
-   "date": "2026-12-01",
-   "when": "T3 01/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.29,
-   "rev_est": "$531.84M",
-   "implied": "±16.8%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat 30/11: EPS $1,29; DT $531,84 triệu, +98% YoY). Điểm nhìn: cáp AEC + quang học cho trung tâm dữ liệu AI; rủi ro tập trung khách hàng lớn. ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — chưa có vùng duyệt mới, chỉ theo dõi kết quả."
-  },
-  {
    "ticker": "TCOM",
    "name": "Trip.com Group Limited",
    "date": "2026-12-01",
@@ -31,29 +9,7 @@
    "eps_est": 1.23,
    "rev_est": "$2.82B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp lượt chốt 05:37 16/11 (Nasdaq ghi 16/11, vốn hóa $27,2B ≥ $20B; call 19:00 ET). Điểm nhìn: đặt phòng/du lịch TQ + biên lợi nhuận; kỳ vọng EPS $1,07 (Nasdaq) — MarketBeat/Zacks ghi $1,23, DT $2,82 tỷ. [13:55 PT 16/11: CHƯA RA SỐ — tới 16:53 ET vẫn chưa có bản tin Q3 trên IR/PR Newswire; call 19:00 ET chưa xác nhận được (MarketBeat ghi call 23/11 — mâu thuẫn chưa rõ); TipRanks ghi 23/11 đã xác nhận — nếu tối nay không ra số thì dời sang 23/11. Đóng 16/11 $44,27 (+1,58%), AH ~$44,28 (+0,02%, thanh khoản mỏng, các nguồn chênh nhau).] ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [15:45 PT 16/11: VẪN CHƯA RA SỐ — MarketBeat vẫn N/A, call 19:00 ET (~15 phút nữa); AH ~$44,03 (Finnhub 16:36 ET), gần như đứng yên.] [17:37 PT 16/11: VẪN CHƯA RA SỐ — sau call 19:00 ET vẫn không có bản tin Q3 trên MarketBeat/Finnhub (EPS vẫn N/A); TipRanks ghi 23/11 đã xác nhận — nhiều khả năng dời sang 23/11. Giữ PENDING, chờ xác nhận sáng mai.] [01:40 PT 17/11: ĐÃ XÁC MINH — 16/11 KHÔNG ra số: MarketBeat EPS/DT vẫn N/A, Finnhub không có giá trị thực, không có bản tin Q3 trên IR/PR Newswire; TipRanks xác nhận ngày mới 23/11 — dời entry sang 23/11 AMC, giữ PENDING.] [13:37 PT 23/11: CHƯA RA SỐ — MarketBeat/Finnhub/arincen 23/11 đều ghi ngày mới 01/12 (chiều); AH $41,10 đứng yên (+0,00%) — dời entry sang 01/12 AMC, kỳ vọng EPS $1,23 (MarketBeat/Zacks; Nasdaq từng ghi $1,07). Call 02/12 07:00 ET.]"
-  },
-  {
-   "ticker": "NTAP",
-   "name": "NetApp, Inc.",
-   "date": "2026-12-01",
-   "when": "T3 01/12 AMC",
-   "status": "PENDING",
-   "eps_est": 2.61,
-   "rev_est": "$2.11B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat/Zacks 30/11: EPS $2,61, +27% YoY; DT $2,11 tỷ, +24% YoY). Điểm nhìn: mảng lưu trữ all-flash + nhu cầu AI/hyperscaler; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
-   "ticker": "MDB",
-   "name": "MongoDB, Inc.",
-   "date": "2026-12-01",
-   "when": "T3 01/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.61,
-   "rev_est": "$762.47M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat 30/11: EPS $1,61; DT $762,47 triệu). Điểm nhìn: Atlas + AI (vector search) — tăng trưởng doanh thu đăng ký là số quyết định; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ — nạp lượt chốt 05:37 16/11 (Nasdaq ghi 16/11, vốn hóa $27,2B ≥ $20B; call 19:00 ET). Điểm nhìn: đặt phòng/du lịch TQ + biên lợi nhuận; kỳ vọng EPS $1,07 (Nasdaq) — MarketBeat/Zacks ghi $1,23, DT $2,82 tỷ. [13:55 PT 16/11: CHƯA RA SỐ — tới 16:53 ET vẫn chưa có bản tin Q3 trên IR/PR Newswire; call 19:00 ET chưa xác nhận được (MarketBeat ghi call 23/11 — mâu thuẫn chưa rõ); TipRanks ghi 23/11 đã xác nhận — nếu tối nay không ra số thì dời sang 23/11. Đóng 16/11 $44,27 (+1,58%), AH ~$44,28 (+0,02%, thanh khoản mỏng, các nguồn chênh nhau).] ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [15:45 PT 16/11: VẪN CHƯA RA SỐ — MarketBeat vẫn N/A, call 19:00 ET (~15 phút nữa); AH ~$44,03 (Finnhub 16:36 ET), gần như đứng yên.] [17:37 PT 16/11: VẪN CHƯA RA SỐ — sau call 19:00 ET vẫn không có bản tin Q3 trên MarketBeat/Finnhub (EPS vẫn N/A); TipRanks ghi 23/11 đã xác nhận — nhiều khả năng dời sang 23/11. Giữ PENDING, chờ xác nhận sáng mai.] [01:40 PT 17/11: ĐÃ XÁC MINH — 16/11 KHÔNG ra số: MarketBeat EPS/DT vẫn N/A, Finnhub không có giá trị thực, không có bản tin Q3 trên IR/PR Newswire; TipRanks xác nhận ngày mới 23/11 — dời entry sang 23/11 AMC, giữ PENDING.] [13:37 PT 23/11: CHƯA RA SỐ — MarketBeat/Finnhub/arincen 23/11 đều ghi ngày mới 01/12 (chiều); AH $41,10 đứng yên (+0,00%) — dời entry sang 01/12 AMC, kỳ vọng EPS $1,23 (MarketBeat/Zacks; Nasdaq từng ghi $1,07). Call 02/12 07:00 ET.] [13:45 PT 01/12: CHƯA RA SỐ — tới giờ này chưa có bản tin Q3 trên MarketBeat/PR Newswire (EPS vẫn N/A); AH $41,26 (-0,12%, Finnhub 16:21 ET) gần như đứng yên. Call 19:00 ET (16:00 PT) chưa diễn ra — giống mẫu trễ 16/11 và 23/11. Giữ PENDING, Cú Đêm kiểm tra lại.]"
   },
   {
    "ticker": "NIO",
@@ -92,6 +48,78 @@
    "essence": "EPS hụt ($0,37 vs $0,40 kỳ vọng; lợi nhuận ròng -19% YoY), doanh thu $1,21 tỷ vượt nhẹ (+4,8% YoY) → premarket -4,2%."
   },
   {
+   "ticker": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "DONE",
+   "eps_est": 1.1,
+   "rev_est": "$3.15B",
+   "implied": "±10.7%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat/TipRanks 30/11: EPS non-GAAP $1,10, +44,7% YoY; DT $3,15 tỷ, +52%). Guidance công ty: DT $3,15 tỷ ±5%, EPS non-GAAP $1,10 ±$0,05. Điểm nhìn: chip AI tùy chỉnh + networking cho hyperscaler — guidance quý tới quan trọng hơn số quý này. Tom giữ 2 cp Sổ 2 @ ~$266,50. ⚪ Vùng Sổ 2 cũ đã tạm vô hiệu — chờ dựng nền, chưa có vùng duyệt mới. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,11 vs kỳ vọng $1,10 (BusinessWire/TipRanks); DT $3,155 tỷ vs $3,15 tỷ (+52% YoY), data center $2,65 tỷ (+75%). Guidance Q4 DT $3,9 tỷ ±5% vs $3,73 tỷ, EPS $1,47 ±$0,09 vs $1,36. Đóng phiên $153,67 (+6,03%); AH $148,59 (-3,31%, Finnhub 16:24 ET, thanh khoản mỏng). ⚪ Vùng Sổ 2 cũ $218–228 đã tạm vô hiệu — giá sau báo cáo xa dưới vùng, không phải báu vật.]",
+   "eps_act": 1.11,
+   "rev_act": "$3.155B",
+   "verdict": "BEAT",
+   "guidance": "Q4 FY27: DT $3,9 tỷ ±5% (vượt kỳ vọng $3,73 tỷ), EPS non-GAAP $1,47 ±$0,09 (vượt $1,36); nâng triển vọng FY28; Lumentum (all-stock, ký 01/11) dự kiến chốt cuối 2027.",
+   "reaction_pct": "-3,31% after-hours (thanh khoản mỏng)",
+   "price_after": 148.59,
+   "essence": "DT kỷ lục $3,155 tỷ (+52% YoY), data center +75% lên $2,65 tỷ; guidance Q4 vượt hẳn kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news sau khi đã +6% trong phiên."
+  },
+  {
+   "ticker": "CRDO",
+   "name": "Credo Technology Group Holding Ltd",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "DONE",
+   "eps_est": 1.29,
+   "rev_est": "$531.84M",
+   "implied": "±16.8%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat 30/11: EPS $1,29; DT $531,84 triệu, +98% YoY). Điểm nhìn: cáp AEC + quang học cho trung tâm dữ liệu AI; rủi ro tập trung khách hàng lớn. ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — chưa có vùng duyệt mới, chỉ theo dõi kết quả. [13:37 PT 01/12: ĐÃ RA SỐ — EPS điều chỉnh $1,36 vs kỳ vọng $1,29 (IBD/FactSet); DT $540,2 triệu vs $531,8 triệu (+102% YoY, từ $268 triệu cùng kỳ). Guidance Q3 DT ~$650 triệu. Đóng phiên $117,02 (-2,83%); AH $108,90 (-6,94%, Finnhub 16:23 ET, thanh khoản mỏng). ⚪ Vùng Sổ 2 cũ $150–162 đã gãy cắt $140 — giá sau báo cáo dưới cắt, không phải báu vật.]",
+   "eps_act": 1.36,
+   "rev_act": "$540.2M",
+   "verdict": "BEAT",
+   "guidance": "Q3 FY27: DT ~$650 triệu (điểm giữa), vượt kỳ vọng.",
+   "reaction_pct": "-6,94% after-hours (thanh khoản mỏng)",
+   "price_after": 108.9,
+   "essence": "Vượt cả EPS ($1,36 vs $1,29) lẫn DT ($540,2 triệu, +102% YoY); guidance quý tới ~$650 triệu vượt kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news."
+  },
+  {
+   "ticker": "NTAP",
+   "name": "NetApp, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "DONE",
+   "eps_est": 2.61,
+   "rev_est": "$2.11B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat/Zacks 30/11: EPS $2,61, +27% YoY; DT $2,11 tỷ, +24% YoY). Điểm nhìn: mảng lưu trữ all-flash + nhu cầu AI/hyperscaler; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $2,84 vs kỳ vọng $2,61 (MarketBeat/FiscalAI); DT $2,30 tỷ vs $2,11 tỷ (+35% YoY), all-flash $1,48 tỷ (+45%), public cloud $204 triệu (+19%). Nâng FY27: DT $8,925–9,175 tỷ, EPS non-GAAP $11,10–11,40. Đóng phiên $179,74 (+6,23%); AH $177,02 (-1,51%, Finnhub 16:04 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả.]",
+   "eps_act": 2.84,
+   "rev_act": "$2.30B",
+   "verdict": "BEAT",
+   "guidance": "Nâng cả năm FY27: DT $8,925–9,175 tỷ, EPS non-GAAP $11,10–11,40 (vượt xa kỳ vọng $9,70/$8,2 tỷ); Q3 EPS $2,85–2,95.",
+   "reaction_pct": "-1,51% after-hours (thanh khoản mỏng)",
+   "price_after": 177.02,
+   "essence": "DT kỷ lục $2,30 tỷ (+35% YoY), all-flash +45% lên $1,48 tỷ; nâng mạnh guidance cả năm — cổ phiếu chỉ lùi nhẹ AH sau khi đã +6,2% trong phiên."
+  },
+  {
+   "ticker": "MDB",
+   "name": "MongoDB, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "DONE",
+   "eps_est": 1.61,
+   "rev_est": "$762.47M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/11 (MarketBeat 30/11: EPS $1,61; DT $762,47 triệu). Điểm nhìn: Atlas + AI (vector search) — tăng trưởng doanh thu đăng ký là số quyết định; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:37 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,68 vs kỳ vọng $1,61 (PR Newswire/MarketBeat); DT $781,7 triệu vs $762,47 triệu (+24% YoY), Atlas +29%, FCF $169,2 triệu; quý GAAP lãi thứ 4 liên tiếp. Guidance Q4 DT $814–819 triệu, EPS $1,75–1,79; FY27 DT $3,055–3,060 tỷ, EPS $6,64–6,68. Đóng phiên $336,00 (+2,47%); AH $317,00 (-5,65%, Finnhub 16:24 ET, thanh khoản mỏng) — Seeking Alpha ghi AH rơi sâu hơn -12,4% lúc muộn hơn trong phiên AH. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả.]",
+   "eps_act": 1.68,
+   "rev_act": "$781.7M",
+   "verdict": "BEAT",
+   "guidance": "Q4 FY27: DT $814–819 triệu, EPS non-GAAP $1,75–1,79 (vượt kỳ vọng $805,5 triệu/$1,73); cả năm FY27 EPS $6,64–6,68 (vượt xa $5,34).",
+   "reaction_pct": "-5,65% after-hours (thanh khoản mỏng)",
+   "price_after": 317,
+   "essence": "Vượt cả EPS ($1,68 vs $1,61) lẫn DT ($781,7 triệu, +24% YoY; Atlas +29%) và nâng guidance cả năm — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news."
+  },
+  {
    "ticker": "OKTA",
    "name": "Okta, Inc.",
    "date": "2026-12-01",
@@ -108,6 +136,94 @@
    "reaction_pct": "-7,22% after-hours (thanh khoản mỏng)",
    "price_after": 191.38,
    "essence": "Vượt cả EPS ($1,04 vs $0,93 kỳ vọng) lẫn doanh thu ($834 triệu, +12% YoY; cRPO +15% lên $2,671 tỷ) — nhưng guidance Q4 thận trọng kéo giá after-hours -7,2% về $191,38."
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "date": "2026-12-02",
+   "when": "T4 02/12 AMC",
+   "status": "PENDING",
+   "eps_est": 3.45,
+   "rev_est": "$11.46B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat 01/12: EPS $3,45; DT $11,46 tỷ; call 17:00 ET). Điểm nhìn: Agentforce/AI + tăng trưởng doanh thu đăng ký. Sổ 3 Vào $214–224 / Chốt $252→$268 / Cắt đóng <$207."
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "date": "2026-12-02",
+   "when": "T4 02/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.6,
+   "rev_est": "$1.65B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat 01/12: EPS $0,60; DT $1,65 tỷ; call 17:00 ET). Điểm nhìn: tăng trưởng product revenue + Cortex AI. Sổ 2 Vào $268–282 / Chốt $327→$340 / Cắt đóng <$258."
+  },
+  {
+   "ticker": "ZS",
+   "name": "Zscaler, Inc.",
+   "date": "2026-12-02",
+   "when": "T4 02/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.16,
+   "rev_est": "$937.73M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat 01/12: EPS $1,16; DT $937,73 triệu). Điểm nhìn: tăng trưởng billings + nền tảng Zero Trust. Sổ 2 Vào $215–222 / Chốt $235→$250 / Cắt đóng <$205."
+  },
+  {
+   "ticker": "FIVE",
+   "name": "Five Below, Inc.",
+   "date": "2026-12-02",
+   "when": "T4 02/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.2,
+   "rev_est": "$1.24B",
+   "implied": "±8.8%",
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat 01/12: EPS $1,20; DT $1,24 tỷ; biến động kỳ vọng ±8,8% — FlashAlpha). Điểm nhìn: bán lẻ giá rẻ — doanh số cùng cửa hàng + guidance Q4 mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "AEO",
+   "name": "American Eagle Outfitters, Inc.",
+   "date": "2026-12-02",
+   "when": "T4 02/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.51,
+   "rev_est": "$1.45B",
+   "implied": "±16.1%",
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat/TipRanks 01/12: EPS $0,51; DT $1,45 tỷ; biến động kỳ vọng ±16,1% — FlashAlpha). Điểm nhìn: bán lẻ — doanh số cùng cửa hàng + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "BMO",
+   "name": "Bank of Montreal",
+   "date": "2026-12-02",
+   "when": "T4 02/12 BMO",
+   "status": "PENDING",
+   "eps_est": 2.66,
+   "rev_est": "$7.06B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat 01/12: EPS $2,66; DT $7,06 tỷ). Điểm nhìn: ngân hàng lớn Canada — biên lãi ròng + dự phòng nợ xấu. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "BNS",
+   "name": "Bank of Nova Scotia",
+   "date": "2026-12-02",
+   "when": "T4 02/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.54,
+   "rev_est": "$7.37B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat 01/12: EPS $1,54; DT $7,37 tỷ). Điểm nhìn: ngân hàng lớn Canada — biên lãi ròng + dự phòng nợ xấu. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "M",
+   "name": "Macy's, Inc.",
+   "date": "2026-12-02",
+   "when": "T4 02/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.18,
+   "rev_est": "$4.69B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/12 (MarketBeat 01/12: lỗ -$0,18/cp; DT $4,69 tỷ). Điểm nhìn: bán lẻ — doanh số cùng cửa hàng + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
   },
   {
    "ticker": "BRC",

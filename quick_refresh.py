@@ -1772,6 +1772,14 @@ def update_zone_badges(h, prices, state_path):
     return h, events
 
 
+def _big_px(px):
+    """Giá hiện tại IN ĐẬM + TO trong khung đầu khối (Tom lệnh 01/12
+    13:39 — 'anh đâu thấy giá hiện tại, rất quan trọng'): giá phải
+    là thứ mắt thấy đầu tiên, không chìm giữa dòng chữ thường."""
+    return (f'<b style="font-size:1.3em;font-weight:900">'
+            f'{_lt_money(px)}</b>')
+
+
 def _zone_chip_text(t, px, st, z, bare=False):
     """(cls, text) của khung vùng: tên mã + trạng thái + giá + vùng + cắt.
     Dùng chung cho hàng bảng (tr) và khối FOCUS (div).
@@ -1784,7 +1792,7 @@ def _zone_chip_text(t, px, st, z, bare=False):
         _obs = z.get("obs") if isinstance(z, dict) else None
         _obstr = f" · Quan sát ${_obs:g}" if _obs else ""
         return ("zchip-n", f'<span class="ai36tk">{t}</span> · ⏳ CHỜ DỰNG NỀN'
-                f' · Giá {_lt_money(px)}{_obstr}')
+                f' · Giá {_big_px(px)}{_obstr}')
     lo, hi = z["entry"]
     note = (z.get("note") or "").upper()
     if "TAM VO HIEU" in note or "TEMP-INVALID" in note:
@@ -1794,7 +1802,7 @@ def _zone_chip_text(t, px, st, z, bare=False):
         # entry của mã, ghi rõ là vùng cũ chỉ tham chiếu.
         _ref = [f'<span class="ai36tk">{t}</span> · ⏸️ VÙNG TẠM TREO — '
                 f'CHỜ DỰNG NỀN',
-                f"Giá {_lt_money(px)}",
+                f"Giá {_big_px(px)}",
                 f"Vùng tham chiếu {_lt_money(lo)}–{_lt_money(hi)}"]
         _tg = z.get("targets") or z.get("tp") or []
         if len(_tg) >= 2:
@@ -1813,7 +1821,7 @@ def _zone_chip_text(t, px, st, z, bare=False):
     # LUẬT HIGHLIGHT ĐỦ BỘ (Tom 11/11): mã gốc = chip VÀNG ai36tk như AI 36;
     # dải đủ 4 nhãn Vùng mua · Bán · Target · Cắt ngay tại khối (trước đây
     # Target chìm trong chuỗi "Chốt $A→$B", không nhãn riêng).
-    parts = [f'<span class="ai36tk">{t}</span>', lab, f"Giá {_lt_money(px)}"]
+    parts = [f'<span class="ai36tk">{t}</span>', lab, f"Giá {_big_px(px)}"]
     if not bare:
         parts.append(f"Vùng mua {_lt_money(lo)}–{_lt_money(hi)}")
         tg = z.get("targets") or []
@@ -6075,8 +6083,9 @@ def _comp_line(u, v, px, zones, suffix=""):
             f"{u}</span>")
     sky = ('<span style="background:#7dd3fc;color:#131313;font-weight:900;'
            'padding:1px 7px;border-radius:5px">'
-           f'<span data-px="{v}">{v} {_lt_money(vpx)}</span></span>')
-    moon = " · 🌙 24H" if v in LEV_24H else ""
+           f'<span data-px="{v}" style="font-size:1.22em">'
+           f'{v} {_lt_money(vpx)}</span></span>')
+    moon = MOON24_BADGE if v in LEV_24H else ""
     head = (f"{gold} ↳ XE X2 · SỔ 3 CHỈ DAYTRADE: {sky} "
             f'<span data-pct="{v}">({fmt_pct_vn(vpct)})</span>{moon}')
     warn = COMP_WARN.get(v)
@@ -6395,18 +6404,28 @@ def _unified_veh(t, prices, zones):
     return ""
 
 
-def _zone_pills_z(z):
+def _zone_pills_z(z, px=None, moon=False):
     """Như _zone_pills nhưng nhận thẳng dict vùng (dùng cho các
     renderer đã có sẵn z trong tay — khối cặp Đòn Bẩy, dải ĐÒN BẨY
     MẠNH; Tom lệnh 01/12: mục Đòn Bẩy thiếu highlight kiểu Cổ tức
-    thì khó coi — mọi khối/dòng có vùng duyệt đều phải có dải 4 ô)."""
+    thì khó coi — mọi khối/dòng có vùng duyệt đều phải có dải 4 ô).
+    px (Tom lệnh 01/12 13:39 — "anh đâu thấy giá hiện tại, rất quan
+    trọng"): giá hiện tại thành Ô ĐẦU TIÊN của dải, màu xanh da trời
+    riêng, để mắt thấy giá trước cả vùng/chốt/cắt.
+    moon (Tom lệnh 01/12 13:41): xe chạy được phiên đêm thì thêm ô
+    🌙 CHẠY 24H nền chàm ở CUỐI dải — dấu mặt trăng phải nổi bật."""
     if not z or not z.get("entry"):
         return ""
     lo, hi = z["entry"]
     _P = "padding:0 5px;border-radius:4px;font-weight:700"
-    parts = [f'<span style="background:rgba(34,197,94,.28);'
-             f'color:#bbf7d0;{_P}">🎯 Vùng mua '
-             f'{_lt_money(lo)}–{_lt_money(hi)}</span>']
+    parts = []
+    if px:
+        parts.append(f'<span style="background:rgba(125,211,252,.32);'
+                     f'color:#e0f2fe;{_P}">💲 Giá '
+                     f'{_lt_money(px)}</span>')
+    parts.append(f'<span style="background:rgba(34,197,94,.28);'
+                 f'color:#bbf7d0;{_P}">🎯 Vùng mua '
+                 f'{_lt_money(lo)}–{_lt_money(hi)}</span>')
     tg = z.get("targets") or []
     if tg:
         parts.append(f'<span style="background:rgba(239,68,68,.28);'
@@ -6424,19 +6443,23 @@ def _zone_pills_z(z):
         parts.append(f'<span style="background:rgba(251,146,60,.28);'
                      f'color:#fed7aa;{_P}">⛔ Cắt '
                      f'<{_lt_money(z["cut"])}</span>')
+    if moon:
+        parts.append(f'<span style="background:rgba(99,102,241,.5);'
+                     f'color:#e0e7ff;{_P}">🌙 CHẠY 24H</span>')
     return ('<div class="zonepills" style="margin:3px 0 1px;'
             'line-height:2">' + " · ".join(parts) + "</div>")
 
 
-def _zone_pills(t, zones):
+def _zone_pills(t, zones, px=None):
     """Dải highlight 4 ô màu kiểu mục Cổ tức (Tom lệnh 30/11/2026 —
     đầu ngày cho sec-daytrade, nhắc lại cùng ngày mở rộng MỌI mục
     khối mã vì daytrade + swing cứ thiếu hoài): 🎯 Vùng mua (xanh
     lá) · 🔴 Bán (đỏ) · 🏁 Target (vàng) · ⛔ Cắt (cam) — mỗi ô 1
     span nền màu riêng để mắt quét nhanh từng thành phần, số lấy
     đúng zones.json như zchip. Mã không có entry (watch-only)
-    -> '' (zchip đã khai rõ)."""
-    return _zone_pills_z(zones.get(t))
+    -> '' (zchip đã khai rõ). px: giá hiện tại thành ô đầu dải
+    (lệnh Tom 01/12 13:39)."""
+    return _zone_pills_z(zones.get(t), px)
 
 
 def render_unified_block(t, prices, zones, note_html="", extra_top="",
@@ -6454,7 +6477,9 @@ def render_unified_block(t, prices, zones, note_html="", extra_top="",
         out.append(extra_top)
     out.append(hdr)
     if pills:
-        _pr = _zone_pills(t, zones)
+        _pr = _zone_pills(t, zones,
+                          (prices.get(t) or [None])[0]
+                          if isinstance(prices, dict) else None)
         if _pr:
             out.append(_pr)
     veh = _unified_veh(t, prices, zones)
@@ -7652,6 +7677,13 @@ LEV_24H = {"SOXL", "SOXS", "SQQQ", "SNDU", "CONY", "CONI", "FIAT", "DRAM",
            "IRE", "MSTX", "BABX", "NFXL", "BOEU", "BMNU", "QCMU",
            "ARMG", "APPX", "AMAU", "APLX", "CRCG", "GEVX", "NVOX",
            "QLD", "WULX", "SSO", "BITX", "HIMZ", "MRNX", "UBRL"}
+# Huy hiệu 🌙 24H HIGHLIGHT (Tom lệnh 01/12 13:41 — xe chạy đêm phải
+# NỔI BẬT với dấu mặt trăng, không chìm dạng chữ thường): nền chàm
+# đêm + chữ sáng + đậm, dùng chung mọi dòng xe (khối cặp, _comp_line,
+# dải ĐÒN BẨY MẠNH, ô cuối dải highlight của xe).
+MOON24_BADGE = (' <span style="background:rgba(99,102,241,.5);'
+                'color:#e0e7ff;padding:0 6px;border-radius:4px;'
+                'font-weight:900">🌙 24H</span>')
 LEV_SELF = {"SOXL": "ETF x3 bán dẫn", "DRAM": "ETF 1x rổ memory"}
 # CONY: Tom chốt LẠI tối 3/11 (~22:50) — gom CONY vào khối COIN, nằm
 # ngay dưới hàng CONL vì Tom không muốn phải đi tìm riêng (thay quyết
@@ -7703,7 +7735,8 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
                      f'{ztxt}</div>')
         # HIGHLIGHT 4 Ô kiểu Cổ tức (Tom lệnh 01/12 — mục Đòn Bẩy
         # thiếu dải này thì khó coi): ngay dưới khung đầu khối.
-        _pl = _zone_pills_z(z)
+        # Ô đầu dải = giá hiện tại (lệnh Tom 01/12 13:39).
+        _pl = _zone_pills_z(z, upx)
         if _pl:
             lines.append(_pl)
     else:
@@ -7727,11 +7760,12 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
             vlabel = f"XE {mult} · SỔ 3 CHỈ DAYTRADE"
         sky = ('<span style="background:#7dd3fc;color:#131313;'
                'font-weight:900;padding:1px 7px;border-radius:5px">'
-               f'<span data-px="{v}">{v} {_lt_money(vpx)}</span></span>')
+               f'<span data-px="{v}" style="font-size:1.22em">'
+               f'{v} {_lt_money(vpx)}</span></span>')
         head = (f"{gold} ↳ {vlabel}: {sky} "
                 f'<span data-pct="{v}">({fmt_pct_vn(vpct)})</span>')
         if v in LEV_24H:
-            head += " · 🌙 24H"
+            head += MOON24_BADGE
         warn = COMP_WARN.get(v)
         if warn:
             head += f" · {warn}"
@@ -7770,7 +7804,7 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
             _vz = {"entry": [lo * r, hi * r],
                    "targets": [t * r for t in tg[:2]],
                    "cut": (z["cut"] * r) if z.get("cut") else None}
-            _vp = _zone_pills_z(_vz)
+            _vp = _zone_pills_z(_vz, vpx, moon=(v in LEV_24H))
             if _vp:
                 body += f"<br>{_vp}"
             # 05/11 (audit điểm 10): số dịch là SNAPSHOT tại lượt refresh
@@ -7974,13 +8008,15 @@ def update_leverage_pairs(h, prices):
                         f"({fmt_pct_vn(_upct)})"]
                 _vs = [f"{_v} {_lt_money(px[_v][0])} "
                        f"({fmt_pct_vn(px[_v][1])})"
+                       + (MOON24_BADGE if _v in LEV_24H else "")
                        for _v in _vehs if _v in px]
                 if _vs:
                     _seg.append(" · XE: " + " · ".join(_vs))
                 # HIGHLIGHT 4 Ô kiểu Cổ tức thay đoạn text Vùng/Chốt/
                 # Cắt thường (Tom lệnh 01/12: dải ĐÒN BẨY MẠNH thiếu
                 # highlight thì khó coi) — mã chưa có vùng -> ''.
-                _seg.append(_zone_pills_z(_z))
+                # Ô đầu dải = giá hiện tại (lệnh Tom 01/12 13:39).
+                _seg.append(_zone_pills_z(_z, _upx))
                 return ('<div class="levhot-row">'
                         + "".join(_seg) + "</div>")
 
