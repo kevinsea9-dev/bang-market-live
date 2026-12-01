@@ -8094,6 +8094,33 @@ def merge_fresh_sections(h, path):
             # của writer khác bị bỏ qua, crypto/ltalloc bị ghi đè trắng.
             fresher = fseg.count(marker) > hseg.count(marker)
             if fresher:
+                # 01/12 (dải ĐÒN BẨY MẠNH — Tom lệnh): dải strip không mang
+                # data-achip nên đếm marker không thấy nó; bản tươi nhiều
+                # khối hơn mà thay cả section sẽ NUỐT MẤT strip vừa dựng.
+                # Giữ strip từ bản nhớ sang bản tươi trước khi thay.
+                if sid == "sec-leverage" and 'class="levhot"' in hseg \
+                        and 'class="levhot"' not in fseg:
+                    try:
+                        _si = hseg.find('<div class="levhot">')
+                        _depth = 0
+                        _sj = _si
+                        for _mm in re.finditer(r'</?div\b[^>]*>',
+                                               hseg[_si:]):
+                            _depth += -1 if _mm.group(0).startswith('</') \
+                                else 1
+                            if _depth == 0:
+                                _sj = _si + _mm.end()
+                                break
+                        _strip = hseg[_si:_sj]
+                        _anchor = '<!-- LEV-PAIRS -->'
+                        if _anchor in fseg and _strip:
+                            fseg = fseg.replace(_anchor,
+                                                _anchor + _strip, 1)
+                            print("  merge fresh: giữ dải ĐÒN BẨY MẠNH "
+                                  "sang bản tươi sec-leverage", flush=True)
+                    except Exception as _se:
+                        print(f"  ! merge fresh levhot keep ({_se})",
+                              file=sys.stderr)
                 h = h[:hb[0]] + fseg + h[hb[1]:]
                 print(f"  merge fresh: giữ {sid} bản tươi "
                       f"({fseg.count(marker)} > {hseg.count(marker)} marker)",
@@ -8136,14 +8163,14 @@ def merge_fresh_sections(h, path):
             keep = []
             for rule in re.findall(r'[^{}]*\{[^{}]*\}', fresh_nocom):
                 sel = rule.split('{', 1)[0].strip()
-                if any(sel.startswith(p) for p in ('.divg-',)):
+                if any(sel.startswith(p) for p in ('.divg-', '.levhot')):
                     if sel not in mem_css:
                         keep.append(rule.strip())
             if keep:
                 add = ('\n/* giữ rule CSS tay thêm (merge_fresh_sections 23/11) */\n'
                        + '\n'.join(keep))
                 h = h[:hm.start(1)] + mem_css + add + h[hm.end(1):]
-                print(f"  merge fresh: giữ {len(keep)} rule CSS (.divg-) bản tươi",
+                print(f"  merge fresh: giữ {len(keep)} rule CSS (.divg-/.levhot) bản tươi",
                       flush=True)
     except Exception as e:
         print(f"  ! merge fresh CSS: {e}", file=sys.stderr)
