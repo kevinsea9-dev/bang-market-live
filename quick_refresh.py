@@ -6404,7 +6404,23 @@ def _unified_veh(t, prices, zones):
     return ""
 
 
-def _zone_pills_z(z, px=None, moon=False):
+def _name_chip_gold(t):
+    """Chip TÊN MÃ GỐC vàng đậm cỡ lớn — mở đầu dải highlight để mắt
+    biết ngay dải thuộc mã nào (Tom lệnh 01/12 13:44: 'không highlight
+    tên mã và ETF thì coi sao được')."""
+    return (f'<span style="background:linear-gradient(180deg,#ffe066,'
+            f'#f5c518);color:#111;padding:2px 9px;border-radius:5px;'
+            f'font-weight:900;font-size:15.5px">{t}</span>')
+
+
+def _name_chip_sky(t):
+    """Chip TÊN XE xanh da trời đậm cỡ lớn — cặp với chip vàng mã gốc."""
+    return (f'<span style="background:#7dd3fc;color:#131313;'
+            f'padding:2px 9px;border-radius:5px;font-weight:900;'
+            f'font-size:15.5px">{t}</span>')
+
+
+def _zone_pills_z(z, px=None, moon=False, name_chip=None):
     """Như _zone_pills nhưng nhận thẳng dict vùng (dùng cho các
     renderer đã có sẵn z trong tay — khối cặp Đòn Bẩy, dải ĐÒN BẨY
     MẠNH; Tom lệnh 01/12: mục Đòn Bẩy thiếu highlight kiểu Cổ tức
@@ -6413,39 +6429,46 @@ def _zone_pills_z(z, px=None, moon=False):
     trọng"): giá hiện tại thành Ô ĐẦU TIÊN của dải, màu xanh da trời
     riêng, để mắt thấy giá trước cả vùng/chốt/cắt.
     moon (Tom lệnh 01/12 13:41): xe chạy được phiên đêm thì thêm ô
-    🌙 CHẠY 24H nền chàm ở CUỐI dải — dấu mặt trăng phải nổi bật."""
+    🌙 CHẠY 24H nền chàm ở CUỐI dải — dấu mặt trăng phải nổi bật.
+    name_chip + ĐỘ TƯƠNG PHẢN (Tom lệnh 01/12 13:44 — "highlight
+    vùng mua bán cắt rất khó xem, không highlight tên mã và ETF"):
+    dải mở đầu bằng chip TÊN (vàng mã gốc / xanh xe), mọi ô chữ
+    15px đậm 800, nền đậm .55–.62 + chữ gần trắng — bản cũ nền
+    .28 + chữ pastel nên nhòe khó đọc trên điện thoại."""
     if not z or not z.get("entry"):
         return ""
     lo, hi = z["entry"]
-    _P = "padding:0 5px;border-radius:4px;font-weight:700"
+    _P = "padding:2px 8px;border-radius:5px;font-weight:800;font-size:15px"
     parts = []
+    if name_chip:
+        parts.append(name_chip)
     if px:
-        parts.append(f'<span style="background:rgba(125,211,252,.32);'
-                     f'color:#e0f2fe;{_P}">💲 Giá '
+        parts.append(f'<span style="background:rgba(2,132,199,.55);'
+                     f'color:#f0f9ff;{_P}">💲 Giá '
                      f'{_lt_money(px)}</span>')
-    parts.append(f'<span style="background:rgba(34,197,94,.28);'
-                 f'color:#bbf7d0;{_P}">🎯 Vùng mua '
+    parts.append(f'<span style="background:rgba(22,163,74,.55);'
+                 f'color:#f0fdf4;{_P}">🎯 Vùng mua '
                  f'{_lt_money(lo)}–{_lt_money(hi)}</span>')
     tg = z.get("targets") or []
     if tg:
-        parts.append(f'<span style="background:rgba(239,68,68,.28);'
-                     f'color:#fecaca;{_P}">🔴 Bán '
+        parts.append(f'<span style="background:rgba(220,38,38,.55);'
+                     f'color:#fef2f2;{_P}">🔴 Bán '
                      f'{_lt_money(tg[0])}</span>')
     if len(tg) >= 2:
-        parts.append(f'<span style="background:rgba(245,197,66,.30);'
-                     f'color:#fde68a;{_P}">🏁 Target '
+        parts.append(f'<span style="background:rgba(202,138,4,.58);'
+                     f'color:#fefce8;{_P}">🏁 Target '
                      f'{_lt_money(tg[0])}→{_lt_money(tg[1])}</span>')
     elif len(tg) == 1:
-        parts.append(f'<span style="background:rgba(245,197,66,.30);'
-                     f'color:#fde68a;{_P}">🏁 Target '
+        parts.append(f'<span style="background:rgba(202,138,4,.58);'
+                     f'color:#fefce8;{_P}">🏁 Target '
                      f'{_lt_money(tg[0])}</span>')
     if z.get("cut"):
-        parts.append(f'<span style="background:rgba(251,146,60,.28);'
-                     f'color:#fed7aa;{_P}">⛔ Cắt '
+        parts.append(f'<span style="background:rgba(234,88,12,.55);'
+                     f'color:#fff7ed;{_P}">⛔ Cắt '
                      f'<{_lt_money(z["cut"])}</span>')
     if moon:
-        parts.append(f'<span style="background:rgba(99,102,241,.5);'
-                     f'color:#e0e7ff;{_P}">🌙 CHẠY 24H</span>')
+        parts.append(f'<span style="background:rgba(79,70,229,.62);'
+                     f'color:#eef2ff;{_P}">🌙 CHẠY 24H</span>')
     return ('<div class="zonepills" style="margin:3px 0 1px;'
             'line-height:2">' + " · ".join(parts) + "</div>")
 
@@ -6458,8 +6481,9 @@ def _zone_pills(t, zones, px=None):
     span nền màu riêng để mắt quét nhanh từng thành phần, số lấy
     đúng zones.json như zchip. Mã không có entry (watch-only)
     -> '' (zchip đã khai rõ). px: giá hiện tại thành ô đầu dải
-    (lệnh Tom 01/12 13:39)."""
-    return _zone_pills_z(zones.get(t), px)
+    (lệnh Tom 01/12 13:39). Dải luôn mở đầu bằng chip tên mã vàng
+    (lệnh Tom 01/12 13:44)."""
+    return _zone_pills_z(zones.get(t), px, name_chip=_name_chip_gold(t))
 
 
 def render_unified_block(t, prices, zones, note_html="", extra_top="",
@@ -7681,9 +7705,9 @@ LEV_24H = {"SOXL", "SOXS", "SQQQ", "SNDU", "CONY", "CONI", "FIAT", "DRAM",
 # NỔI BẬT với dấu mặt trăng, không chìm dạng chữ thường): nền chàm
 # đêm + chữ sáng + đậm, dùng chung mọi dòng xe (khối cặp, _comp_line,
 # dải ĐÒN BẨY MẠNH, ô cuối dải highlight của xe).
-MOON24_BADGE = (' <span style="background:rgba(99,102,241,.5);'
-                'color:#e0e7ff;padding:0 6px;border-radius:4px;'
-                'font-weight:900">🌙 24H</span>')
+MOON24_BADGE = (' <span style="background:rgba(79,70,229,.62);'
+                'color:#eef2ff;padding:1px 7px;border-radius:4px;'
+                'font-weight:900;font-size:13.5px">🌙 24H</span>')
 LEV_SELF = {"SOXL": "ETF x3 bán dẫn", "DRAM": "ETF 1x rổ memory"}
 # CONY: Tom chốt LẠI tối 3/11 (~22:50) — gom CONY vào khối COIN, nằm
 # ngay dưới hàng CONL vì Tom không muốn phải đi tìm riêng (thay quyết
@@ -7735,8 +7759,9 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
                      f'{ztxt}</div>')
         # HIGHLIGHT 4 Ô kiểu Cổ tức (Tom lệnh 01/12 — mục Đòn Bẩy
         # thiếu dải này thì khó coi): ngay dưới khung đầu khối.
-        # Ô đầu dải = giá hiện tại (lệnh Tom 01/12 13:39).
-        _pl = _zone_pills_z(z, upx)
+        # Ô đầu dải = giá hiện tại (lệnh Tom 01/12 13:39), mở đầu
+        # bằng chip tên mã vàng (lệnh Tom 01/12 13:44).
+        _pl = _zone_pills_z(z, upx, name_chip=_name_chip_gold(u))
         if _pl:
             lines.append(_pl)
     else:
@@ -7804,7 +7829,8 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
             _vz = {"entry": [lo * r, hi * r],
                    "targets": [t * r for t in tg[:2]],
                    "cut": (z["cut"] * r) if z.get("cut") else None}
-            _vp = _zone_pills_z(_vz, vpx, moon=(v in LEV_24H))
+            _vp = _zone_pills_z(_vz, vpx, moon=(v in LEV_24H),
+                                name_chip=_name_chip_sky(v))
             if _vp:
                 body += f"<br>{_vp}"
             # 05/11 (audit điểm 10): số dịch là SNAPSHOT tại lượt refresh
@@ -8004,9 +8030,9 @@ def update_leverage_pairs(h, prices):
 
             def _hot_line(r):
                 _o, _u, _vehs, _z, _st, _pz, _upx, _upct = r
-                _seg = [f"<b>{_u}</b> {_lt_money(_upx)} "
+                _seg = [f"{_name_chip_gold(_u)} {_lt_money(_upx)} "
                         f"({fmt_pct_vn(_upct)})"]
-                _vs = [f"{_v} {_lt_money(px[_v][0])} "
+                _vs = [f"{_name_chip_sky(_v)} {_lt_money(px[_v][0])} "
                        f"({fmt_pct_vn(px[_v][1])})"
                        + (MOON24_BADGE if _v in LEV_24H else "")
                        for _v in _vehs if _v in px]
@@ -8015,8 +8041,10 @@ def update_leverage_pairs(h, prices):
                 # HIGHLIGHT 4 Ô kiểu Cổ tức thay đoạn text Vùng/Chốt/
                 # Cắt thường (Tom lệnh 01/12: dải ĐÒN BẨY MẠNH thiếu
                 # highlight thì khó coi) — mã chưa có vùng -> ''.
-                # Ô đầu dải = giá hiện tại (lệnh Tom 01/12 13:39).
-                _seg.append(_zone_pills_z(_z, _upx))
+                # Ô đầu dải = giá hiện tại (lệnh Tom 01/12 13:39),
+                # mở đầu chip tên mã vàng (lệnh Tom 01/12 13:44).
+                _seg.append(_zone_pills_z(_z, _upx,
+                                          name_chip=_name_chip_gold(_u)))
                 return ('<div class="levhot-row">'
                         + "".join(_seg) + "</div>")
 
