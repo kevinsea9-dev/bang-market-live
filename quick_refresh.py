@@ -4522,9 +4522,16 @@ def render_regime_strip(h, repo_dir):
     bg = {"RED": "rgba(220,38,38,.16)", "GREEN": "rgba(22,163,74,.16)",
           "YELLOW": "rgba(234,179,8,.14)"}[st["regime"]]
     if st["regime"] == "RED":
-        note = ("Hệ thống TẮT tín hiệu mua mới — chỉ quản trị vị thế theo cắt "
-                "cứng, canh vùng gom sâu Sổ 1 và chờ xác nhận đảo chiều "
-                "(SPY/QQQ đòi lại MA20). Bounce/capitulation chỉ là tham khảo.")
+        # VÁ GỐC 01/12 13:27 PT — đèn đỏ theo MA50 (compute_regime), MA20
+        # chỉ là mốc đòi lại trong phiên: khi cả hai ĐÃ đòi lại MA20 mà đèn
+        # vẫn đỏ (dưới MA50), ghi chú phải nói MA50, không nói MA20 nữa.
+        _a20 = bool(i) and all(
+            i.get(t, {}).get("close", 0) > i.get(t, {}).get("ma20", 0)
+            for t in ("SPY", "QQQ"))
+        _wait = "SPY/QQQ đòi lại MA50" if _a20 else "SPY/QQQ đòi lại MA20"
+        note = (f"Hệ thống TẮT tín hiệu mua mới — chỉ quản trị vị thế theo cắt "
+                f"cứng, canh vùng gom sâu Sổ 1 và chờ xác nhận đảo chiều "
+                f"({_wait}). Bounce/capitulation chỉ là tham khảo.")
     elif st["regime"] == "GREEN":
         note = "Trend khỏe — tín hiệu mua hoạt động bình thường theo vùng + cắt cứng."
     else:
@@ -5465,6 +5472,7 @@ def dash_top_merge(h):
     # 2 dòng, đuôi dài "còn ... nữa mới tới MA20". Chữ giữ cỡ rõ nét.
     # Thiếu dữ liệu cốt lõi -> rơi về layout v1 ở ngay dưới.
     body = None
+    _reclaimed20 = False  # VÁ GỐC 01/12 13:27 PT — cả hai đã đòi lại MA20?
     try:
         _ms = re.search(r"SPY \$([\d,]+(?:\.\d+)?) · MA20 \$([\d,]+(?:\.\d+)?)", rg_t)
         _mq = re.search(r"QQQ \$([\d,]+(?:\.\d+)?) · MA20 \$([\d,]+(?:\.\d+)?)", rg_t)
@@ -5473,6 +5481,7 @@ def dash_top_merge(h):
         if _ms and _mq and _mp and _mf and rg_label:
             _spy = (_num(_ms.group(1)), _num(_ms.group(2)))
             _qqq = (_num(_mq.group(1)), _num(_mq.group(2)))
+            _reclaimed20 = _spy[0] > _spy[1] and _qqq[0] > _qqq[1]
             _score = float(_mp.group(1))
             _fgv = float(_mf.group(1))
             _rating_vn = {"EXTREME FEAR": "CỰC KỲ SỢ HÃI", "FEAR": "SỢ HÃI",
@@ -5561,10 +5570,14 @@ def dash_top_merge(h):
             return h
         body = "".join(rows)
     # Tom 3/11 ~14:28: highlight CỔNG MUA MỞ/ĐÓNG ở dòng cuối khối (thay dòng 📌)
+    # VÁ GỐC 01/12 13:27 PT — đèn đỏ theo MA50, MA20 chỉ là mốc trong phiên:
+    # đã đòi lại MA20 mà vẫn đỏ thì footer phải nói MA50, không nói MA20 nữa.
     if "TẮT" in (rg_note or "") or "PHÒNG THỦ" in (rg_label or ""):
+        _wait = (" chờ SPY/QQQ đòi lại MA50" if _reclaimed20
+                 else " chờ SPY/QQQ đòi lại MA20")
         _gate_badge = ('<span style="background:#7f1d1d;color:#fff;padding:1px 8px;'
                        'border-radius:6px;font-weight:800">⛔ KHÔNG MUA MÃ MỚI</span>'
-                       '<span class="dt-note"> chờ SPY/QQQ đòi lại MA20</span>')
+                       f'<span class="dt-note">{_wait}</span>')
     elif "TRUNG LẬP" in (rg_label or ""):
         _gate_badge = ('<span style="background:#92400e;color:#fff;padding:1px 8px;'
                        'border-radius:6px;font-weight:800">⚠️ MUA MỚI: HẠN CHẾ</span>'
