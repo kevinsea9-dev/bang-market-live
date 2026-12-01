@@ -7767,6 +7767,20 @@ def update_leverage_pairs(h, prices):
             i = h.find("</style>")
             if i > 0:
                 h = h[:i] + css + h[i:]
+        if ".levhot{" not in h:
+            # dải ĐÒN BẨY MẠNH đầu mục (Tom lệnh 01/12): mã trong vùng /
+            # sắp bùng nổ / sát vùng đưa lên đầu cho thấy ngay
+            css = (".levhot{border:2px solid #f59e0b;border-radius:10px;"
+                   "padding:8px 11px;margin:0 0 10px;"
+                   "background:rgba(245,158,11,.10)}"
+                   ".levhot-h{font-weight:900;font-size:16px;"
+                   "margin-bottom:4px}"
+                   ".levhot-g{font-weight:800;margin-top:6px}"
+                   ".levhot-row{font-size:14px;margin:2px 0;"
+                   "line-height:1.45}")
+            i = h.find("</style>")
+            if i > 0:
+                h = h[:i] + css + h[i:]
         h = _ensure_baseflash_css(h)
         b = _sec_bounds(h, "sec-leverage")
         if not b:
@@ -7891,6 +7905,83 @@ def update_leverage_pairs(h, prices):
         except Exception as _ge:
             print(f"  ! leverage pairs guard skip ({_ge})",
                   file=sys.stderr)
+        # DẢI ĐÒN BẨY MẠNH (Tom lệnh 01/12/2026): "các mã đòn bẩy nào
+        # mạnh nằm vùng mua hay sắp bùng nổ là lên trên bảng" — dựng từ
+        # rows của CHÍNH lượt này (LEV_MAP × zones.json × giá lượt):
+        # (1) mã gốc ĐANG TRONG VÙNG MUA, (2) mã trong danh sách BOOM
+        # (sắp bùng nổ), (3) mã SÁT VÙNG (dưới mép vùng ≤3%, chưa gãy
+        # cắt). Mỗi dòng: mã gốc + giá/% + Vùng/Chốt/Cắt + xe & giá xe.
+        # Fail-soft: lỗi thì bỏ dải, khối cặp giữ nguyên.
+        try:
+            _boom = set()
+            try:
+                _bw = json.load(open(os.path.join(
+                    os.path.dirname(os.path.abspath(__file__)),
+                    "boom_watch.json")))
+                _items = _bw.get("items") if isinstance(_bw, dict) else None
+                if isinstance(_items, list):
+                    _boom = {_i.get("ticker") for _i in _items
+                             if isinstance(_i, dict) and _i.get("ticker")}
+            except Exception:
+                _boom = set()
+
+            def _hot_line(r):
+                _o, _u, _vehs, _z, _st, _pz, _upx, _upct = r
+                _seg = [f"<b>{_u}</b> {_lt_money(_upx)} "
+                        f"({fmt_pct_vn(_upct)})"]
+                if _z and _z.get("entry"):
+                    _lo, _hi = _z["entry"]
+                    _tg = _z.get("targets") or []
+                    if len(_tg) >= 2:
+                        _t = (f" · Chốt {_lt_money(_tg[0])}→"
+                              f"{_lt_money(_tg[1])}")
+                    elif _tg:
+                        _t = f" · Chốt {_lt_money(_tg[0])}"
+                    else:
+                        _t = ""
+                    _c = (f" · Cắt <{_lt_money(_z['cut'])}"
+                          if _z.get("cut") else "")
+                    _seg.append(f" · Vùng {_lt_money(_lo)}–"
+                                f"{_lt_money(_hi)}{_t}{_c}")
+                _vs = [f"{_v} {_lt_money(px[_v][0])} "
+                       f"({fmt_pct_vn(px[_v][1])})"
+                       for _v in _vehs if _v in px]
+                if _vs:
+                    _seg.append(" · XE: " + " · ".join(_vs))
+                return ('<div class="levhot-row">'
+                        + "".join(_seg) + "</div>")
+
+            _in_rows = [r for r in rows if r[4] == "IN" and r[2]]
+            _boom_rows = [r for r in rows
+                          if r[1] in _boom and r[4] != "IN" and r[2]]
+            _near_rows = [r for r in rows
+                          if r[4] == "BELOW" and r[2]
+                          and r[3] and r[3].get("entry")
+                          and r[6] >= r[3]["entry"][0] * 0.97
+                          and r[1] not in _boom]
+            if _in_rows or _boom_rows or _near_rows:
+                _parts = ['<div class="levhot"><div class="levhot-h">'
+                          "🔥 ĐÒN BẨY MẠNH — TRONG VÙNG MUA / "
+                          "SẮP BÙNG NỔ</div>"]
+                if _in_rows:
+                    _parts.append('<div class="levhot-g">🟢 ĐANG '
+                                  "TRONG VÙNG MUA</div>")
+                    _parts += [_hot_line(r) for r in _in_rows]
+                if _boom_rows:
+                    _parts.append('<div class="levhot-g">💥 SẮP '
+                                  "BÙNG NỔ (danh sách boom)</div>")
+                    _parts += [_hot_line(r) for r in _boom_rows]
+                if _near_rows:
+                    _parts.append('<div class="levhot-g">⏳ SÁT VÙNG '
+                                  "(dưới mép ≤3%)</div>")
+                    _parts += [_hot_line(r) for r in _near_rows]
+                _parts.append("</div>")
+                blocks.insert(0, "".join(_parts))
+                print(f"  leverage hot strip: in={len(_in_rows)} "
+                      f"boom={len(_boom_rows)} near={len(_near_rows)}",
+                      file=sys.stderr)
+        except Exception as _he:
+            print(f"  ! leverage hot strip: {_he}", file=sys.stderr)
         inner = "".join(blocks) + LEV_PAIR_JS
         rendered = "<!-- LEV-PAIRS -->" + inner + "<!-- /LEV-PAIRS -->"
         if "<!-- LEV-PAIRS -->" in seg:
