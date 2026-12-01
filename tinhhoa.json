@@ -12,17 +12,6 @@
    "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (Zacks/MarketBeat/TipRanks 30/11: EPS non-GAAP $1,10, +44,7% YoY; DT $3,15 tỷ, +52%). Guidance công ty: DT $3,15 tỷ ±5%, EPS non-GAAP $1,10 ±$0,05. Điểm nhìn: chip AI tùy chỉnh + networking cho hyperscaler — guidance quý tới quan trọng hơn số quý này. Tom giữ 2 cp Sổ 2 @ ~$266,50. ⚪ Vùng Sổ 2 cũ đã tạm vô hiệu — chờ dựng nền, chưa có vùng duyệt mới."
   },
   {
-   "ticker": "OKTA",
-   "name": "Okta, Inc.",
-   "date": "2026-12-01",
-   "when": "T3 01/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.93,
-   "rev_est": "$816M",
-   "implied": "±15.2%",
-   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat/TipRanks 30/11: EPS $0,93; DT $816 triệu, +10% YoY; Tapeboard ghi $0,95/$834 triệu — lấy MarketBeat làm chuẩn). Điểm nhìn: tăng trưởng doanh thu đăng ký + mảng định danh cho AI agent."
-  },
-  {
    "ticker": "CRDO",
    "name": "Credo Technology Group Holding Ltd",
    "date": "2026-12-01",
@@ -101,6 +90,24 @@
    "reaction_pct": "-4,16% premarket (thanh khoản mỏng)",
    "price_after": 30.62,
    "essence": "EPS hụt ($0,37 vs $0,40 kỳ vọng; lợi nhuận ròng -19% YoY), doanh thu $1,21 tỷ vượt nhẹ (+4,8% YoY) → premarket -4,2%."
+  },
+  {
+   "ticker": "OKTA",
+   "name": "Okta, Inc.",
+   "date": "2026-12-01",
+   "when": "T3 01/12 AMC",
+   "status": "DONE",
+   "eps_est": 0.93,
+   "rev_est": "$816M",
+   "implied": "±15.2%",
+   "note": "⏳ CHỜ KẾT QUẢ — bổ sung tối 30/11 theo lệnh Tom (MarketBeat/TipRanks 30/11: EPS $0,93; DT $816 triệu, +10% YoY; Tapeboard ghi $0,95/$834 triệu — lấy MarketBeat làm chuẩn). Điểm nhìn: tăng trưởng doanh thu đăng ký + mảng định danh cho AI agent. [13:12 PT 01/12: ĐÃ RA SỐ — EPS non-GAAP $1,04 vs kỳ vọng $0,93 (BusinessWire); DT $834 triệu vs $816 triệu (+12% YoY), doanh thu đăng ký $819 triệu (+13%), cRPO $2,671 tỷ (+15%). Guidance Q4 DT $837–841 triệu, EPS $0,97–0,99. Đóng phiên $206,28 (-4,59%); AH $191,38 (-7,22%, Finnhub 16:04 ET, thanh khoản mỏng) — RƠI VÀO VÙNG Sổ 2 $186–196.]",
+   "eps_act": 1.04,
+   "rev_act": "$834M",
+   "verdict": "BEAT",
+   "guidance": "Q4 FY27: DT $837–841 triệu (+10–11% YoY), EPS non-GAAP $0,97–0,99; FY27: DT $3,241–3,245 tỷ, EPS non-GAAP $3,98–4,00.",
+   "reaction_pct": "-7,22% after-hours (thanh khoản mỏng)",
+   "price_after": 191.38,
+   "essence": "Vượt cả EPS ($1,04 vs $0,93 kỳ vọng) lẫn doanh thu ($834 triệu, +12% YoY; cRPO +15% lên $2,671 tỷ) — nhưng guidance Q4 thận trọng kéo giá after-hours -7,2% về $191,38."
   },
   {
    "ticker": "BRC",
