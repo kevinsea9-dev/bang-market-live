@@ -6016,6 +6016,11 @@ def sync_dividend_live(h):
             "Giá + lợi tức: ảnh tĩnh đóng 25/11/2026 (StockAnalysis).",
             "Giá trực tiếp theo bảng giá · lợi tức tính lại theo "
             "giá hiện tại · cổ tức theo công bố gần nhất.")
+        seg2 = seg2.replace(
+            "Giá = ảnh tĩnh đóng cửa T6 20/11/2026 — không phải "
+            "giá trực tiếp.",
+            "Giá = giá trực tiếp theo bảng giá của bảng (tự cập "
+            "nhật mỗi lượt làm mới).")
         if dps_dirty:
             try:
                 json.dump(dps_map, open(dps_path, "w"), indent=1)
