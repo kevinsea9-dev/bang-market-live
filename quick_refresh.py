@@ -8877,6 +8877,42 @@ def assembly_gates(h, prices, repo_dir=None):
             except Exception as ex:
                 print(f"  ! assembly_gates {sid}: {ex}", file=sys.stderr)
 
+        # (b2) sec-urgent / sec-hot: gỡ ITEM gap/shark cũ NẰM TRONG khối
+        # (khối còn chứa zchip + dải vùng tươi của hôm nay nên KHÔNG xóa
+        # cả khối — chỉ gỡ đúng mẩu gap: heat + headline GAP PREMARKET +
+        # dòng ngày '🦈 Cá mập • DD/MM •'). Vụ SMMT/STX/WDC 30/11.
+        _gap_pat = re.compile(
+            r'<span class="heat[^>]*>[^<]*</span><br>\s*'
+            r'<b>[^<]*?GAP PREMARKET[^<]*?—\s*([A-Z]{2,6})\s+gap[^<]*'
+            r'</b><br>\s*'
+            r'<span class="t">🦈 Cá mập •\s*(\d{1,2})/(\d{1,2})\s*•'
+            r'[^<]*</span>(<br>)?', re.S)
+
+        def _gap_rep(m, _rk):
+            try:
+                _ord = now.replace(month=int(m.group(3)),
+                                   day=int(m.group(2))).toordinal()
+            except Exception:
+                return m.group(0)
+            if _ord != today_ord:
+                rep[_rk].append(m.group(1))
+                return ""
+            return m.group(0)
+
+        for sid, rk in (("sec-urgent", "urgent_dropped"),
+                        ("sec-hot", "hot_dropped")):
+            try:
+                b = _sec_bounds(h, sid)
+                if not b:
+                    continue
+                s, e = b
+                seg2 = _gap_pat.sub(lambda m: _gap_rep(m, rk), h[s:e])
+                if seg2 != h[s:e]:
+                    h = h[:s] + seg2 + h[e:]
+            except Exception as ex:
+                print(f"  ! assembly_gates gap {sid}: {ex}",
+                      file=sys.stderr)
+
         # (c) UAL — mục nhà sec-swing (Sổ 2).
         try:
             if zones.get("UAL", {}).get("entry") and "UAL" not in excl:
