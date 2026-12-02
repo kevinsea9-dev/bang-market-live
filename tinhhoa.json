@@ -16,7 +16,9 @@
    "guidance": "Q4: doanh thu $4,39–4,56 tỷ (-11,7% đến -15,1% YoY), giao xe 101–104k — thấp hơn hẳn Q3.",
    "reaction_pct": "-7,96% after-hours (thanh khoản mỏng)",
    "price_after": 2.66,
-   "essence": "Vượt cả EPS lẫn doanh thu (DT +55,8% YoY, lỗ ròng thu hẹp còn RMB 32,8 triệu từ 3,48 tỷ, biên xe 17,2%) — nhưng guidance Q4 giảm 2 con số kéo giá premarket -5,2%."
+   "essence": "Vượt cả EPS lẫn doanh thu (DT +55,8% YoY, lỗ ròng thu hẹp còn RMB 32,8 triệu từ 3,48 tỷ, biên xe 17,2%) — nhưng guidance Q4 giảm 2 con số kéo giá premarket -5,2%.",
+   "audio": "earnings-nio-2026-12-01.mp3",
+   "audio_en": "earnings-nio-2026-12-01-en.mp3"
   },
   {
    "ticker": "CPRT",
@@ -34,7 +36,9 @@
    "guidance": "Bản tin Q1 không đưa guidance mới; lợi nhuận ròng -19% YoY do chi phí mua lại ACV (đóng 16/10) + biên gộp co 6,5%.",
    "reaction_pct": "-4,16% premarket (thanh khoản mỏng)",
    "price_after": 30.62,
-   "essence": "EPS hụt ($0,37 vs $0,40 kỳ vọng; lợi nhuận ròng -19% YoY), doanh thu $1,21 tỷ vượt nhẹ (+4,8% YoY) → premarket -4,2%."
+   "essence": "EPS hụt ($0,37 vs $0,40 kỳ vọng; lợi nhuận ròng -19% YoY), doanh thu $1,21 tỷ vượt nhẹ (+4,8% YoY) → premarket -4,2%.",
+   "audio": "earnings-cprt-2026-12-01.mp3",
+   "audio_en": "earnings-cprt-2026-12-01-en.mp3"
   },
   {
    "ticker": "TCOM",
@@ -52,7 +56,9 @@
    "guidance": "Bản tin Q3 không đưa guidance số mới; lãnh đạo nhấn mạnh tăng trưởng quốc tế (gross bookings +~50% YoY) + đầu tư AI; call 19:00 ET (16:00 PT) chưa diễn ra.",
    "reaction_pct": "+1,07% after-hours (thanh khoản mỏng)",
    "price_after": 41.75,
-   "essence": "Vượt cả EPS non-GAAP ($1,32 vs $1,23) lẫn doanh thu ($2,9 tỷ, +12,8% YoY theo USD); đặt phòng quốc tế +~50% — nhưng lợi nhuận ròng RMB4,9 tỷ giảm mạnh so với RMB19,9 tỷ cùng kỳ do quý trước có khoản lãi bán đầu tư."
+   "essence": "Vượt cả EPS non-GAAP ($1,32 vs $1,23) lẫn doanh thu ($2,9 tỷ, +12,8% YoY theo USD); đặt phòng quốc tế +~50% — nhưng lợi nhuận ròng RMB4,9 tỷ giảm mạnh so với RMB19,9 tỷ cùng kỳ do quý trước có khoản lãi bán đầu tư.",
+   "audio": "earnings-tcom-2026-12-01.mp3",
+   "audio_en": "earnings-tcom-2026-12-01-en.mp3"
   },
   {
    "ticker": "MRVL",
@@ -70,7 +76,9 @@
    "guidance": "Q4 FY27: DT $3,9 tỷ ±5% (vượt kỳ vọng $3,73 tỷ), EPS non-GAAP $1,47 ±$0,09 (vượt $1,36); nâng triển vọng FY28; Lumentum (all-stock, ký 01/11) dự kiến chốt cuối 2027.",
    "reaction_pct": "-5,51% after-hours (thanh khoản mỏng)",
    "price_after": 145.21,
-   "essence": "DT kỷ lục $3,155 tỷ (+52% YoY), data center +75% lên $2,65 tỷ; guidance Q4 vượt hẳn kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news sau khi đã +6% trong phiên."
+   "essence": "DT kỷ lục $3,155 tỷ (+52% YoY), data center +75% lên $2,65 tỷ; guidance Q4 vượt hẳn kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news sau khi đã +6% trong phiên.",
+   "audio": "earnings-mrvl-2026-12-01.mp3",
+   "audio_en": "earnings-mrvl-2026-12-01-en.mp3"
   },
   {
    "ticker": "CRDO",
@@ -88,7 +96,9 @@
    "guidance": "Q3 FY27: DT ~$650 triệu (điểm giữa), vượt kỳ vọng.",
    "reaction_pct": "-10,89% after-hours (thanh khoản mỏng)",
    "price_after": 104.28,
-   "essence": "Vượt cả EPS ($1,36 vs $1,29) lẫn DT ($540,2 triệu, +102% YoY); guidance quý tới ~$650 triệu vượt kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news."
+   "essence": "Vượt cả EPS ($1,36 vs $1,29) lẫn DT ($540,2 triệu, +102% YoY); guidance quý tới ~$650 triệu vượt kỳ vọng — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news.",
+   "audio": "earnings-crdo-2026-12-01.mp3",
+   "audio_en": "earnings-crdo-2026-12-01-en.mp3"
   },
   {
    "ticker": "NTAP",
@@ -106,7 +116,9 @@
    "guidance": "Nâng cả năm FY27: DT $8,925–9,175 tỷ, EPS non-GAAP $11,10–11,40 (vượt xa kỳ vọng $9,70/$8,2 tỷ); Q3 EPS $2,85–2,95.",
    "reaction_pct": "-2,75% after-hours (thanh khoản mỏng)",
    "price_after": 174.8,
-   "essence": "DT kỷ lục $2,30 tỷ (+35% YoY), all-flash +45% lên $1,48 tỷ; nâng mạnh guidance cả năm — cổ phiếu chỉ lùi nhẹ AH sau khi đã +6,2% trong phiên."
+   "essence": "DT kỷ lục $2,30 tỷ (+35% YoY), all-flash +45% lên $1,48 tỷ; nâng mạnh guidance cả năm — cổ phiếu chỉ lùi nhẹ AH sau khi đã +6,2% trong phiên.",
+   "audio": "earnings-ntap-2026-12-01.mp3",
+   "audio_en": "earnings-ntap-2026-12-01-en.mp3"
   },
   {
    "ticker": "MDB",
@@ -124,7 +136,9 @@
    "guidance": "Q4 FY27: DT $814–819 triệu, EPS non-GAAP $1,75–1,79 (vượt kỳ vọng $805,5 triệu/$1,73); cả năm FY27 EPS $6,64–6,68 (vượt xa $5,34).",
    "reaction_pct": "-9,68% after-hours (thanh khoản mỏng)",
    "price_after": 303.49,
-   "essence": "Vượt cả EPS ($1,68 vs $1,61) lẫn DT ($781,7 triệu, +24% YoY; Atlas +29%) và nâng guidance cả năm — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news."
+   "essence": "Vượt cả EPS ($1,68 vs $1,61) lẫn DT ($781,7 triệu, +24% YoY; Atlas +29%) và nâng guidance cả năm — nhưng cổ phiếu vẫn rơi AH kiểu sell-the-news.",
+   "audio": "earnings-mdb-2026-12-01.mp3",
+   "audio_en": "earnings-mdb-2026-12-01-en.mp3"
   },
   {
    "ticker": "OKTA",
@@ -142,7 +156,9 @@
    "guidance": "Q4 FY27: DT $837–841 triệu (+10–11% YoY), EPS non-GAAP $0,97–0,99; FY27: DT $3,241–3,245 tỷ, EPS non-GAAP $3,98–4,00.",
    "reaction_pct": "-8,33% after-hours (thanh khoản mỏng)",
    "price_after": 189.09,
-   "essence": "Vượt cả EPS ($1,04 vs $0,93 kỳ vọng) lẫn doanh thu ($834 triệu, +12% YoY; cRPO +15% lên $2,671 tỷ) — nhưng guidance Q4 thận trọng kéo giá after-hours -7,2% về $191,38."
+   "essence": "Vượt cả EPS ($1,04 vs $0,93 kỳ vọng) lẫn doanh thu ($834 triệu, +12% YoY; cRPO +15% lên $2,671 tỷ) — nhưng guidance Q4 thận trọng kéo giá after-hours -7,2% về $191,38.",
+   "audio": "earnings-okta-2026-12-01.mp3",
+   "audio_en": "earnings-okta-2026-12-01-en.mp3"
   },
   {
    "ticker": "CRM",
@@ -265,11 +281,11 @@
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-11-24.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 24/11 — 12 mã, ~37 phút"
+  "file": "playlist-earnings-2026-12-01.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 01/12 — 8 mã, ~24 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-11-24-en.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 24/11 (EN) — 12 mã, ~38 phút"
+  "file": "playlist-earnings-2026-12-01-en.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 01/12 (EN) — 8 mã, ~24 phút"
  }
 }
