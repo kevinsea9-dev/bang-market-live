@@ -6085,6 +6085,33 @@ def sync_dividend_live(h):
                     blk = re.sub(
                         r'(<b[^>]*>)(🟢|🟡|⚪|🔴) [^<·]+',
                         _st_rep, blk, count=1)
+                # LTCO (2/12 — BÀI HỌC F): khối đang "⏳ Chờ dựng nền ·
+                # Chưa có vùng duyệt" mà nay đã có vùng trong
+                # zones.json -> viết lại divhl thành dải vùng, KHÔNG
+                # giữ dòng "Chưa có vùng duyệt". Regex nhãn emoji ở
+                # trên không bao giờ khớp khối ⏳ (đó là gốc vụ F).
+                if 'Chưa có vùng duyệt' in blk:
+                    def _s00(x):
+                        s = _fmt(x)
+                        return s[:-3] if s.endswith(',00') else s
+                    _en = z['entry']
+                    _tg = z.get('targets') or []
+                    _ct = z.get('cut')
+                    _bk = z.get('book', '')
+                    _strip = (f"Vùng mua ${_s00(_en[0])}–"
+                              f"${_s00(_en[1])}")
+                    if len(_tg) >= 2:
+                        _strip += (f" · Bán ${_s00(_tg[0])}→"
+                                   f"${_s00(_tg[1])}")
+                    if _ct is not None:
+                        _strip += f" · Cắt đóng <${_s00(_ct)}"
+                    if _bk:
+                        _strip += f" ({_bk})"
+                    blk = re.sub(
+                        r'(<span class="divhl"><b>)[^<]*'
+                        r'(</b></span>)',
+                        lambda mm: mm.group(1) + _strip + mm.group(2),
+                        blk, count=1)
             # --- dấu ngày cũ -> giá trực tiếp
             blk = re.sub(r'\(đóng 25/11\)',
                          f'({fmt_pct_vn(pct)} hôm nay · giá trực tiếp)',
