@@ -8807,6 +8807,7 @@ def assembly_gates(h, prices, repo_dir=None):
     khối tiêu đề trên toàn bảng. Fail-soft: lỗi thì giữ nguyên h.
     Trả (h, report)."""
     rep = {"news_dropped": [], "news_dedup": 0, "plan_dropped": [],
+           "urgent_dropped": [], "hot_dropped": [],
            "ual_home": False, "missing_titled": []}
     try:
         zones, excl = _zones_local()
@@ -8816,14 +8817,17 @@ def assembly_gates(h, prices, repo_dir=None):
 
         def _drop_old_dated(seg, allow_future, rep_key, dedup_key):
             """Loại alert mang mốc ngày cũ + trùng lặp trong 1 section.
-            Mốc ngày = '• DD/MM •' trong 200 ký tự đầu khối."""
+            Mốc ngày = '• DD/MM •' (dấu ngày của inserter gap/shark/
+            news). Tìm trong TOÀN khối: khối có zchip + dải xe đẩy mốc
+            ngày xuống sau ~600 ký tự (vụ SMMT/STX/WDC 30/11 nằm ở
+            sec-urgent, ngoài tầm 200 ký tự đầu)."""
             spans = _alert_spans(seg)
             drop = set()
             seen = set()
             for s0, s1 in spans:
                 blk = seg[s0:s1]
                 dm = re.search(r"•\s*(\d{1,2})/(\d{1,2})\s*•",
-                               blk[:200])
+                               blk)
                 if dm:
                     try:
                         _ord = now.replace(
@@ -8859,7 +8863,9 @@ def assembly_gates(h, prices, repo_dir=None):
 
         for sid, allow_future, rk, dk in (
                 ("sec-news", False, "news_dropped", "news_dedup"),
-                ("sec-plan", True, "plan_dropped", "news_dedup")):
+                ("sec-plan", True, "plan_dropped", "news_dedup"),
+                ("sec-urgent", False, "urgent_dropped", "news_dedup"),
+                ("sec-hot", False, "hot_dropped", "news_dedup")):
             try:
                 b = _sec_bounds(h, sid)
                 if not b:
@@ -9074,7 +9080,9 @@ def main():
             print(f"lite: board_fix_2311 skip ({_e2311})",
                   file=sys.stderr)
         h, _ag = assembly_gates(h, _chip_px, a.repo_dir)
-        if _ag["news_dropped"] or _ag["news_dedup"] or _ag["ual_home"]:
+        if (_ag["news_dropped"] or _ag["news_dedup"]
+                or _ag["urgent_dropped"] or _ag["hot_dropped"]
+                or _ag["ual_home"]):
             print(f"lite premarket: assembly {_ag}", flush=True)
         h = strip_pin_gate(h)
         ok, why = validate(h)
@@ -9451,8 +9459,9 @@ def main():
     except Exception as _e2311:
         print(f"  board_fix_2311 skip ({_e2311})", file=sys.stderr)
     h, _ag = assembly_gates(h, {**prices, **nhip_extra}, a.repo_dir)
-    if _ag["news_dropped"] or _ag["news_dedup"] or _ag["ual_home"] \
-            or _ag["missing_titled"]:
+    if (_ag["news_dropped"] or _ag["news_dedup"]
+            or _ag["urgent_dropped"] or _ag["hot_dropped"]
+            or _ag["ual_home"] or _ag["missing_titled"]):
         print(f"assembly: {_ag}", flush=True)
     h = strip_pin_gate(h)
     ok, why = validate(h)
