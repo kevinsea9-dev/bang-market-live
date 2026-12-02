@@ -2867,6 +2867,8 @@ def rebuild_daytrade(h, prices):
 
         groups = {"EP": [], "BAY": [], "DAP": []}
         for t in DAY_HOT_POOL:
+            if t in _excl:
+                continue  # 01/12: mã Tom đã loại (_excluded) không được lên daytrade
             if t not in prices:
                 continue
             px, pc = prices[t]
@@ -2910,7 +2912,7 @@ def rebuild_daytrade(h, prices):
             have = {t for g in groups.values() for _k, t in g}
             extra = sorted(
                 (t for t in DAY_HOT_POOL
-                 if t in prices and t not in have),
+                 if t in prices and t not in have and t not in _excl),
                 key=lambda t: -abs(prices[t][1]))
             for t in extra:
                 if total >= 18:
@@ -2925,7 +2927,7 @@ def rebuild_daytrade(h, prices):
         _have_all = {t for g in groups.values() for _k, t in g}
         pin_blocks = [_day_block(t, prices, zones, notes, _binary(t))
                       for t in DAY_PINNED
-                      if t in prices and t not in _have_all]
+                      if t in prices and t not in _have_all and t not in _excl]
         blocks, cnt = list(pin_blocks), len(pin_blocks)
         for g in ("BAY", "EP", "DAP"):
             if not groups[g]:
