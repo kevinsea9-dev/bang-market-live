@@ -895,15 +895,15 @@
  "SMMT": {
   "book": "Sổ 3",
   "entry": [
-   14,
-   16
+   19.5,
+   21.5
   ],
   "targets": [
-   19,
-   22
+   29,
+   35
   ],
-  "cut": 12.5,
-  "note": "Biotech binary (thuốc ung thư phổi), -41% vs đỉnh"
+  "cut": 19,
+  "note": "VẼ LẠI 2/12 theo luật 2 chiều — vùng cũ $14–16/$19–22/cắt $12,50 VÔ HIỆU 2 chiều: gãy cắt đóng 16/11 ($11,82, vol 2,2x) rơi về đáy $9,89 (20/11), rồi bùng nổ 30/11 gap +61% đóng $20,41 vol 5,7x → 1/12 đóng $23,48 vol 2,28x, xuyên cả 2 chốt cũ. Vùng mới = retest kệ breakout $19,50–21,50 (đáy 1/12 $19,49 + đóng 30/11 $20,41). Chốt 1 $29 = đỉnh 52w $29,23; chốt 2 $35 = đo đà. Cắt = ĐÓNG <$19 (thủng kệ breakout). Biotech binary (thuốc ung thư phổi); short interest cao 8,1 (11/13) — có yếu tố short squeeze. Giá 2/12 ~$25,6 — ĐÃ CHẠY XA trên vùng, CHỜ retest, không đuổi. Chế độ 🔴: mốc canh/tham chiếu."
  },
  "SOXL": {
   "book": "Sổ 3",
