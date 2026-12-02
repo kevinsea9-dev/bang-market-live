@@ -2843,6 +2843,11 @@ def rebuild_daytrade(h, prices):
         for s0, s1 in _alert_spans(rest):
             blk = rest[s0:s1]
             if 'data-achip="' not in blk:
+                # 01/12: khối giữ lại (không chip) của mã Tom đã loại cũng phải rớt,
+                # kẻo nó sống mãi qua mọi lượt dựng lại (vụ UAL)
+                _mt = re.search(r'<b>([A-Z]{2,6})</b>', blk)
+                if _mt and _mt.group(1) in _excl:
+                    continue
                 preserved.append(blk)
         miss = [t for t in DAY_HOT_POOL if t not in prices]
         if miss:
