@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
+import board_io  # CỔNG GHI DUY NHẤT (single-writer 1/12)
 
 PT = ZoneInfo("America/Los_Angeles")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
@@ -1752,9 +1753,12 @@ def zone_state(t, px):
 def update_zone_badges(h, prices, state_path):
     """So state mới vs state cũ -> update badge bảng + signal entry nếu đổi."""
     try:
-        old = json.load(open(state_path)) if os.path.exists(state_path) else {}
+        if os.path.exists(state_path):
+            old, _zs_fp = board_io.read_json_guarded(state_path)
+        else:
+            old, _zs_fp = {}, None
     except Exception:
-        old = {}
+        old, _zs_fp = {}, None
     new_state = dict(old)
     events = []
     try:
@@ -1781,7 +1785,12 @@ def update_zone_badges(h, prices, state_path):
             r"(<tr><td><b>" + re.escape(t) + r"</b></td>.*?<span class=\"badge )[^\"<>]*(\">)[^<]*(</span>)",
             re.S)
         h = row_pat.sub(lambda m: f"{m.group(1)}{badge_class(st)}{m.group(2)}{badge_text(st)}{m.group(3)}", h, count=1)
-    json.dump(new_state, open(state_path, "w"), indent=1)
+    # 1/12 (single-writer): ghi zone_state qua version guard (sha) —
+    # vụ sáng 1/12 writer cầm bản cũ ghi đè mất entry UAL/APP.
+    okz, _zw = board_io.write_json_guarded(state_path, new_state, _zs_fp)
+    if not okz:
+        print(f"  ! zone_state KHÔNG ghi ({_zw}) — giữ bản cũ, lượt sau "
+              "thử lại", file=sys.stderr)
     return h, events
 
 
@@ -2847,6 +2856,25 @@ def rebuild_daytrade(h, prices):
                 # kẻo nó sống mãi qua mọi lượt dựng lại (vụ UAL)
                 _mt = re.search(r'<b>([A-Z]{2,6})</b>', blk)
                 if _mt and _mt.group(1) in _excl:
+                    continue
+                # 1/12 (single-writer): khối không chip của mã CÓ vùng
+                # không được giữ nguyên văn (khối mồ côi). Mã đã có khối
+                # tiêu đề ở nơi khác -> rớt khỏi daytrade (về mục nhà);
+                # chưa có ở đâu -> dựng lại tiêu đề chuẩn rồi giữ.
+                if _mt and _mt.group(1) in zones \
+                        and zones[_mt.group(1)].get("entry"):
+                    _tt = _mt.group(1)
+                    _elsewhere = (
+                        f'data-achip="{_tt}"' in h
+                        or f'data-t="{_tt}"' in h
+                        or re.search(r'<tr><td><b>' + _tt +
+                                     r'</b></td>', h) is not None)
+                    if _elsewhere:
+                        continue
+                    _rb = _unified_rebuild(blk, _tt, prices, zones,
+                                           pills=True)
+                    preserved.append(_rb if 'data-achip="' in _rb
+                                     else blk)
                     continue
                 preserved.append(blk)
         miss = [t for t in DAY_HOT_POOL if t not in prices]
@@ -5845,6 +5873,55 @@ def ensure_sec_deflines(h):
                 "trong vài ngày tới — sự kiện có ngày rõ hoặc cá "
                 "mập đang gom mạnh. Khác ⭐ ĐẶC BIỆT (mã đẹp nhất "
                 "của ngày) và 🔥 ĐÒN BẨY (kệ xe 2x để tra cứu)."),
+            # 1/12 (single-writer — chuẩn phong cách sec-boom, Tom duyệt
+            # 15:11): mọi mục chính đều có dòng giải thích ngay dưới h2.
+            "sec-topfocus": (
+                "🚨 MỤC NÀY COI <b>ĐIỀU QUAN TRỌNG NHẤT HÔM NAY</b>: "
+                "tin + diễn biến phải đọc trước khi mở phiên — Fed, "
+                "earnings lớn, tin vĩ mô."),
+            "sec-daytrade": (
+                "🔥 MỤC NÀY COI <b>MÃ NÓNG TRONG NGÀY</b>: mã đang "
+                "chạy mạnh hôm nay, chia nhóm vào lệnh / bay / đạp — "
+                "chỉ đánh trong phiên, không giữ qua đêm."),
+            "sec-swing": (
+                "🚨 MỤC NÀY COI <b>TÍN HIỆU VÙNG SWING</b>: mã chạm "
+                "vùng mua / gãy cắt / chạm chốt — soi lại mỗi lượt, "
+                "mã gãy cắt thì ra khỏi khung."),
+            "sec-leverage": (
+                "⚡ MỤC NÀY COI <b>XE ĐÒN BẨY x2–x3</b>: kệ tra cứu "
+                "xe của mã gốc — chỉ daytrade/swing ngắn, cấm giữ "
+                "dài, cắt cứng theo phiên."),
+            "sec-hot": (
+                "🔥 MỤC NÀY COI <b>MÃ + TIN NÓNG NHẤT</b>: mã đang "
+                "được dòng tiền đẩy mạnh kèm tin nóng trong ngày."),
+            "sec-urgent": (
+                "🦈 MỤC NÀY COI <b>CÁ MẬP GOM HÀNG</b>: tín hiệu khẩn "
+                "— cá mập gom mạnh, capitulation, đảo chiều xác nhận "
+                "— báo ngay khi xuất hiện."),
+            "sec-steelnet": (
+                "🕸️ MỤC NÀY COI <b>HÀNG GIẢM GIÁ SÂU</b>: mã chất "
+                "lượng đang rẻ 40–95% so với đỉnh 52 tuần — lưới tự "
+                "động, chỉ mã đạt chuẩn mới vào."),
+            "sec-so2": (
+                "📗 MỤC NÀY COI <b>SỔ 2 — SWING (20% vốn)</b>: bảng "
+                "vùng mua / chốt / cắt của các mã swing — nến đóng "
+                "là phán quyết."),
+            "sec-so3": (
+                "📒 MỤC NÀY COI <b>SỔ 3 — ĐẦU CƠ (10% vốn)</b>: mã "
+                "rủi ro cao, đòn bẩy, cược sự kiện — cắt cứng, "
+                "không trung bình giá xuống."),
+            "sec-watch": (
+                "👀 MỤC NÀY COI <b>MÃ THEO DÕI THÊM</b>: mã Tom vừa "
+                "hỏi hoặc đang chờ dựng nền — chưa đủ chuẩn lên mâm, "
+                "chỉ quan sát."),
+            "sec-longterm": (
+                "📘 MỤC NÀY COI <b>SỔ 1 — DÀI HẠN (70% vốn)</b>: mã "
+                "nắm 6 tháng–5 năm — vùng mua theo MA200, bán bớt "
+                "về SGOV khi chạm vùng bán."),
+            "sec-dividend": (
+                "💰 MỤC NÀY COI <b>CỔ TỨC HÀNG THÁNG</b>: mã trả cổ "
+                "tức đều — mỗi mã chỉ ở đúng 1 nhóm theo kỳ trả "
+                "(tháng / quý / năm / long term)."),
         }
         for sid, text in defs.items():
             b = _sec_bounds(h, sid)
@@ -6033,9 +6110,15 @@ def sync_dividend_live(h):
                 json.dump(dps_map, open(dps_path, "w"), indent=1)
             except Exception:
                 pass
-        if n_upd:
-            print(f"  dividend live sync: {n_upd} khối cập nhật giá",
-                  file=sys.stderr)
+        # 1/12 (single-writer): câu giới thiệu + footer ngày cũ phải
+        # đổi NGAY CẢ KHI 0 khối cập nhật giá — trước đây seg2 bị bỏ
+        # khi n_upd == 0 nên câu "ảnh tĩnh 20/11" sống mãi.
+        seg2 = re.sub(r"Giá đóng cửa \d{1,2}/\d{1,2}(/\d{4})?",
+                      "Giá trực tiếp", seg2)
+        if n_upd or seg2 != seg:
+            if n_upd:
+                print(f"  dividend live sync: {n_upd} khối cập nhật giá",
+                      file=sys.stderr)
             h = h[:s] + seg2 + h[e:]
         return h
     except Exception as e:
@@ -6744,7 +6827,7 @@ def _special_watch_extra(seg, mk_line, seen, px=None, zones=None):
 # ============================================================================
 UNIFIED_BLOCK_SECTIONS = ("sec-daytrade", "sec-swing", "sec-watch",
                           "sec-hot", "sec-urgent", "sec-special",
-                          "sec-ahshark", "sec-tickets")
+                          "sec-ahshark", "sec-tickets", "sec-topfocus")
 
 
 def _unified_footer():
@@ -7133,6 +7216,22 @@ def normalize_unified_blocks(h, prices):
                     return full
                 t = _unified_subject(full)
                 if not t:
+                    # 1/12 (single-writer): khối không header nhưng toàn
+                    # khối chỉ nhắc ĐÚNG 1 mã có vùng duyệt (vd headline
+                    # nhiều mã ở <b> đầu làm _unified_subject bó tay) ->
+                    # dựng lại tiêu đề chuẩn thay vì giữ khối mồ côi.
+                    _cands = []
+                    for _bm in re.finditer(
+                            r"<b>([A-Z]{2,6})</b>", full):
+                        _tk = _bm.group(1)
+                        if _tk in zones and _tk not in _cands:
+                            _cands.append(_tk)
+                    if len(_cands) == 1:
+                        _rb = _unified_rebuild(
+                            full, _cands[0], prices, zones, pills=True)
+                        if _rb != full:
+                            n[0] += 1
+                        return _rb
                     # Khối không header (không data-achip/zchip — vd khối
                     # UAL sót từ writer cũ, _unified_rebuild không dựng
                     # lại được): nếu khối mang ghi chú xe thì ép về ĐÚNG
@@ -8697,6 +8796,126 @@ def merge_fresh_sections(h, path):
     return h
 
 
+def assembly_gates(h, prices, repo_dir=None):
+    """CỔNG RÁP CUỐI — single-writer 1/12. Chạy cuối pipeline, trước
+    strip_pin_gate/validate: (a) sec-news chỉ giữ tin NGÀY HÔM NAY
+    (item mang mốc ngày • DD/MM • khác hôm nay thì loại) + dedupe
+    alert trùng nội dung; (b) sec-plan chỉ giữ kế hoạch từ hôm nay
+    trở đi (kế hoạch ngày mai chuẩn bị từ tối nay được giữ, cái cũ
+    hơn hôm nay thì loại); (c) UAL phải có khối tiêu đề ở sec-swing
+    (mục nhà Sổ 2); (d) báo cáo mã có vùng (không excluded) mà 0
+    khối tiêu đề trên toàn bảng. Fail-soft: lỗi thì giữ nguyên h.
+    Trả (h, report)."""
+    rep = {"news_dropped": [], "news_dedup": 0, "plan_dropped": [],
+           "ual_home": False, "missing_titled": []}
+    try:
+        zones, excl = _zones_local()
+        now = now_pt()
+        today = (now.month, now.day)
+        today_ord = now.toordinal()
+
+        def _drop_old_dated(seg, allow_future, rep_key, dedup_key):
+            """Loại alert mang mốc ngày cũ + trùng lặp trong 1 section.
+            Mốc ngày = '• DD/MM •' trong 200 ký tự đầu khối."""
+            spans = _alert_spans(seg)
+            drop = set()
+            seen = set()
+            for s0, s1 in spans:
+                blk = seg[s0:s1]
+                dm = re.search(r"•\s*(\d{1,2})/(\d{1,2})\s*•",
+                               blk[:200])
+                if dm:
+                    try:
+                        _ord = now.replace(
+                            month=int(dm.group(2)),
+                            day=int(dm.group(1))).toordinal()
+                    except Exception:
+                        _ord = today_ord
+                    if _ord < today_ord or (
+                            not allow_future and _ord != today_ord):
+                        _tm = re.search(r"<b>([A-Z]{2,6})</b>", blk)
+                        rep[rep_key].append(
+                            _tm.group(1) if _tm else "?")
+                        drop.add((s0, s1))
+                        continue
+                key = re.sub(r"\s+", " ",
+                             re.sub(r"<[^>]+>", "", blk)).strip()
+                if key and key in seen:
+                    rep[dedup_key] += 1
+                    drop.add((s0, s1))
+                    continue
+                if key:
+                    seen.add(key)
+            if not drop:
+                return seg
+            out, pos = [], 0
+            for s0, s1 in spans:
+                if (s0, s1) in drop:
+                    continue
+                out.append(seg[pos:s1])
+                pos = s1
+            out.append(seg[pos:])
+            return "".join(out)
+
+        for sid, allow_future, rk, dk in (
+                ("sec-news", False, "news_dropped", "news_dedup"),
+                ("sec-plan", True, "plan_dropped", "news_dedup")):
+            try:
+                b = _sec_bounds(h, sid)
+                if not b:
+                    continue
+                s, e = b
+                seg2 = _drop_old_dated(h[s:e], allow_future, rk, dk)
+                if seg2 != h[s:e]:
+                    h = h[:s] + seg2 + h[e:]
+            except Exception as ex:
+                print(f"  ! assembly_gates {sid}: {ex}", file=sys.stderr)
+
+        # (c) UAL — mục nhà sec-swing (Sổ 2).
+        try:
+            if zones.get("UAL", {}).get("entry") and "UAL" not in excl:
+                b = _sec_bounds(h, "sec-swing")
+                if b:
+                    s, e = b
+                    seg = h[s:e]
+                    if ('data-achip="UAL"' not in seg
+                            and 'data-t="UAL"' not in seg):
+                        px = (prices or {}).get("UAL")
+                        if px and px[0]:
+                            skel = ('<div class="alert"><b>UAL</b> · Giá '
+                                    f'${px[0]:g}</div>')
+                            blk = _unified_rebuild(skel, "UAL", prices,
+                                                   zones, pills=True)
+                            if 'data-achip="UAL"' in blk:
+                                j = seg.find("</h2>")
+                                if j >= 0:
+                                    seg = (seg[:j + 5] + blk
+                                           + seg[j + 5:])
+                                    h = h[:s] + seg + h[e:]
+                                    rep["ual_home"] = True
+        except Exception as ex:
+            print(f"  ! assembly_gates UAL: {ex}", file=sys.stderr)
+
+        # (d) mã có vùng (không excluded) mà 0 khối tiêu đề — chỉ báo cáo.
+        try:
+            for t, z in zones.items():
+                if not isinstance(z, dict) or not z.get("entry"):
+                    continue
+                if t in excl:
+                    continue
+                if (f'data-achip="{t}"' not in h
+                        and f'data-t="{t}"' not in h
+                        and not re.search(r"<tr><td><b>" + t +
+                                          r"</b></td>", h)):
+                    rep["missing_titled"].append(t)
+        except Exception as ex:
+            print(f"  ! assembly_gates census: {ex}", file=sys.stderr)
+    except Exception as e:
+        print(f"  ! assembly_gates: {e}", file=sys.stderr)
+    return h, rep
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", required=True)
@@ -8726,6 +8945,7 @@ def main():
     _is_hol = now_pt().strftime("%Y-%m-%d") in _HOL
     if a.mode != "close" and (not (6 * 60 + 30 <= _hm < 13 * 60) or _is_hol):
         h = open(a.html, encoding="utf-8").read()
+        _base_version = board_io.board_version(h)  # single-writer 1/12
         h = ensure_gate_css(h)
         h, _nvix, _vix_num = fear_gauge(h)
         h, _nfg = fear_greed_gauge(h, _vix_num, a.repo_dir)
@@ -8853,33 +9073,26 @@ def main():
         except Exception as _e2311:
             print(f"lite: board_fix_2311 skip ({_e2311})",
                   file=sys.stderr)
+        h, _ag = assembly_gates(h, _chip_px, a.repo_dir)
+        if _ag["news_dropped"] or _ag["news_dedup"] or _ag["ual_home"]:
+            print(f"lite premarket: assembly {_ag}", flush=True)
         h = strip_pin_gate(h)
         ok, why = validate(h)
         if not ok:
             print(f"VALIDATE FAIL: {why}", file=sys.stderr)
             return 2
-        open(a.html, "w", encoding="utf-8").write(h)
-        repo_html = os.path.join(a.repo_dir, "index.html")
-        if os.path.abspath(a.html) != os.path.abspath(repo_html):
-            open(repo_html, "w", encoding="utf-8").write(h)
         h = boom_reapply(h)
         h = restyle_pills(h)
         h = ensure_sec_deflines(h)
         h = sync_dividend_live(h)
         h = dash_top_merge(h)
-        h, _v = stamp_version(h, a.repo_dir)
-        # Đồng bộ version.json cạnh file canon (bản Files) — stamp_version chỉ ghi
-        # repo_dir; bản Files kẹt version.json cũ gây lệch cặp meta≠version.json
-        # (reload-loop) — vụ 24/11: files/version.json kẹt 20261124144110 từ 06:41 PT.
-        try:
-            _hd = os.path.dirname(os.path.abspath(a.html))
-            if os.path.abspath(_hd) != os.path.abspath(a.repo_dir):
-                json.dump({"v": _v}, open(os.path.join(_hd, "version.json"), "w"))
-        except Exception as e:
-            print(f"  ! canon version.json: {e}", file=sys.stderr)
-        open(a.html, "w", encoding="utf-8").write(h)
-        if os.path.abspath(a.html) != os.path.abspath(repo_html):
-            open(repo_html, "w", encoding="utf-8").write(h)
+        # GHI QUA CỔNG DUY NHẤT board_io: flock + version guard + ghi
+        # nguyên tử + stamp trong lock. STALE -> bỏ lượt, không ghi đè
+        # bản mới (lượt cron 5 phút sau chạy lại từ bản mới).
+        okw, _vres = board_io.write_canon(h, _base_version)
+        if not okw:
+            print(f"BOARD WRITE FAIL (lite): {_vres}", file=sys.stderr)
+            return 4
         publish_yahoo_live()
         res = git_push(a.repo_dir,
                        f"refresh {now_pt().strftime('%d/%m %H:%M')} PT (lite premarket)")
@@ -8904,6 +9117,7 @@ def main():
         return 1
 
     h = open(a.html, encoding="utf-8").read()
+    _base_version = board_io.board_version(h)  # single-writer 1/12
     # CHẶN DẢI SOCIAL TÁI XUẤT (lệnh gỡ của Tom 10/11/2026, nhắc lại 11/11):
     # dải trắng mạng xã hội (Instagram/Threads/Facebook + @paulvu2211 +
     # @chandatravel) đã bị job plan-midday-check (bước 1f cũ) và các lượt
@@ -9236,17 +9450,15 @@ def main():
         h = _bf2311.fix_all(h, {**prices, **nhip_extra})
     except Exception as _e2311:
         print(f"  board_fix_2311 skip ({_e2311})", file=sys.stderr)
+    h, _ag = assembly_gates(h, {**prices, **nhip_extra}, a.repo_dir)
+    if _ag["news_dropped"] or _ag["news_dedup"] or _ag["ual_home"] \
+            or _ag["missing_titled"]:
+        print(f"assembly: {_ag}", flush=True)
     h = strip_pin_gate(h)
     ok, why = validate(h)
     if not ok:
         print(f"VALIDATE FAIL: {why}", file=sys.stderr)
         return 2
-    open(a.html, "w", encoding="utf-8").write(h)
-
-    # copy sang repo nếu khác file
-    repo_html = os.path.join(a.repo_dir, "index.html")
-    if os.path.abspath(a.html) != os.path.abspath(repo_html):
-        open(repo_html, "w", encoding="utf-8").write(h)
 
     # đóng dấu version để bảng tự phát hiện bản mới (fix kẹt cache — Tom 15/10)
     h = boom_reapply(h)
@@ -9254,17 +9466,11 @@ def main():
     h = ensure_sec_deflines(h)
     h = sync_dividend_live(h)
     h = dash_top_merge(h)
-    h, _v = stamp_version(h, a.repo_dir)
-    # Đồng bộ version.json cạnh file canon (bản Files) — xem chú thích ở lượt stamp trên.
-    try:
-        _hd = os.path.dirname(os.path.abspath(a.html))
-        if os.path.abspath(_hd) != os.path.abspath(a.repo_dir):
-            json.dump({"v": _v}, open(os.path.join(_hd, "version.json"), "w"))
-    except Exception as e:
-        print(f"  ! canon version.json: {e}", file=sys.stderr)
-    open(a.html, "w", encoding="utf-8").write(h)
-    if os.path.abspath(a.html) != os.path.abspath(repo_html):
-        open(repo_html, "w", encoding="utf-8").write(h)
+    # GHI QUA CỔNG DUY NHẤT board_io (xem chú thích nhánh lite).
+    okw, _vres = board_io.write_canon(h, _base_version)
+    if not okw:
+        print(f"BOARD WRITE FAIL: {_vres}", file=sys.stderr)
+        return 4
 
     msg = f"refresh {now_pt().strftime('%d/%m %H:%M')} PT ({tag})"
     publish_yahoo_live()
