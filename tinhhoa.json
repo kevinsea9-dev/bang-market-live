@@ -16,7 +16,8 @@
    "guidance": "Tăng cổ tức quý +3,5% lên C$1,71/cp (trả 26/2/2027); dự phòng nợ xấu C$718 triệu (giảm từ C$755 triệu cùng kỳ).",
    "reaction_pct": "+4,12% phiên thường (đóng $162,81); AH đứng yên (15:38 PT, thanh khoản mỏng)",
    "price_after": 162.81,
-   "essence": "EPS điều chỉnh C$3,74 (US$2,62) nhỉnh hơn kỳ vọng C$3,72; doanh thu C$9,68 tỷ (US$6,79 tỷ) hụt kỳ vọng C$9,81 tỷ do doanh thu giao dịch giảm 21% so với quý trước — premarket -0,5%."
+   "essence": "EPS điều chỉnh C$3,74 (US$2,62) nhỉnh hơn kỳ vọng C$3,72; doanh thu C$9,68 tỷ (US$6,79 tỷ) hụt kỳ vọng C$9,81 tỷ do doanh thu giao dịch giảm 21% so với quý trước — premarket -0,5%.",
+   "audio": "earnings-bmo-2026-12-02.mp3"
   },
   {
    "ticker": "BNS",
@@ -34,7 +35,8 @@
    "guidance": "Không đưa guidance số mới; dự phòng tín dụng giảm, thu nhập lãi ròng C$5,77 tỷ (+3,3% YoY); ROE điều chỉnh 13,4%.",
    "reaction_pct": "-1,03% premarket (thanh khoản mỏng)",
    "price_after": 83.34,
-   "essence": "EPS điều chỉnh C$2,16 đúng kỳ vọng FactSet; doanh thu C$10,17 tỷ (~US$7,12 tỷ) hụt nhẹ kỳ vọng ~C$10,3 tỷ — premarket -1,0%."
+   "essence": "EPS điều chỉnh C$2,16 đúng kỳ vọng FactSet; doanh thu C$10,17 tỷ (~US$7,12 tỷ) hụt nhẹ kỳ vọng ~C$10,3 tỷ — premarket -1,0%.",
+   "audio": "earnings-bns-2026-12-02.mp3"
   },
   {
    "ticker": "M",
@@ -52,7 +54,8 @@
    "guidance": "Nâng FY26 lần thứ 3: doanh số cùng cửa hàng +1,2–1,6% (từ +1,0–1,5%), EPS điều chỉnh $2,20–2,35 (nâng đáy $0,05); Q4: DT $7,48–7,58 tỷ, EPS $1,50–1,65, cùng cửa hàng -0,5% đến +0,5%.",
    "reaction_pct": "-15,37% phiên thường (đóng $20,97); AH $20,86 (-0,5% vs đóng, 15:38 PT, thanh khoản mỏng)",
    "price_after": 20.86,
-   "essence": "Lỗ điều chỉnh -$0,06/cp, tốt hơn hẳn kỳ vọng -$0,18; doanh số cùng cửa hàng +1,0% (quý thứ 6 liên tiếp), Bloomingdale's +5,8%; nâng triển vọng cả năm lần thứ 3 — nhưng cổ phiếu vẫn -3,2% premarket do guidance Q4 cùng cửa hàng mềm hơn kỳ vọng."
+   "essence": "Lỗ điều chỉnh -$0,06/cp, tốt hơn hẳn kỳ vọng -$0,18; doanh số cùng cửa hàng +1,0% (quý thứ 6 liên tiếp), Bloomingdale's +5,8%; nâng triển vọng cả năm lần thứ 3 — nhưng cổ phiếu vẫn -3,2% premarket do guidance Q4 cùng cửa hàng mềm hơn kỳ vọng.",
+   "audio": "earnings-m-2026-12-02.mp3"
   },
   {
    "ticker": "CRM",
@@ -70,7 +73,8 @@
    "price_after": 172.6,
    "guidance": "Q4 FY27: DT $12,14–12,29 tỷ, EPS non-GAAP $3,39–3,41 (dưới kỳ vọng $3,56/$12,34 tỷ); FY27: DT $46,25–46,4 tỷ (nâng), EPS non-GAAP $17,31–17,33 (nâng từ $16,67–16,71).",
    "reaction_pct": "-10,28% after-hours (thanh khoản mỏng)",
-   "essence": "Vượt cả EPS ($4,14 vs $3,45) lẫn doanh thu ($11,63 tỷ, +13% YoY; Agentforce 7,2 tỷ tác vụ) — nhưng guidance Q4 dưới kỳ vọng kéo giá after-hours -10,3% xuống $172,60, rơi dưới cắt Sổ 3 $207."
+   "essence": "Vượt cả EPS ($4,14 vs $3,45) lẫn doanh thu ($11,63 tỷ, +13% YoY; Agentforce 7,2 tỷ tác vụ) — nhưng guidance Q4 dưới kỳ vọng kéo giá after-hours -10,3% xuống $172,60, rơi dưới cắt Sổ 3 $207.",
+   "audio": "earnings-crm-2026-12-02.mp3"
   },
   {
    "ticker": "SNOW",
@@ -88,7 +92,8 @@
    "price_after": 319.8,
    "guidance": "Q4 FY27: product revenue $1,719–1,724 triệu (vượt kỳ vọng $1,652 triệu); FY27: product revenue $4,446 tỷ; margin gộp sản phẩm cả năm cắt còn 73,5% (từ 74%).",
    "reaction_pct": "+7,04% after-hours (vs đóng $298,75; 15:38 PT, thanh khoản mỏng)",
-   "essence": "Doanh thu vượt mạnh ($1,74 tỷ, +43% YoY; product revenue $1,68 tỷ) và guidance Q4 product revenue vượt xa kỳ vọng — nhưng EPS $0,57 hụt $0,60 và margin bị cắt nhẹ; giá after-hours +10,7% lên $330,83, chạm chốt Sổ 2."
+   "essence": "Doanh thu vượt mạnh ($1,74 tỷ, +43% YoY; product revenue $1,68 tỷ) và guidance Q4 product revenue vượt xa kỳ vọng — nhưng EPS $0,57 hụt $0,60 và margin bị cắt nhẹ; giá after-hours +10,7% lên $330,83, chạm chốt Sổ 2.",
+   "audio": "earnings-snow-2026-12-02.mp3"
   },
   {
    "ticker": "ZS",
@@ -106,7 +111,8 @@
    "price_after": 262.96,
    "guidance": "RÚT TOÀN BỘ guidance — CrowdStrike đồng ý thâu tóm Zscaler; không tổ chức conference call.",
    "reaction_pct": "-0,75% after-hours (thanh khoản mỏng)",
-   "essence": "Vượt cả EPS ($1,23 vs $1,16) lẫn doanh thu ($949,3 triệu, +20% YoY; ARR +21%) — nhưng tin lớn nhất là CrowdStrike thâu tóm Zscaler, guidance bị rút toàn bộ; giá after-hours gần như đứng yên $262,96."
+   "essence": "Vượt cả EPS ($1,23 vs $1,16) lẫn doanh thu ($949,3 triệu, +20% YoY; ARR +21%) — nhưng tin lớn nhất là CrowdStrike thâu tóm Zscaler, guidance bị rút toàn bộ; giá after-hours gần như đứng yên $262,96.",
+   "audio": "earnings-zs-2026-12-02.mp3"
   },
   {
    "ticker": "FIVE",
@@ -124,7 +130,8 @@
    "price_after": 222.0,
    "guidance": "Q4 FY26: DT $1,91–1,95 tỷ, EPS $5,20–5,44, comp +4–6%; FY26: DT $5,76–5,80 tỷ (nâng từ $5,63–5,71 tỷ), EPS $12,89–13,13 (nâng từ $12,10–12,58).",
    "reaction_pct": "+7,11% after-hours (vs đóng $207,26; 15:17 PT, thanh khoản mỏng)",
-   "essence": "Vượt lớn cả EPS ($1,55 vs $1,20) lẫn doanh thu ($1,30 tỷ, +25,4% YoY; comp +15,9%) và nâng cả guidance Q4 lẫn cả năm — giá after-hours +5,0% lên $217,67."
+   "essence": "Vượt lớn cả EPS ($1,55 vs $1,20) lẫn doanh thu ($1,30 tỷ, +25,4% YoY; comp +15,9%) và nâng cả guidance Q4 lẫn cả năm — giá after-hours +5,0% lên $217,67.",
+   "audio": "earnings-five-2026-12-02.mp3"
   },
   {
    "ticker": "AEO",
@@ -142,7 +149,8 @@
    "price_after": 18.82,
    "guidance": "Q4 FY26: comp tăng high-single-digit, lợi nhuận HĐ $195–200 triệu; FY26: lợi nhuận HĐ $550–555 triệu (nâng nhẹ từ $540–550 triệu).",
    "reaction_pct": "-10,42% after-hours (vs đóng $21,01; 15:36 PT, thanh khoản mỏng)",
-   "essence": "EPS điều chỉnh $0,53 nhỉnh hơn kỳ vọng $0,51 nhưng doanh thu $1,43 tỷ hụt $1,45 tỷ; Aerie tăng mạnh (+18% comp) còn thương hiệu chính AE giảm 1% — giá after-hours -7,1% xuống $19,51."
+   "essence": "EPS điều chỉnh $0,53 nhỉnh hơn kỳ vọng $0,51 nhưng doanh thu $1,43 tỷ hụt $1,45 tỷ; Aerie tăng mạnh (+18% comp) còn thương hiệu chính AE giảm 1% — giá after-hours -7,1% xuống $19,51.",
+   "audio": "earnings-aeo-2026-12-02.mp3"
   },
   {
    "ticker": "VEEV",
@@ -452,7 +460,8 @@
    "guidance": "Nâng FY27: DT $1,156–1,158 triệu; Q4 DT $312–314 triệu, EPS non-GAAP $0,19–0,20.",
    "reaction_pct": "+28,39% after-hours (thanh khoản mỏng)",
    "price_after": 61.08,
-   "essence": "Vượt EPS ($0,24 vs $0,20) lẫn DT ($293,6 triệu, +20% YoY); quý đặt hàng kỷ lục + nâng guidance cả năm → bay +28% AH, mã chạy mạnh nhất đêm nay."
+   "essence": "Vượt EPS ($0,24 vs $0,20) lẫn DT ($293,6 triệu, +20% YoY); quý đặt hàng kỷ lục + nâng guidance cả năm → bay +28% AH, mã chạy mạnh nhất đêm nay.",
+   "audio": "earnings-gtlb-2026-12-01.mp3"
   },
   {
    "ticker": "RBRK",
@@ -476,11 +485,11 @@
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-12-01.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 01/12 — 8 mã, ~24 phút"
+  "file": "playlist-earnings-2026-12-02.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 02/12 — 9 mã, ~28 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-12-01-en.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 01/12 (EN) — 8 mã, ~24 phút"
+  "file": "playlist-earnings-2026-12-02-en.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 02/12 (EN) — 9 mã, ~31 phút"
  }
 }
