@@ -7728,7 +7728,7 @@ def update_companion_lines(h, prices):
             elif name in ("sec-longterm", "sec-etf16", "sec-etf",
                           "sec-radar", "sec-dram"):
                 # bảng <tr><td><b> như Sổ 2/3 (Sổ 1 + 16 ETF + bảng trạng
-                # thái vùng trong sec-watch) — gắn hàng levcomp ngay dưới
+                # thái vùng trong sec-radar) — gắn hàng levcomp ngay dưới
                 # hàng mã gốc; CẢ NHÓM chạy thêm lượt alert generic ở
                 # cuối nhánh vì các mục này đều có thể trộn cả 2 dạng
                 # (bảng + khối alert) — sec-longterm là bằng chứng: khối
