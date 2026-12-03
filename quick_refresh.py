@@ -5290,6 +5290,25 @@ def _sort_ltalloc_actions(h):
 
 def board_compact(h):
     """GỌN TOÀN BẢNG — chạy cuối pipeline, trước stamp (Tom 31/10)."""
+    # VÁ 03/12 (miễn trừ WHALE-AUTO + REBOUND-AUTO — cùng gốc với vá
+    # prune_old_alerts): _compact_chip_dedup giữ tối đa 2 bản/chip
+    # (mã, chữ ký trạng thái) trên toàn bảng — sau khi update_alert_chips
+    # thay tiêu đề khối whale bằng khung zchip, khối whale trông như 1
+    # bản chip thường (bằng chứng ACC/vol/cớ KHÔNG nằm trong key) nên
+    # bị xóa khi mã đã có 2 chip cùng trạng thái ở mục khác (chuỗi test
+    # 03/12: board_compact ăn mất khối OKTA, live ăn mất SMMT). Tách 2
+    # span marker ra trước mọi pass compact rồi gắn lại nguyên vẹn.
+    _kept = []
+    for _tag in ("WHALE-AUTO", "REBOUND-AUTO"):
+        _mark = f"<!-- {_tag} -->"
+        _s = h.find(_mark)
+        if _s != -1:
+            _e = h.find(f"<!-- /{_tag} -->", _s)
+            if _e != -1:
+                _e += len(f"<!-- /{_tag} -->")
+                _ph = f"@@{_tag}-KEEP@@"
+                _kept.append((_ph, h[_s:_e]))
+                h = h[:_s] + _ph + h[_e:]
     excluded = set()
     try:
         # load_zones() đã lọc khóa _ khỏi ZONES -> đọc thẳng zones.json
@@ -5310,6 +5329,8 @@ def board_compact(h):
     h = _sort_ltalloc_actions(h)
     for sec_id in _SUMMARY_SECS:
         h = _compact_summary(h, sec_id)
+    for _ph, _seg in _kept:
+        h = h.replace(_ph, _seg, 1)
     return h
 
 
