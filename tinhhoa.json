@@ -1,6 +1,138 @@
 {
  "entries": [
   {
+   "ticker": "RY",
+   "name": "Royal Bank of Canada",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "PENDING",
+   "eps_est": 2.94,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard/Arincen 02/12: EPS $2,94; DT chưa xác minh được — để null). Điểm nhìn: ngân hàng lớn nhất Canada — lợi nhuận + cổ tức, tín hiệu sức khỏe ngân hàng Bắc Mỹ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "TD",
+   "name": "Toronto-Dominion Bank",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.76,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard/Arincen 02/12: EPS $1,76; DT chưa xác minh được — để null). Điểm nhìn: ngân hàng Canada — theo dõi sau án phạt AML, tiến độ phục hồi. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "CM",
+   "name": "Canadian Imperial Bank of Commerce",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.73,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard/Arincen 02/12: EPS $1,73; DT chưa xác minh được — để null). Điểm nhìn: ngân hàng Canada — lợi nhuận + thị trường vốn. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "KR",
+   "name": "The Kroger Co.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.2,
+   "rev_est": "$35.60B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $1,20; DT $35,60 tỷ). Điểm nhìn: siêu thị lớn nhất Mỹ — lạm phát thực phẩm + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "DG",
+   "name": "Dollar General Corporation",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.46,
+   "rev_est": "$11.47B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $1,46; DT $11,47 tỷ). Điểm nhìn: bán lẻ giá rẻ — sức mua người thu nhập thấp + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "HRL",
+   "name": "Hormel Foods Corporation",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.38,
+   "rev_est": "$3.16B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,38; DT $3,16 tỷ). Điểm nhìn: thực phẩm — giá thịt heo/gà + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 AMC",
+   "status": "PENDING",
+   "eps_est": 2.39,
+   "rev_est": "$953.8M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $2,39; DT $953,8 triệu). Điểm nhìn: phần mềm life sciences — tăng trưởng subscription + Vault CRM. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty, Inc.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 AMC",
+   "status": "PENDING",
+   "eps_est": 5.79,
+   "rev_est": "$3.06B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $5,79; DT $3,06 tỷ). Điểm nhìn: bán lẻ làm đẹp — comp sales + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.2,
+   "rev_est": "$906.5M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $1,20; DT $906,5 triệu). Điểm nhìn: chữ ký điện tử — tăng trưởng billings + AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "IOT",
+   "name": "Samsara Inc.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.19,
+   "rev_est": "$520.4M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,19; DT $520,4 triệu). Điểm nhìn: IoT xe cộ — tăng trưởng ARR + mở rộng khách hàng lớn. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "GWRE",
+   "name": "Guidewire Software, Inc.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.76,
+   "rev_est": "$383.9M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,76; DT $383,9 triệu). Điểm nhìn: phần mềm bảo hiểm — chuyển đổi cloud + ARR. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
+  },
+  {
+   "ticker": "BRC",
+   "name": "Brady Corporation",
+   "date": "2026-12-08",
+   "when": "T3 08/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.51,
+   "rev_est": "$713.76M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 13/11 (lịch MarketBeat 13/11). [13:55 PT 16/11: KHÔNG BÁO CÁO hôm nay — IR Brady không có bản tin Q1 FY27, wire/Finnhub/MarketBeat vẫn N/A; ngày dời sang 17/11 BMO theo Stocktwits/Yahoo (Brady chưa xác nhận ngày mới trên IR). Đóng 16/11 $79,66 (-3,69%).] Điểm nhìn: đơn hàng công nghiệp + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (MarketBeat vẫn N/A) — giữ PENDING, Cú Đêm điền sau.] [13:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR Brady/wire (StockAnalysis/MarketBeat/wallsti vẫn N/A); ngày báo cáo chưa được Brady xác nhận. Đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [15:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (Stocks.News: Brady chưa xác nhận ngày mới); đóng 17/11 $76,90 (-3,46%). Cú Đêm bắt tiếp.] [17:37 PT 17/11: vẫn chưa ra số (MarketBeat vẫn N/A; Finnhub/TipRanks không còn lịch Q1 FY27 trong tuần này, ngày báo cáo chưa được Brady xác nhận). Đóng 17/11 $76,90 (-3,46%). Giữ PENDING.] [20:37 PT 17/11 (Cú Đêm 2): vẫn chưa ra số — Brady chưa xác nhận ngày báo cáo Q1 FY27 trên IR/wire; giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [01:37 PT 18/11 (Cú Đêm 3): vẫn chưa ra số — MarketBeat vẫn N/A (EPS thực tế chưa có), Stocks.News: Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [05:37 PT 18/11 (Cú Sáng): vẫn chưa ra số — MarketBeat vẫn N/A, ngày báo cáo tiếp theo hiển thị N/A, Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [13:15 PT 18/11: CHƯA RA SỐ — Brady thông báo (GlobeNewswire 18/11) dời ngày báo cáo Q1 FY27 sang T3 08/12/2026, giữ PENDING.]"
+  },
+  {
    "ticker": "BMO",
    "name": "Bank of Montreal",
    "date": "2026-12-02",
@@ -151,138 +283,6 @@
    "reaction_pct": "-10,42% after-hours (vs đóng $21,01; 15:36 PT, thanh khoản mỏng)",
    "essence": "EPS điều chỉnh $0,53 nhỉnh hơn kỳ vọng $0,51 nhưng doanh thu $1,43 tỷ hụt $1,45 tỷ; Aerie tăng mạnh (+18% comp) còn thương hiệu chính AE giảm 1% — giá after-hours -7,1% xuống $19,51.",
    "audio": "earnings-aeo-2026-12-02.mp3"
-  },
-  {
-   "ticker": "VEEV",
-   "name": "Veeva Systems Inc.",
-   "date": "2026-12-03",
-   "when": "T5 03/12 AMC",
-   "status": "PENDING",
-   "eps_est": 2.39,
-   "rev_est": "$953.8M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $2,39; DT $953,8 triệu). Điểm nhìn: phần mềm life sciences — tăng trưởng subscription + Vault CRM. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "ULTA",
-   "name": "Ulta Beauty, Inc.",
-   "date": "2026-12-03",
-   "when": "T5 03/12 AMC",
-   "status": "PENDING",
-   "eps_est": 5.79,
-   "rev_est": "$3.06B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $5,79; DT $3,06 tỷ). Điểm nhìn: bán lẻ làm đẹp — comp sales + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "DOCU",
-   "name": "DocuSign, Inc.",
-   "date": "2026-12-03",
-   "when": "T5 03/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.2,
-   "rev_est": "$906.5M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $1,20; DT $906,5 triệu). Điểm nhìn: chữ ký điện tử — tăng trưởng billings + AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "IOT",
-   "name": "Samsara Inc.",
-   "date": "2026-12-03",
-   "when": "T5 03/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.19,
-   "rev_est": "$520.4M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,19; DT $520,4 triệu). Điểm nhìn: IoT xe cộ — tăng trưởng ARR + mở rộng khách hàng lớn. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "GWRE",
-   "name": "Guidewire Software, Inc.",
-   "date": "2026-12-03",
-   "when": "T5 03/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.76,
-   "rev_est": "$383.9M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,76; DT $383,9 triệu). Điểm nhìn: phần mềm bảo hiểm — chuyển đổi cloud + ARR. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "RY",
-   "name": "Royal Bank of Canada",
-   "date": "2026-12-03",
-   "when": "T5 03/12 BMO",
-   "status": "PENDING",
-   "eps_est": 2.94,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard/Arincen 02/12: EPS $2,94; DT chưa xác minh được — để null). Điểm nhìn: ngân hàng lớn nhất Canada — lợi nhuận + cổ tức, tín hiệu sức khỏe ngân hàng Bắc Mỹ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "TD",
-   "name": "Toronto-Dominion Bank",
-   "date": "2026-12-03",
-   "when": "T5 03/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.76,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard/Arincen 02/12: EPS $1,76; DT chưa xác minh được — để null). Điểm nhìn: ngân hàng Canada — theo dõi sau án phạt AML, tiến độ phục hồi. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "CM",
-   "name": "Canadian Imperial Bank of Commerce",
-   "date": "2026-12-03",
-   "when": "T5 03/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.73,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard/Arincen 02/12: EPS $1,73; DT chưa xác minh được — để null). Điểm nhìn: ngân hàng Canada — lợi nhuận + thị trường vốn. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "KR",
-   "name": "The Kroger Co.",
-   "date": "2026-12-03",
-   "when": "T5 03/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.2,
-   "rev_est": "$35.60B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $1,20; DT $35,60 tỷ). Điểm nhìn: siêu thị lớn nhất Mỹ — lạm phát thực phẩm + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "DG",
-   "name": "Dollar General Corporation",
-   "date": "2026-12-03",
-   "when": "T5 03/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.46,
-   "rev_est": "$11.47B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $1,46; DT $11,47 tỷ). Điểm nhìn: bán lẻ giá rẻ — sức mua người thu nhập thấp + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "HRL",
-   "name": "Hormel Foods Corporation",
-   "date": "2026-12-03",
-   "when": "T5 03/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.38,
-   "rev_est": "$3.16B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,38; DT $3,16 tỷ). Điểm nhìn: thực phẩm — giá thịt heo/gà + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả."
-  },
-  {
-   "ticker": "BRC",
-   "name": "Brady Corporation",
-   "date": "2026-12-08",
-   "when": "T3 08/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.51,
-   "rev_est": "$713.76M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 13/11 (lịch MarketBeat 13/11). [13:55 PT 16/11: KHÔNG BÁO CÁO hôm nay — IR Brady không có bản tin Q1 FY27, wire/Finnhub/MarketBeat vẫn N/A; ngày dời sang 17/11 BMO theo Stocktwits/Yahoo (Brady chưa xác nhận ngày mới trên IR). Đóng 16/11 $79,66 (-3,69%).] Điểm nhìn: đơn hàng công nghiệp + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (MarketBeat vẫn N/A) — giữ PENDING, Cú Đêm điền sau.] [13:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR Brady/wire (StockAnalysis/MarketBeat/wallsti vẫn N/A); ngày báo cáo chưa được Brady xác nhận. Đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [15:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (Stocks.News: Brady chưa xác nhận ngày mới); đóng 17/11 $76,90 (-3,46%). Cú Đêm bắt tiếp.] [17:37 PT 17/11: vẫn chưa ra số (MarketBeat vẫn N/A; Finnhub/TipRanks không còn lịch Q1 FY27 trong tuần này, ngày báo cáo chưa được Brady xác nhận). Đóng 17/11 $76,90 (-3,46%). Giữ PENDING.] [20:37 PT 17/11 (Cú Đêm 2): vẫn chưa ra số — Brady chưa xác nhận ngày báo cáo Q1 FY27 trên IR/wire; giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [01:37 PT 18/11 (Cú Đêm 3): vẫn chưa ra số — MarketBeat vẫn N/A (EPS thực tế chưa có), Stocks.News: Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [05:37 PT 18/11 (Cú Sáng): vẫn chưa ra số — MarketBeat vẫn N/A, ngày báo cáo tiếp theo hiển thị N/A, Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [13:15 PT 18/11: CHƯA RA SỐ — Brady thông báo (GlobeNewswire 18/11) dời ngày báo cáo Q1 FY27 sang T3 08/12/2026, giữ PENDING.]"
   },
   {
    "ticker": "NIO",
