@@ -109,6 +109,24 @@
    "essence": "EPS điều chỉnh $0,34 hụt kỳ vọng $0,37 (FactSet); doanh thu $3,10 tỷ hụt kỳ vọng $3,13 tỷ (-2,6% YoY); guidance FY27 EPS $1,32–$1,42 thấp hơn FY26 — premarket -7,8%, giảm mạnh nhất nhóm BMO hôm nay."
   },
   {
+   "ticker": "VSXY",
+   "name": "Victoria's Secret & Co.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "DONE",
+   "eps_est": 0.01,
+   "rev_est": "$1.62B",
+   "implied": null,
+   "eps_act": 0.0,
+   "rev_act": "$1.64B",
+   "verdict": "MIXED",
+   "guidance": "Nâng DT cả năm FY26 lên $7,197–7,237 tỷ (từ $7,100–7,180 tỷ); thu hẹp biên lợi nhuận hoạt động điều chỉnh $566–587 triệu; Q4 DT $2,39–2,43 tỷ (dưới kỳ vọng $2,43 tỷ).",
+   "reaction_pct": "-28,32% đóng phiên (từ $96,63 về $69,26; volume 12,97 triệu cp, gấp 8,4x TB20)",
+   "price_after": 69.26,
+   "essence": "EPS điều chỉnh $0,00 hụt kỳ vọng $0,01 (Reuters/Finnhub; Zacks kỳ vọng $0,05); doanh thu $1,64 tỷ vượt kỳ vọng $1,62 tỷ (+11,2% YoY, same-store sales tăng quý thứ 6 liên tiếp) nhưng guidance Q4 thấp + chi phí vận chuyển cao — cổ phiếu sập -28,3% về $69,26, volume gấp 8,4x TB20.",
+   "note": "⏳ CHỜ KẾT QUẢ — lịch các nguồn liệt kê nhầm ngày 04/12 (ngày ước tính); thực tế báo cáo SÁNG 03/12 BMO. [13:37 PT 03/12: ĐÃ RA SỐ — EPS điều chỉnh $0,00 vs kỳ vọng $0,01 (Reuters/Finnhub; Zacks kỳ vọng $0,05); DT $1,64 tỷ vs $1,62 tỷ (+11,2% YoY), same-store sales tăng quý thứ 6 liên tiếp. Guidance: nâng DT FY26 lên $7,197–7,237 tỷ; thu hẹp lợi nhuận hoạt động điều chỉnh $566–587 triệu; Q4 DT $2,39–2,43 tỷ. Đóng phiên $69,26 (-28,32%, volume 12,97 triệu cp = 8,4x TB20, Yahoo chart 03/12). ⚪ Chưa có vùng duyệt — KHÔNG phải 💎 (rớt ĐK3; ĐK1 cũng chỉ đạt một nửa: DT vượt, EPS hụt).]"
+  },
+  {
    "ticker": "VEEV",
    "name": "Veeva Systems Inc.",
    "date": "2026-12-03",
@@ -135,7 +153,7 @@
    "eps_est": 5.79,
    "rev_est": "$3.06B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $5,79; DT $3,06 tỷ). Điểm nhìn: bán lẻ làm đẹp — comp sales + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả. [13:12 PT 03/12: ĐÃ RA SỐ — EPS pha loãng $5,90 vs kỳ vọng $5,79 (Business Wire/StockTitan); DT $3,081,5 triệu vs $3,06 tỷ (+7,8% YoY), comp sales +5,8%, biên gộp 40,5%. Guidance FY26 NÂNG: DT tăng 7,9–8,0%, comp sales 4,4–4,5%, EPS $29,05–29,25. Đóng phiên $636,45 (-1,96%); AH $640,00 (+0,56%, Yahoo 16:20 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — KHÔNG phải 💎 (rớt ĐK3 dù ĐK1+ĐK2 đều đạt; ĐK4 chốt ở lượt 13:37).]",
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $5,79; DT $3,06 tỷ). Điểm nhìn: bán lẻ làm đẹp — comp sales + guidance mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả. [13:12 PT 03/12: ĐÃ RA SỐ — EPS pha loãng $5,90 vs kỳ vọng $5,79 (Business Wire/StockTitan); DT $3,081,5 triệu vs $3,06 tỷ (+7,8% YoY), comp sales +5,8%, biên gộp 40,5%. Guidance FY26 NÂNG: DT tăng 7,9–8,0%, comp sales 4,4–4,5%, EPS $29,05–29,25. Đóng phiên $636,45 (-1,96%); AH $640,00 (+0,56%, Yahoo 16:20 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — KHÔNG phải 💎 (rớt ĐK3 dù ĐK1+ĐK2 đều đạt; ĐK4 chốt ở lượt 13:37).] [13:37 PT 03/12: ĐK4 ĐẠT — volume phiên 943.950 cp = 2,1x TB20 (Yahoo chart 03/12); vẫn KHÔNG phải 💎 vì rớt ĐK3 (không có vùng duyệt).]",
    "eps_act": 5.9,
    "rev_act": "$3.08B",
    "verdict": "BEAT",
@@ -171,7 +189,7 @@
    "eps_est": 0.19,
    "rev_est": "$520.4M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,19; DT $520,4 triệu). Điểm nhìn: IoT xe cộ — tăng trưởng ARR + mở rộng khách hàng lớn. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả. [13:12 PT 03/12: ĐÃ RA SỐ — EPS non-GAAP $0,24 vs kỳ vọng $0,19 (Business Wire/StockTitan); DT $541,2 triệu vs $520,4 triệu (+30% YoY), ARR cuối kỳ $2,263 tỷ (+30%), net new ARR $138,3 triệu (+32%); quý thứ 5 liên tiếp có lãi GAAP. Guidance Q4: DT $547–549 triệu, EPS $0,21–0,22; FY27: DT $2,075–2,077 tỷ, EPS $0,82–0,83. Đóng phiên $41,82 (+1,38%); AH $41,00 (-1,96%, Yahoo 16:20 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — KHÔNG phải 💎 (rớt ĐK3 dù ĐK1 đạt; ĐK4 chốt ở lượt 13:37).]",
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 02/12 (Tapeboard 02/12: EPS $0,19; DT $520,4 triệu). Điểm nhìn: IoT xe cộ — tăng trưởng ARR + mở rộng khách hàng lớn. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả. [13:12 PT 03/12: ĐÃ RA SỐ — EPS non-GAAP $0,24 vs kỳ vọng $0,19 (Business Wire/StockTitan); DT $541,2 triệu vs $520,4 triệu (+30% YoY), ARR cuối kỳ $2,263 tỷ (+30%), net new ARR $138,3 triệu (+32%); quý thứ 5 liên tiếp có lãi GAAP. Guidance Q4: DT $547–549 triệu, EPS $0,21–0,22; FY27: DT $2,075–2,077 tỷ, EPS $0,82–0,83. Đóng phiên $41,82 (+1,38%); AH $41,00 (-1,96%, Yahoo 16:20 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — KHÔNG phải 💎 (rớt ĐK3 dù ĐK1 đạt; ĐK4 chốt ở lượt 13:37).] [13:37 PT 03/12: ĐK4 ĐẠT — volume phiên 9,65 triệu cp = 2,65x TB20 (Yahoo chart 03/12); vẫn KHÔNG phải 💎 vì rớt ĐK3 (không có vùng duyệt).]",
    "eps_act": 0.24,
    "rev_act": "$541.2M",
    "verdict": "BEAT",
@@ -197,6 +215,50 @@
    "reaction_pct": "-14,24% after-hours (thanh khoản mỏng)",
    "guidance": "Q2 FY27: ARR cuối kỳ $1,314–1,320 triệu, DT $403–409 triệu; FY27: ARR $1,450–1,460 triệu, DT $1,698–1,718 tỷ (chưa tính thương vụ Hyperexponential).",
    "essence": "EPS vượt mạnh ($0,90 vs $0,76) nhưng doanh thu $381,4 triệu hụt nhẹ kỳ vọng $383,9 triệu; ARR $1,262 tỷ đúng hướng dẫn — giá after-hours -14,2% về $129,58."
+  },
+  {
+   "ticker": "KNOP",
+   "name": "KNOT Offshore Partners LP",
+   "date": "2026-12-04",
+   "when": "T6 04/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.07,
+   "rev_est": "$94.35M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12, đã xác nhận: EPS $0,07; DT $94,35 triệu). Điểm nhìn: tàu chở dầu shuttle — giá thuê tàu + hợp đồng dài hạn. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CMCM",
+   "name": "Cheetah Mobile Inc.",
+   "date": "2026-12-04",
+   "when": "T6 04/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.44,
+   "rev_est": "$232.07M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12: EPS $0,44; DT $232,07 triệu). Điểm nhìn: ứng dụng di động + AI — doanh thu quảng cáo. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "JFIN",
+   "name": "Jiayin Group Inc.",
+   "date": "2026-12-04",
+   "when": "T6 04/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.17,
+   "rev_est": "$53.38M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12: EPS $0,17; DT $53,38 triệu). Điểm nhìn: fintech cho vay TQ — tăng trưởng khoản vay + rủi ro tín dụng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "MNY",
+   "name": "MoneyHero Ltd.",
+   "date": "2026-12-04",
+   "when": "T6 04/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.02,
+   "rev_est": "$21.53M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12: EPS -$0,02; DT $21,53 triệu). Điểm nhìn: nền tảng so sánh tài chính Đông Nam Á — tăng trưởng người dùng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
   },
   {
    "ticker": "BRC",
