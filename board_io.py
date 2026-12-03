@@ -29,6 +29,16 @@ import re
 import time
 
 LOCK_PATH = "/tmp/board-write.lock"
+DEDUPE_LOG = os.path.expanduser("~/workspace/market-board/dedupe.log")
+try:
+    from board_dedupe import dedupe_sections
+except Exception:
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from board_dedupe import dedupe_sections
+    except Exception:
+        dedupe_sections = None  # cổng khử trùng tắt -> fail-open
 CANON = os.path.expanduser(
     "~/workspace/goals/watchlist-l-t-s-ng-h-ng-ng-y/files/"
     "bang-market-live.html")
@@ -119,6 +129,25 @@ def read_canon_guarded(path=CANON):
     return h, board_version(h)
 
 
+def _log_dedupe(rep, version):
+    """1 dòng log mỗi lượt cổng xóa khối (truy vết) + lỗi fail-open."""
+    try:
+        import datetime
+        ts = datetime.datetime.now(
+            datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        by_rule = {}
+        for r in rep.get("removed", []):
+            by_rule[r["rule"]] = by_rule.get(r["rule"], 0) + 1
+        line = (f"{ts} v={version} removed={len(rep.get('removed', []))} "
+                f"rules={by_rule} elapsed={rep.get('elapsed_s')}s "
+                f"invariant_ok={rep.get('invariant_ok')} "
+                f"skipped={len(rep.get('skipped', []))}\n")
+        with open(DEDUPE_LOG, "a", encoding="utf-8") as f:
+            f.write(line)
+    except Exception:
+        pass
+
+
 def write_canon(html, base_version, timeout=120):
     """Ghi bảng qua cổng duy nhất. Trả (True, new_version) hoặc
     (False, lý do: STALE/LOCK/VALIDATE/WRITE-FAIL). KHÔNG ghi khi STALE.
@@ -129,6 +158,34 @@ def write_canon(html, base_version, timeout=120):
     ok, why = validate_html(html)
     if not ok:
         return False, f"VALIDATE {why}"
+    # CỔNG KHỬ TRÙNG (job board-dedupe-gate-0212): áp dedupe_sections()
+    # lên HTML trước khi ghi — mọi writer đi qua đây đều được bảo vệ.
+    # FAIL-OPEN: dedupe lỗi / vi phạm bất biến / hậu kiểm fail -> ghi
+    # NGUYÊN BẢN không khử trùng, TUYỆT ĐỐI không chặn pipeline.
+    # (Chỉ log/print SAU khi ghi thành công — lượt STALE/LOCK không ghi.)
+    dedupe_rep = None
+    if dedupe_sections is not None:
+        try:
+            html_d, rep = dedupe_sections(html)
+            if rep.get("invariant_ok") is False:
+                raise RuntimeError("dedupe invariant fail")
+            ok2, why2 = validate_html(html_d)
+            if not ok2:
+                raise RuntimeError(f"post-dedupe validate fail: {why2}")
+            html = html_d
+            dedupe_rep = rep
+        except Exception as e:
+            print(f"  board_dedupe FAIL-OPEN (ghi nguyên bản): {e}",
+                  flush=True)
+            try:
+                _log_dedupe({"removed": [], "elapsed_s": 0,
+                             "invariant_ok": False,
+                             "skipped": [{"section": None,
+                                          "reason": f"FAIL-OPEN {e}",
+                                          "snippet": ""}]},
+                            base_version)
+            except Exception:
+                pass
     deadline = time.time() + timeout
     try:
         lock_f = open(LOCK_PATH, "w")
@@ -179,6 +236,12 @@ def write_canon(html, base_version, timeout=120):
             except Exception:
                 pass
             return False, f"WRITE-FAIL: {e}"
+        # Ghi thành công -> mới log/print lượt khử trùng (nếu có).
+        if dedupe_rep and dedupe_rep.get("removed"):
+            print(f"  board_dedupe: -{len(dedupe_rep['removed'])} khối "
+                  f"trùng ({dedupe_rep.get('elapsed_s')}s)", flush=True)
+        if dedupe_rep is not None:
+            _log_dedupe(dedupe_rep, v)
         return True, v
     finally:
         try:
