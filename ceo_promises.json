@@ -2408,6 +2408,87 @@
    "promise": "Nâng FY27: doanh thu 3,241–3,245 tỷ đô la, EPS non-GAAP 3,98–4,00 đô la, dòng tiền tự do 960–970 triệu đô la; Q4 EPS 0,97–0,99 đô la",
    "due": "FY27 / FY27-Q4",
    "status": "open"
+  },
+  {
+   "ticker": "GTLB",
+   "who": "Bill Staples (CEO GitLab)",
+   "said_on": "2026-12-01",
+   "source": "GTLB Q3 FY27 release + call — TradingView/MarketBeat 01-02/12",
+   "promise": "Nâng FY27: doanh thu 1,156–1,158 tỷ đô la, EPS non-GAAP 0,90–0,91 đô la; Q4 doanh thu 312–314 triệu đô la, EPS non-GAAP 0,19–0,20 đô la",
+   "due": "FY27 / FY27-Q4",
+   "status": "open"
+  },
+  {
+   "ticker": "BMO",
+   "who": "Darryl White (CEO BMO)",
+   "said_on": "2026-12-02",
+   "source": "BMO Q4 FY26 release + call — WSJ/Motley Fool transcript 02/12",
+   "promise": "ROE 15% khi rời năm 2027; cổ tức tăng 3,5% lên 1,77 đô la Canada/cp/quý, trả 26/02/2027",
+   "due": "2027",
+   "status": "open"
+  },
+  {
+   "ticker": "BNS",
+   "who": "Scott Thomson (CEO Scotiabank)",
+   "said_on": "2026-12-02",
+   "source": "BNS Q4 FY26 release + call — Seeking Alpha transcript / Canadian Press 02/12",
+   "promise": "FY2027: tăng trưởng EPS 2 chữ số, ROE vượt 14% (vượt mục tiêu trung hạn sớm 1 năm); International Banking tăng trưởng doanh thu 6–8%",
+   "due": "FY2027",
+   "status": "open"
+  },
+  {
+   "ticker": "M",
+   "who": "Tony Spring (CEO Macy's)",
+   "said_on": "2026-12-02",
+   "source": "M Q3 FY26 release — macysinc.com / Reuters 02/12",
+   "promise": "Nâng FY26 lần thứ 3: doanh số cùng cửa hàng +1,2–1,6%, EPS điều chỉnh 2,20–2,35 đô la; Q4 cùng cửa hàng -0,5% đến +0,5%, EPS 1,50–1,65 đô la",
+   "due": "FY26 / FY26-Q4",
+   "status": "open"
+  },
+  {
+   "ticker": "CRM",
+   "who": "Marc Benioff (CEO Salesforce)",
+   "said_on": "2026-12-02",
+   "source": "CRM Q3 FY27 release — investor.salesforce.com / MarketWatch 02/12",
+   "promise": "Nâng FY27: doanh thu 46,25–46,4 tỷ đô la, EPS non-GAAP 17,31–17,33 đô la; giữ mục tiêu doanh thu FY30 là 63 tỷ đô la; Q4 doanh thu 12,14–12,29 tỷ đô la, EPS 3,39–3,41 đô la",
+   "due": "FY27 / FY30",
+   "status": "open"
+  },
+  {
+   "ticker": "SNOW",
+   "who": "Sridhar Ramaswamy (CEO Snowflake)",
+   "said_on": "2026-12-02",
+   "source": "SNOW Q3 FY27 release — Seeking Alpha / WSJ 02/12",
+   "promise": "Nâng FY27: product revenue 6,23 tỷ đô la (+39% YoY); Q4 product revenue ~1,72 tỷ đô la; cam kết chi tiêu đa tỷ đô la cho Azure trong ~5 năm",
+   "due": "FY27 / ~2030",
+   "status": "open"
+  },
+  {
+   "ticker": "ZS",
+   "who": "Jay Chaudhry (CEO Zscaler)",
+   "said_on": "2026-11-23",
+   "source": "ZS Q1 FY27 release + CrowdStrike acquisition — 23/11/2026",
+   "promise": "CrowdStrike thâu tóm toàn bộ Zscaler ~43,9 tỷ đô la (1,135 cp CRWD/cp ZS), hoàn tất nửa sau FY28 của CrowdStrike (~cuối 2027); hiệp lực 1 tỷ đô la doanh thu + 500 triệu đô la chi phí/năm",
+   "due": "2027-H2",
+   "status": "open"
+  },
+  {
+   "ticker": "FIVE",
+   "who": "Winnie Park (CEO Five Below)",
+   "said_on": "2026-12-02",
+   "source": "FIVE Q3 FY26 release + call — GlobeNewswire / Transcript Daily 02/12",
+   "promise": "Nâng FY26: doanh thu 5,76–5,80 tỷ đô la, EPS điều chỉnh 10,57–10,81 đô la, comp +12,6–13,3%; Q4 doanh thu 1,91–1,95 tỷ đô la, EPS 5,20–5,44 đô la, comp +4–6%",
+   "due": "FY26 / FY26-Q4",
+   "status": "open"
+  },
+  {
+   "ticker": "AEO",
+   "who": "Jay Schottenstein (CEO AEO)",
+   "said_on": "2026-12-02",
+   "source": "AEO Q3 FY26 release + call — investors.ae.com / Reuters 02/12",
+   "promise": "Q4: comp tăng high-single-digit, lợi nhuận hoạt động 195–200 triệu đô la; FY26 lợi nhuận hoạt động điều chỉnh nâng lên 550–555 triệu đô la",
+   "due": "FY26 / FY26-Q4",
+   "status": "open"
   }
  ]
 }
