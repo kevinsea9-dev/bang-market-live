@@ -1581,6 +1581,33 @@ def prune_old_alerts(h):
         _dv_seg = h[_dv_s:_dv_e]
         h = h[:_dv_s] + '@@SEC-DIVIDEND-KEEP@@' + h[_dv_e:]
 
+    # VÁ 02/12 (mục 💎 KHO BÁU VẬT thay sec-watch — Tom chốt 14:16):
+    # sec-bauvat mang ngày NGHIÊN CỨU (dòng 🏆 thành tích 01/12, ngày
+    # đạt 💎, mốc chấm) + sec-radar mang ngày nến đóng (REBOUND 01/12,
+    # SEMI-WATCH đóng 02/12) — KHÔNG phải ngày hết hạn alert. Miễn trừ
+    # quét theo ngày như sec-ai36/sec-boom/sec-dividend: tách cả 2 mục
+    # ra rồi gắn lại nguyên vẹn.
+    _gv_seg = ''
+    _gv_s = h.find('<div class="sec" id="sec-bauvat">')
+    if _gv_s != -1:
+        _gv_e = h.find('<div class="sec" id=', _gv_s + 10)
+        if _gv_e == -1:
+            _gv_e = h.find('<div class="footer"', _gv_s + 10)
+        if _gv_e == -1:
+            _gv_e = len(h)
+        _gv_seg = h[_gv_s:_gv_e]
+        h = h[:_gv_s] + '@@SEC-BAUVAT-KEEP@@' + h[_gv_e:]
+    _rd_seg = ''
+    _rd_s = h.find('<div class="sec" id="sec-radar">')
+    if _rd_s != -1:
+        _rd_e = h.find('<div class="sec" id=', _rd_s + 10)
+        if _rd_e == -1:
+            _rd_e = h.find('<div class="footer"', _rd_s + 10)
+        if _rd_e == -1:
+            _rd_e = len(h)
+        _rd_seg = h[_rd_s:_rd_e]
+        h = h[:_rd_s] + '@@SEC-RADAR-KEEP@@' + h[_rd_e:]
+
     def check_alert(full, inner):
         # 💥 MÃ SẮP BUNG: khối sự kiện nhị phân do boom_block.py sở hữu —
         # KHÔNG quét theo ngày (ngày trong thân là ngày SỰ KIỆN tương lai,
@@ -1731,6 +1758,10 @@ def prune_old_alerts(h):
         h = h.replace('@@SEC-BOOM-KEEP@@', _bm_seg, 1)
     if _dv_seg:
         h = h.replace('@@SEC-DIVIDEND-KEEP@@', _dv_seg, 1)
+    if _gv_seg:
+        h = h.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
+    if _rd_seg:
+        h = h.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
     return h, removed[0]
 
 
@@ -1967,7 +1998,7 @@ def update_zone_chips(h, prices):
     for sec, colspan in (("sec-longterm", 4), ("sec-so2", 4),
                          ("sec-so3", 4), ("sec-etf", 4),
                          ("sec-etf16", 4), ("sec-steelnet", 5),
-                         ("sec-watch", 4)):
+                         ("sec-radar", 4)):
         m = re.search(r'<div class="sec" id="' + sec + r'"[^>]*>', h)
         if not m:
             continue
@@ -2088,7 +2119,8 @@ NO_STRIP_SECS = {"sec-special"}
 ALERT_CHIP_SECS = ("sec-special", "sec-topfocus", "sec-news",
                    "sec-ahshark", "sec-asia", "sec-urgent",
                    "sec-tinhhoa", "sec-chinam", "sec-hot", "sec-live",
-                   "sec-plan", "sec-daytrade", "sec-cudem", "sec-watch",
+                   "sec-plan", "sec-daytrade", "sec-cudem", "sec-radar",
+                   "sec-bauvat",
                    "sec-swing", "sec-dram", "sec-lt9")
 
 
@@ -2197,7 +2229,8 @@ def update_alert_chips(h, prices):
 # =====================================================================
 SYNC_SECS = ("sec-daytrade", "sec-swing", "sec-longterm", "sec-so2",
              "sec-so3", "sec-leverage", "sec-special", "sec-topfocus",
-             "sec-plan", "sec-hot", "sec-watch", "sec-steelnet",
+             "sec-plan", "sec-hot", "sec-radar", "sec-bauvat",
+             "sec-steelnet",
              "sec-etf", "sec-etf16", "sec-dram")
 # 06/11: sec-ahshark BỊ LOẠI khỏi SYNC_SECS — pass sync dùng giá phiên
 # chính (tính % vs đóng hôm trước) đã ghi đè khối AH status của afterhours
@@ -3019,7 +3052,7 @@ def ensure_zone_rows(h, prices, state_path):
         # excluded / không entry / không giá vẫn bị chặn ở các cổng trên.
         if st not in ("IN", "BROKEN", "ABOVE", "BELOW"):
             continue
-        sec = BOOK_SEC.get(z.get("book", ""), "sec-watch")
+        sec = BOOK_SEC.get(z.get("book", ""), "sec-radar")
         # --- soi dòng TRONG ĐÚNG MỤC SỔ của mã (không phải toàn cục) ---
         m = re.search(r'<div class="sec" id="' + sec + r'"[^>]*>', h)
         if not m:
@@ -4680,13 +4713,15 @@ COMPACT_CAPS = {"sec-swing": 16, "sec-news": 16, "sec-urgent": 20,
 # cả nhóm ĐẬP MẠNH ở đuôi mỗi lượt render).
 _CHIP_SEC_PRIORITY = ("sec-special", "sec-topfocus", "sec-urgent",
                       "sec-longterm", "sec-so2", "sec-so3", "sec-etf",
-                      "sec-etf16", "sec-steelnet", "sec-dram", "sec-watch",
+                      "sec-etf16", "sec-steelnet", "sec-dram", "sec-radar",
+                      "sec-bauvat",
                       "sec-daytrade", "sec-swing", "sec-hot", "sec-live",
                       "sec-news", "sec-asia", "sec-ahshark",
                       "sec-leverage", "sec-chinam", "sec-cudem",
                       "sec-plan", "sec-lt9", "sec-ltalloc")
 _SUMMARY_SECS = ("sec-longterm", "sec-so2", "sec-so3", "sec-etf",
-                 "sec-etf16", "sec-steelnet", "sec-watch", "sec-dram")
+                 "sec-etf16", "sec-steelnet", "sec-radar", "sec-bauvat",
+                 "sec-dram")
 
 COMPACT_CSS = """<style id="compact-css">
 .secsummary{font-weight:700;font-size:14px;background:#131c2e;border:1px solid #27334d;border-radius:8px;padding:6px 10px;margin:6px 0 10px;color:#dbe6f7}
@@ -5273,11 +5308,12 @@ _FOOT_PAT = re.compile(
     r"Giá trực tiếp • cập nhật \d{1,2}:\d{2} PT \d{2}/\d{2}")
 _FOOT_TABLE_SECS = {"sec-so2": 4, "sec-so3": 4, "sec-longterm": 4,
                     "sec-etf": 4, "sec-etf16": 4, "sec-steelnet": 5,
-                    "sec-watch": 4, "sec-dram": 4}
+                    "sec-radar": 4, "sec-dram": 4}
 _FOOT_ALERT_SECS = ("sec-special", "sec-tickets", "sec-topfocus",
                     "sec-news", "sec-ahshark", "sec-asia", "sec-urgent",
                     "sec-tinhhoa", "sec-hot", "sec-crypto", "sec-plan",
-                    "sec-daytrade", "sec-cudem", "sec-watch",
+                    "sec-daytrade", "sec-cudem", "sec-radar",
+                    "sec-bauvat",
                     "sec-swing", "sec-lt9", "sec-ltalloc", "sec-leverage")
 _DUP_TGT_PAT = re.compile(
     r'<div style="margin-top:4px;font-weight:800">🎯[^<]*</div>')
@@ -5910,10 +5946,20 @@ def ensure_sec_deflines(h):
                 "📒 MỤC NÀY COI <b>SỔ 3 — ĐẦU CƠ (10% vốn)</b>: mã "
                 "rủi ro cao, đòn bẩy, cược sự kiện — cắt cứng, "
                 "không trung bình giá xuống."),
-            "sec-watch": (
-                "👀 MỤC NÀY COI <b>MÃ THEO DÕI THÊM</b>: mã Tom vừa "
-                "hỏi hoặc đang chờ dựng nền — chưa đủ chuẩn lên mâm, "
-                "chỉ quan sát."),
+            # 02/12 (mục 💎 KHO BÁU VẬT thay sec-watch — Tom chốt 14:16):
+            # sec-bauvat là kho gom mã đủ chuẩn 💎 toàn bảng; sec-radar
+            # giữ khối rebound radar + rổ semi/memory ở vị trí cũ.
+            "sec-bauvat": (
+                "💎 MỤC NÀY COI <b>KHO BÁU VẬT</b>: nơi gom mã tốt nhất "
+                "toàn bảng — mã đạt đủ cả 3 chuẩn 💎 (vùng duyệt + giá "
+                "trong vùng · dòng tiền lớn hôm nay · lý do xác minh cùng "
+                "ngày) hoặc đủ 4 điều kiện earnings mới được lên đây. Mã "
+                "thiếu đúng 1 điều kiện nằm ở dải ⏳ SẮP ĐẠT bên dưới."),
+            "sec-radar": (
+                "🎯 MỤC NÀY COI <b>RADAR DÒNG TIỀN</b>: điểm rebound cao "
+                "từ nến ngày (whale radar) + khối rổ semi/memory đóng cửa "
+                "mỗi ngày. Chỉ quan sát — chế độ 🔴 chỉ canh, không phải "
+                "tín hiệu vào lệnh."),
             "sec-longterm": (
                 "📘 MỤC NÀY COI <b>SỔ 1 — DÀI HẠN (70% vốn)</b>: mã "
                 "nắm 6 tháng–5 năm — vùng mua theo MA200, bán bớt "
@@ -6452,7 +6498,8 @@ COMP_WARN = {  # tem cảnh báo tĩnh, số vol đã verify 30/10
 COMP_SECTIONS = ("sec-daytrade", "sec-swing", "sec-so2", "sec-so3",
                  "sec-special", "sec-urgent",
                  # mở rộng 4/11 theo LUẬT GẮN CẶP TOÀN BẢNG
-                 "sec-topfocus", "sec-tickets", "sec-watch", "sec-steelnet",
+                 "sec-topfocus", "sec-tickets", "sec-radar", "sec-bauvat",
+                 "sec-steelnet",
                  "sec-tinhhoa", "sec-hot", "sec-live",
                  # mở rộng đêm 4/11 (Tom 22:59 + 23:01): PHỦ MỌI MỤC —
                  # nhóm LONG/dài hạn + plan/ahshark/dram gắn như thường;
@@ -6852,7 +6899,8 @@ def _special_watch_extra(seg, mk_line, seen, px=None, zones=None):
 # Mục KHÔNG phải khối mã (tin tức/lịch/chỉ số Á/crypto...) KHÔNG qua
 # renderer này — phạm vi xem UNIFIED_BLOCK_SECTIONS.
 # ============================================================================
-UNIFIED_BLOCK_SECTIONS = ("sec-daytrade", "sec-swing", "sec-watch",
+UNIFIED_BLOCK_SECTIONS = ("sec-daytrade", "sec-swing", "sec-radar",
+                          "sec-bauvat",
                           "sec-hot", "sec-urgent", "sec-special",
                           "sec-ahshark", "sec-tickets", "sec-topfocus")
 
@@ -7678,7 +7726,7 @@ def update_companion_lines(h, prices):
                 seg = re.sub(r"<tr><td><b>([A-Z]{2,6})</b></td>.*?</tr>",
                              _row_rep, seg, flags=re.S)
             elif name in ("sec-longterm", "sec-etf16", "sec-etf",
-                          "sec-watch", "sec-dram"):
+                          "sec-radar", "sec-dram"):
                 # bảng <tr><td><b> như Sổ 2/3 (Sổ 1 + 16 ETF + bảng trạng
                 # thái vùng trong sec-watch) — gắn hàng levcomp ngay dưới
                 # hàng mã gốc; CẢ NHÓM chạy thêm lượt alert generic ở
@@ -8726,7 +8774,14 @@ def merge_fresh_sections(h, path):
                          # prune_old_alerts ăn khối nghiên cứu tĩnh; đã
                          # miễn trừ prune ở trên, thêm lớp chống ghi đè
                          # race ở đây): marker = số dải vàng divhl.
-                         ("sec-dividend", "divhl")):
+                         ("sec-dividend", "divhl"),
+                         # 02/12 (mục 💎 KHO BÁU VẬT — Tom chốt 14:16):
+                         # sec-bauvat do gem_section.py sở hữu, sec-radar
+                         # do whale_radar + semi_redraw sở hữu — lượt
+                         # refresh đọc-stale không được ghi đè bản tươi
+                         # (cùng luật sec-boom/sec-swing: đếm levcomp).
+                         ("sec-bauvat", "levcomp"),
+                         ("sec-radar", "levcomp")):
         try:
             fb = _sec_bounds(fresh, sid)
             hb = _sec_bounds(h, sid)
