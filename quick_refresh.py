@@ -1608,6 +1608,23 @@ def prune_old_alerts(h):
         _rd_seg = h[_rd_s:_rd_e]
         h = h[:_rd_s] + '@@SEC-RADAR-KEEP@@' + h[_rd_e:]
 
+    # VÁ 03/12 (khối 🐋 WHALE-AUTO trong sec-hot — radar chạy sáng trên nến
+    # ngày ĐÃ ĐÓNG HÔM QUA nên khối luôn mang ngày 02/12 trong khi hôm nay
+    # 03/12: prune ăn sạch header + cả 2 khối whale mỗi lượt 5 phút (chỉ
+    # chừa khối coil AVMC nhờ lẫn timestamp 03/12 của dòng chip kề bên),
+    # trong khi 6 khối rebound ở sec-radar đã được miễn trừ từ 02/12.
+    # Ngày trong khối là ngày NẾN ĐÓNG, KHÔNG phải ngày hết hạn alert —
+    # miễn trừ như sec-ai36/sec-boom/sec-dividend/sec-bauvat/sec-radar:
+    # tách span marker ra rồi gắn lại nguyên vẹn.)
+    _wh_seg = ''
+    _wh_s = h.find('<!-- WHALE-AUTO -->')
+    if _wh_s != -1:
+        _wh_e = h.find('<!-- /WHALE-AUTO -->', _wh_s)
+        if _wh_e != -1:
+            _wh_e += len('<!-- /WHALE-AUTO -->')
+            _wh_seg = h[_wh_s:_wh_e]
+            h = h[:_wh_s] + '@@WHALE-AUTO-KEEP@@' + h[_wh_e:]
+
     def check_alert(full, inner):
         # 💥 MÃ SẮP BUNG: khối sự kiện nhị phân do boom_block.py sở hữu —
         # KHÔNG quét theo ngày (ngày trong thân là ngày SỰ KIỆN tương lai,
@@ -1762,6 +1779,8 @@ def prune_old_alerts(h):
         h = h.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
     if _rd_seg:
         h = h.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
+    if _wh_seg:
+        h = h.replace('@@WHALE-AUTO-KEEP@@', _wh_seg, 1)
     return h, removed[0]
 
 
