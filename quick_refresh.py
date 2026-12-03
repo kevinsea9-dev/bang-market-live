@@ -2787,7 +2787,7 @@ DAY_HOT_POOL = ["ANET", "AMZN", "BABA", "MSFT", "CRM", "MELI", "NOW",
                 "UAL", "NKE", "GLD", "SLV", "TNA", "SNDK", "SKHY",
                 "MU", "NVDA", "AVGO", "COHR", "TSLA", "PLTR", "ALAB",
                 "IREN", "FRSH", "HOOD", "QCOM", "AMD", "GOOGL", "SMCI",
-                "TSM", "COIN", "MSTR", "APP", "ARM", "SPCX", "ANT"]
+                "TSM", "COIN", "MSTR", "APP", "ARM", "SPCX", "ANT", "SNOW", "OKTA", "AEO"]
 # Mã GHIM CỨNG vào sec-daytrade (Tom lệnh 30/11 — sau vụ dán tay bị lượt
 # dựng lại cuốn mất 3 lần trong 1 ngày): khối của các mã này được dựng
 # TRƯỚC các nhóm BAY/EP/DAP mỗi lượt rebuild, mã nào đã có trong nhóm
