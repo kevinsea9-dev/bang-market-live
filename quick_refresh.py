@@ -1625,6 +1625,19 @@ def prune_old_alerts(h):
             _wh_seg = h[_wh_s:_wh_e]
             h = h[:_wh_s] + '@@WHALE-AUTO-KEEP@@' + h[_wh_e:]
 
+    # VÁ 04/12 (khối 🏆 SHARKRANK-AUTO trong sec-urgent — shark_rank.py
+    # dựng từ nến ĐÃ ĐÓNG, chấm lại mỗi ngày; ngày trong khối là ngày
+    # nến đóng + ngày vào registry, KHÔNG phải ngày hết hạn alert —
+    # cùng gốc WHALE-AUTO: tách span marker ra rồi gắn lại nguyên vẹn.)
+    _srk_seg = ''
+    _srk_s = h.find('<!-- SHARKRANK-AUTO -->')
+    if _srk_s != -1:
+        _srk_e = h.find('<!-- /SHARKRANK-AUTO -->', _srk_s)
+        if _srk_e != -1:
+            _srk_e += len('<!-- /SHARKRANK-AUTO -->')
+            _srk_seg = h[_srk_s:_srk_e]
+            h = h[:_srk_s] + '@@SHARKRANK-AUTO-KEEP@@' + h[_srk_e:]
+
     def check_alert(full, inner):
         # 💥 MÃ SẮP BUNG: khối sự kiện nhị phân do boom_block.py sở hữu —
         # KHÔNG quét theo ngày (ngày trong thân là ngày SỰ KIỆN tương lai,
@@ -1781,6 +1794,8 @@ def prune_old_alerts(h):
         h = h.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
     if _wh_seg:
         h = h.replace('@@WHALE-AUTO-KEEP@@', _wh_seg, 1)
+    if _srk_seg:
+        h = h.replace('@@SHARKRANK-AUTO-KEEP@@', _srk_seg, 1)
     return h, removed[0]
 
 
@@ -5305,7 +5320,8 @@ def board_compact(h):
     # update_leverage_pairs dựng đủ 93 khối -> board_compact còn 78,
     # 7 mã về 0. Miễn trừ cả vùng LEV-PAIRS như WHALE/REBOUND.
     _kept = []
-    for _tag in ("WHALE-AUTO", "REBOUND-AUTO", "LEV-PAIRS"):
+    for _tag in ("WHALE-AUTO", "REBOUND-AUTO", "LEV-PAIRS",
+                 "SHARKRANK-AUTO"):
         _mark = f"<!-- {_tag} -->"
         _s = h.find(_mark)
         if _s != -1:
