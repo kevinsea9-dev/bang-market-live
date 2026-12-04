@@ -5298,8 +5298,14 @@ def board_compact(h):
     # bị xóa khi mã đã có 2 chip cùng trạng thái ở mục khác (chuỗi test
     # 03/12: board_compact ăn mất khối OKTA, live ăn mất SMMT). Tách 2
     # span marker ra trước mọi pass compact rồi gắn lại nguyên vẹn.
+    # VÁ 04/12 (Tom bắt lỗi mục ĐÒN BẨY mất SPCX/TSLA): cùng gốc —
+    # _compact_chip_dedup ăn sạch khối cặp LEV-PAIRS của TSLA/NVDA/AMD/
+    # SKHY/ANT/SNDK/ARM (mã có mặt ở nhiều mục nên chip trong khối cặp
+    # luôn là "bản thứ 3+" cùng chữ ký trạng thái). Chuỗi test 04/12:
+    # update_leverage_pairs dựng đủ 93 khối -> board_compact còn 78,
+    # 7 mã về 0. Miễn trừ cả vùng LEV-PAIRS như WHALE/REBOUND.
     _kept = []
-    for _tag in ("WHALE-AUTO", "REBOUND-AUTO"):
+    for _tag in ("WHALE-AUTO", "REBOUND-AUTO", "LEV-PAIRS"):
         _mark = f"<!-- {_tag} -->"
         _s = h.find(_mark)
         if _s != -1:
