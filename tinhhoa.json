@@ -233,11 +233,18 @@
    "name": "Cheetah Mobile Inc.",
    "date": "2026-12-04",
    "when": "T6 04/12 BMO",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": 0.44,
    "rev_est": "$232.07M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12: EPS $0,44; DT $232,07 triệu). Điểm nhìn: ứng dụng di động + AI — doanh thu quảng cáo. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12: EPS $0,44; DT $232,07 triệu — ước tính theo RMB). Điểm nhìn: ứng dụng di động + AI — doanh thu quảng cáo. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [01:37 PT 04/12: ĐÃ RA SỐ — EPS non-GAAP $0,34/ADS vs kỳ vọng $0,44 (PR Newswire; GAAP $0,29/ADS); DT RMB241,0 triệu (US$35,9 triệu) vs kỳ vọng RMB232,07 triệu (-16,1% YoY); lãi ròng RMB63,4 triệu nhờ bán khoản đầu tư (lỗ hoạt động RMB39,6 triệu); robot +48,3% YoY. Premarket $2,11 (+12,83%, Finnhub 04:28 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — KHÔNG phải 💎.]",
+   "eps_act": 0.34,
+   "rev_act": "$35.9M",
+   "verdict": "MIXED",
+   "guidance": "Không công bố guidance mới; ưu tiên cải thiện hiệu quả hoạt động, robot/AI có kỷ luật; tiền mặt US$207,2 triệu.",
+   "reaction_pct": "+12,83% premarket (Finnhub 04:28 ET, thanh khoản mỏng)",
+   "price_after": 2.11,
+   "essence": "Doanh thu RMB241,0 triệu (US$35,9 triệu) vượt kỳ vọng RMB232 triệu nhưng -16,1% YoY; EPS non-GAAP $0,34/ADS hụt kỳ vọng $0,44; lãi ròng RMB63,4 triệu nhờ bán khoản đầu tư trong khi lỗ hoạt động RMB39,6 triệu — premarket +12,8% lên $2,11."
   },
   {
    "ticker": "JFIN",
