@@ -5,6 +5,11 @@
  "signal_score": {
   "updated": "2026-12-04",
   "by_type": {
+   "accumulation": {
+    "n": 8,
+    "winrate": 50.0,
+    "avg_ret": 1.35
+   },
    "bounce": {
     "n": 2986,
     "winrate": 36.0,
@@ -36,6 +41,6 @@
     "avg_ret": -0.46
    }
   },
-  "line": "🎓 Điểm signal 30 ngày: bounce 36% (1074/2986, -0.0% TB) • bounce_watch 48% (744/1539, +0.1% TB) • capitulation 38% (294/774, +0.0% TB) • gap 48% (1675/3480, +0.4% TB) • money_flow 37% (999/2732, -0.2% TB) • reversal 37% (736/2000, -0.5% TB)"
+  "line": "🎓 Điểm signal 30 ngày: accumulation 50% (4/8, +1.4% TB) • bounce 36% (1074/2986, -0.0% TB) • bounce_watch 48% (744/1539, +0.1% TB) • capitulation 38% (294/774, +0.0% TB) • gap 48% (1675/3480, +0.4% TB) • money_flow 37% (999/2732, -0.2% TB) • reversal 37% (736/2000, -0.5% TB)"
  }
 }
