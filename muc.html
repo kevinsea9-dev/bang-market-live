@@ -259,17 +259,7 @@ li{margin-bottom:6px}
 <script>/* (c) Tom — KHOA TEN MIEN: chi bang goc kevinsea9-dev.github.io moi mo duoc */(function(){try{if(location.hostname!=="kevinsea9-dev.github.io"){document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0c0f14;color:#e8ecf3;font-family:sans-serif;text-align:center;padding:24px"><div><div style="font-size:44px">🦈</div><div style="font-size:20px;font-weight:700;color:#f5c86e;margin:10px 0">© BẢN QUYỀN CỦA TOM</div><div>Đây là BẢN SAO không hợp lệ của Bảng Live gốc.<br>Đang chuyển về bảng gốc…</div><div style="margin-top:16px"><a href="https://kevinsea9-dev.github.io/bang-market-live/" style="color:#7cc4ff">Tới Bảng Live gốc ngay</a></div></div></div>';setTimeout(function(){location.href="https://kevinsea9-dev.github.io/bang-market-live/"},3500);});}}catch(e){}})();</script>
 </head>
 <body>
-<!-- PIN-GATE-START -->
-<div id="pinGate">
-  <div class="box">
-    <h2>🔐 Bảng Market Live</h2>
-    <div class="sub">Khu vực test riêng của Tom — nhập mã vào cửa</div>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
-    <button onclick="checkPin()">Mở bảng</button>
-    <div class="err" id="pinErr"></div>
-  </div>
-</div>
-<!-- PIN-GATE-END -->
+<!-- PIN-GATE-OFF — gỡ vĩnh viễn theo lệnh Tom 19/11: bảng không PIN/mật khẩu -->
 <div class="muc-shell">
   <div class="muc-head">
     <div class="ttl" id="mucTitle">📄 ĐANG TẢI MỤC…</div>
@@ -281,18 +271,6 @@ li{margin-bottom:6px}
   <div style="margin:12px 0"><a class="homebtn" href="./">⬅️ VỀ BẢNG CHÍNH</a></div>
 </div>
 <script>
-var BOARD_PIN='045679';
-function checkPin(){
-  var v=document.getElementById('pinInput').value.trim();
-  if(v===BOARD_PIN){
-    localStorage.setItem('boardPinOk2','1');
-    document.getElementById('pinGate').style.display='none';
-    loadMuc();
-  }else{
-    document.getElementById('pinErr').textContent='Mã chưa đúng — thử lại nhé';
-    document.getElementById('pinInput').value='';
-  }
-}
 function secParam(){
   var m=/[?&]s=([a-z0-9-]+)/i.exec(location.search);
   return m?m[1]:'';
@@ -382,22 +360,15 @@ function loadMuc(){
   });
 }
 (function(){
-  if(localStorage.getItem('boardPinOk2')==='1'){
-    var g=document.getElementById('pinGate'); if(g) g.style.display='none';
-    loadMuc();
-  }else{
-    var inp=document.getElementById('pinInput');
-    if(inp) inp.addEventListener('keydown',function(e){if(e.key==='Enter')checkPin();});
-  }
+  loadMuc();
   setInterval(function(){
-    if(localStorage.getItem('boardPinOk2')!=='1') return;
     fetch('version.json?cb='+Date.now()).then(function(r){return r.json();}).then(function(j){
       if(lastV && j.v!==lastV){ loadMuc(); }
       lastV=j.v; stampMucLinks(j.v);
     }).catch(function(){});
   },60000);
   document.addEventListener('visibilitychange',function(){
-    if(!document.hidden && localStorage.getItem('boardPinOk2')==='1') loadMuc();
+    if(!document.hidden) loadMuc();
   });
 })();
 </script>
