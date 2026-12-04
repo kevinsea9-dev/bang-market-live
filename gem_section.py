@@ -489,12 +489,19 @@ def migrate_watch(html):
     if old_nav:
         html = html[:old_nav.start()] + html[old_nav.end():]
         notes.append("topnav: gỡ nút 👀 Theo dõi")
-    if 'href="#sec-bauvat"' not in html:
+    # 4/12 (Tom báo): nút 💎 để anchor trong trang (#sec-bauvat) làm bảng
+    # chính tự reload mỗi khi version đổi -> rớt neo, không đọc full được.
+    # Đổi sang trang riêng muc.html như mọi mục khác.
+    if 'href="#sec-bauvat"' in html:
+        html = html.replace('href="#sec-bauvat"',
+                            'href="muc.html?s=sec-bauvat"', 1)
+        notes.append("topnav: 💎 BÁU VẬT anchor -> trang riêng muc")
+    if 'href="muc.html?s=sec-bauvat"' not in html:
         m = re.search(r'(<a href="#" class="tnav" id="newsToggle".*?</a>)',
                       html, flags=re.S)
         if m:
             html = (html[:m.end()] +
-                    '\n  <a href="#sec-bauvat" class="tnav">💎 BÁU VẬT</a>' +
+                    '\n  <a href="muc.html?s=sec-bauvat" class="tnav">💎 BÁU VẬT</a>' +
                     html[m.end():])
             notes.append("topnav: thêm nút 💎 BÁU VẬT sau 📰 NEWS")
     return html, notes
@@ -667,7 +674,7 @@ def main():
     checks = {
         "sec-bauvat=1": live_h.count('id="sec-bauvat"') == 1,
         "sec-watch=0": 'id="sec-watch"' not in live_h,
-        "topnav 💎": 'href="#sec-bauvat"' in live_h,
+        "topnav 💎": 'href="muc.html?s=sec-bauvat"' in live_h,
         "gem-css": '<style id="gem-css">' in live_h,
         "OKTA 🏆": "Báu vật gần nhất đã chứng minh" in live_h,
         "META ⏳": "META" in live_h and "CHỜ DỰNG NỀN" in live_h,
