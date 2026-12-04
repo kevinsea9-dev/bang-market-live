@@ -1638,6 +1638,19 @@ def prune_old_alerts(h):
             _srk_seg = h[_srk_s:_srk_e]
             h = h[:_srk_s] + '@@SHARKRANK-AUTO-KEEP@@' + h[_srk_e:]
 
+    # VÁ 04/12 (khối 🌙 CLUB-AUTO trong sec-club — club_night.py dựng từ
+    # tick đêm + nến đóng đã chốt; ngày/giờ trong khối là giờ TICK đêm,
+    # KHÔNG phải ngày hết hạn alert — cùng gốc SHARKRANK-AUTO: tách span
+    # marker ra rồi gắn lại nguyên vẹn.)
+    _club_seg = ''
+    _club_s = h.find('<!-- CLUB-AUTO -->')
+    if _club_s != -1:
+        _club_e = h.find('<!-- /CLUB-AUTO -->', _club_s)
+        if _club_e != -1:
+            _club_e += len('<!-- /CLUB-AUTO -->')
+            _club_seg = h[_club_s:_club_e]
+            h = h[:_club_s] + '@@CLUB-AUTO-KEEP@@' + h[_club_e:]
+
     def check_alert(full, inner):
         # 💥 MÃ SẮP BUNG: khối sự kiện nhị phân do boom_block.py sở hữu —
         # KHÔNG quét theo ngày (ngày trong thân là ngày SỰ KIỆN tương lai,
@@ -1796,6 +1809,8 @@ def prune_old_alerts(h):
         h = h.replace('@@WHALE-AUTO-KEEP@@', _wh_seg, 1)
     if _srk_seg:
         h = h.replace('@@SHARKRANK-AUTO-KEEP@@', _srk_seg, 1)
+    if _club_seg:
+        h = h.replace('@@CLUB-AUTO-KEEP@@', _club_seg, 1)
     return h, removed[0]
 
 
@@ -5321,7 +5336,7 @@ def board_compact(h):
     # 7 mã về 0. Miễn trừ cả vùng LEV-PAIRS như WHALE/REBOUND.
     _kept = []
     for _tag in ("WHALE-AUTO", "REBOUND-AUTO", "LEV-PAIRS",
-                 "SHARKRANK-AUTO"):
+                 "SHARKRANK-AUTO", "CLUB-AUTO"):
         _mark = f"<!-- {_tag} -->"
         _s = h.find(_mark)
         if _s != -1:

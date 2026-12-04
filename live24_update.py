@@ -188,8 +188,15 @@ def signature(data):
     return sig
 
 
-def wait_writers_quiet(max_wait=300):  # 26/11: nâng 150→300s — deploy.py khi Pages
-    # cooldown chạy 2–5 phút nên chờ 150s hay fail oan (2 lượt writer-busy tối 26/11)
+WRITER_WAIT_BUDGET = 120  # 04/12: trần chờ writer — wrapper cron giết ở
+# 240s; fetch hết ~10–30s nên chờ tối đa 120s là còn dư để in FAIL rõ ràng
+# trước khi bị giết (bản 300s của 26/11 làm lượt chạy bị giết im lặng,
+# không output — parent không phân biệt được kẹt writer hay chết máy).
+
+
+def wait_writers_quiet(max_wait=WRITER_WAIT_BUDGET):  # 26/11: từng nâng
+    # 150→300s vì deploy.py cooldown 2–5 phút; 04/12 hạ về ngân sách 120s
+    # theo trần wrapper ở trên — thà FAIL rõ ràng rồi lượt sau thử lại.
     waited = 0
     while writers_busy() and waited < max_wait:
         time.sleep(5)
@@ -256,7 +263,8 @@ def main():
         return 0
 
     if not wait_writers_quiet():
-        print("LIVE24 FAIL writer-busy: writer khác chạy quá 300s, lượt sau thử lại")
+        print(f"LIVE24 FAIL writer-busy: writer khác chạy quá "
+              f"{WRITER_WAIT_BUDGET}s, lượt sau thử lại")
         return 1
 
     strip = build_strip(data, now_pt)
