@@ -73,6 +73,72 @@
    "essence": "Doanh thu $15,8 triệu hụt xa kỳ vọng $21,53 triệu (-25% YoY do chủ động rút khỏi volume kém + Cash Rewards trừ thẳng vào doanh thu), nhưng lỗ ròng thu hẹp 80% còn $(0,7) triệu, EBITDA điều chỉnh cải thiện; giá +1,6%."
   },
   {
+   "ticker": "TOL",
+   "name": "Toll Brothers, Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 AMC",
+   "status": "PENDING",
+   "eps_est": 4.95,
+   "rev_est": "$3.55B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $4,95; DT $3,55 tỷ). Điểm nhìn: nhà xây dựng cao cấp Q4 FY26 — đơn hàng tồn đọng + biên lợi nhuận gộp + nhu cầu nhà mới trước thềm FOMC 9/12 (thị trường đang giá tăng 25bp). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "MOMO",
+   "name": "Hello Group Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.37,
+   "rev_est": "$2.49B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $1,37; DT $2,49 tỷ). Điểm nhìn: livestream + hẹn hò trực tuyến TQ — doanh thu livestream + người dùng trả phí. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "GME",
+   "name": "GameStop Corp.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.3,
+   "rev_est": "$779.3M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,30; DT $779,3 triệu). Điểm nhìn: bán lẻ game + đồ sưu tầm — doanh số phần cứng/phần mềm + tiền mặt & khoản đầu tư; mã meme, biến động mạnh quanh số. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CAL",
+   "name": "Caleres, Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.64,
+   "rev_est": "$809.1M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,64; DT $809,1 triệu). Điểm nhìn: bán lẻ giày dép — doanh số mùa lễ + tồn kho + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "DBI",
+   "name": "Designer Brands Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.25,
+   "rev_est": "$768.2M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,25; DT $768,2 triệu). Điểm nhìn: bán lẻ giày dép — doanh số cùng cửa hàng + tồn kho, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "PLAY",
+   "name": "Dave & Buster's Entertainment, Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 BMO",
+   "status": "PENDING",
+   "eps_est": -1.46,
+   "rev_est": "$457.1M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS -$1,46; DT $457,1 triệu). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
    "ticker": "BRC",
    "name": "Brady Corporation",
    "date": "2026-12-08",
