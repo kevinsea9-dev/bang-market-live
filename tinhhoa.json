@@ -5,11 +5,18 @@
    "name": "Jiayin Group Inc.",
    "date": "2026-12-04",
    "when": "T6 04/12 BMO",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": 0.17,
    "rev_est": "$53.38M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12: EPS $0,17; DT $53,38 triệu). Điểm nhìn: fintech cho vay TQ — tăng trưởng khoản vay + rủi ro tín dụng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 03/12 (MarketBeat 03/12: EPS $0,17; DT $53,38 triệu). Điểm nhìn: fintech cho vay TQ — tăng trưởng khoản vay + rủi ro tín dụng. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 04/12: ĐÃ RA SỐ — lỗ/ADS -$0,64 vs kỳ vọng +$0,17 (GlobeNewswire 05:00 ET); DT RMB376,0 triệu (US$56,1 triệu) vs kỳ vọng $53,38 triệu, -74,4% YoY; lỗ ròng RMB220,5 triệu (lãi RMB376,5 triệu cùng kỳ); tỷ lệ quá hạn 90 ngày+ 2,57%; tiền mặt RMB257,2 triệu (giảm từ RMB504,0 triệu cuối Q2). Premarket $1,33 (+12,7%, Finnhub 08:12 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt — KHÔNG phải 💎.]",
+   "eps_act": -0.64,
+   "rev_act": "$56.1M",
+   "verdict": "MISS",
+   "guidance": "Không công bố guidance mới; ưu tiên chất lượng tài sản + mở rộng hải ngoại (Indonesia duyệt tăng sở hữu đối tác địa phương lên cổ đông kiểm soát); gia hạn buyback tới 12/06/2027 (đã mua lại ~7,6 triệu ADS, $34,9 triệu).",
+   "reaction_pct": "+12,7% premarket (Finnhub 08:12 ET, thanh khoản mỏng)",
+   "price_after": 1.33,
+   "essence": "Lỗ ròng RMB220,5 triệu (US$32,9 triệu) sau khi doanh thu sụt -74,4% YoY còn RMB376,0 triệu (US$56,1 triệu, nhỉnh hơn kỳ vọng $53,38 triệu); lỗ/ADS -$0,64 so với kỳ vọng lãi +$0,17 — premarket +12,7% lên $1,33."
   },
   {
    "ticker": "CMCM",
