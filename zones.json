@@ -400,7 +400,9 @@
    144,
    150
   ],
-  "note": "VẼ LẠI 30/10: vùng cũ $144–150/cắt $140 BROKEN 30/10 (đóng $138,37, chỉ −1,2% dưới cắt — gãy sát cắt). Nền mới: kệ $133–136 test ~12 lần từ tháng 8 (đáy 30/9 $133,44 · 24/8 $134,50 · 2/10 $134,79...), đóng 30/10 giữ trên kệ (đáy ngày $135,86). Chế độ 🔴: chỉ là MỐC CANH/THAM CHIẾU, không phải tín hiệu vào lệnh."
+  "note": "VÙNG CHẾT 4/12 (đóng 4/12 thủng cắt — phán quyết đóng cửa) — ⏸️ CHỜ DỰNG NỀN: kệ $133–136 (test ~12 lần từ tháng 8) đã thủng cùng cắt $132 — chưa có kệ mới, chờ đáy hình thành — đang rơi, chưa vẽ lại. Vùng cũ chỉ còn là tham chiếu, KHÔNG phải vùng mua. | CŨ: VẼ LẠI 30/10: vùng cũ $144–150/cắt $140 BROKEN 30/10 (đóng $138,37, chỉ −1,2% dưới cắt — gãy sát cắt). Nền mới: kệ $133–136 test ~12 lần từ tháng 8 (đáy 30/9 $133,44 · 24/8 $134,50 · 2/10 $134,79...), đóng 30/10 giữ trên kệ (đáy ngày $135,86). Chế độ 🔴: chỉ là MỐC CANH/THAM CHIẾU, không phải tín hiệu vào lệnh.",
+  "status": "watch",
+  "obs": "kệ $133–136 (test ~12 lần từ tháng 8) đã thủng cùng cắt $132 — chưa có kệ mới, chờ đáy hình thành"
  },
  "ZS": {
   "book": "Sổ 2",
@@ -862,11 +864,13 @@
    132
   ],
   "cut": 99.0,
-  "note": "VẼ LẠI 4/12 (quét vùng chết toàn bảng theo lệnh Tom — vùng cũ chết ở nến đóng 3/12): nền mới nền 12 phiên, đáy capitulation 99,34 (20/11) giữ, đóng 107,69 — ⚠️ earnings 14/12 AMC. Vùng 103–110 / Chốt 120→132 / Cắt đóng <$99.0. | CŨ: Mega-cap software, -54% vs đỉnh sâu, có lãi",
+  "note": "VÙNG CHẾT 4/12 (đóng 4/12 thủng cắt — phán quyết đóng cửa) — ⏸️ CHỜ DỰNG NỀN: đáy capitulation 20/11 $99,34 đã thủng cùng cắt $99 — earnings 14/12 AMC, chờ kệ mới — đang rơi, chưa vẽ lại. Vùng cũ chỉ còn là tham chiếu, KHÔNG phải vùng mua. | CŨ: VẼ LẠI 4/12 (quét vùng chết toàn bảng theo lệnh Tom — vùng cũ chết ở nến đóng 3/12): nền mới nền 12 phiên, đáy capitulation 99,34 (20/11) giữ, đóng 107,69 — ⚠️ earnings 14/12 AMC. Vùng 103–110 / Chốt 120→132 / Cắt đóng <$99.0. | CŨ: Mega-cap software, -54% vs đỉnh sâu, có lãi",
   "tp": [
    120,
    132
-  ]
+  ],
+  "status": "watch",
+  "obs": "đáy capitulation 20/11 $99,34 đã thủng cùng cắt $99 — earnings 14/12 AMC, chờ kệ mới"
  },
  "AMAT": {
   "book": "Sổ 3",
@@ -1061,11 +1065,13 @@
    28
   ],
   "cut": 20.5,
-  "note": "VẼ LẠI 4/12 (quét vùng chết toàn bảng theo lệnh Tom — vùng cũ chết ở nến đóng 3/12): nền mới đáy cao dần 17,28→22,39, đóng 22,72. Vùng 21.5–23.0 / Chốt 25.5→28 / Cắt đóng <$20.5. | CŨ: Vẽ lại 28/10: đáy 52w $25.39 ngày 26/10, nền mới 2 phiên — discount sâu nhất nhóm -82% vs đỉnh $152. Nền còn non, size nhỏ.",
+  "note": "VÙNG CHẾT 4/12 (đóng 4/12 thủng cắt — phán quyết đóng cửa) — ⏸️ CHỜ DỰNG NỀN: kệ quan sát đáy 52 tuần $17,28 — đang rơi, chưa vẽ lại. Vùng cũ chỉ còn là tham chiếu, KHÔNG phải vùng mua. | CŨ: VẼ LẠI 4/12 (quét vùng chết toàn bảng theo lệnh Tom — vùng cũ chết ở nến đóng 3/12): nền mới đáy cao dần 17,28→22,39, đóng 22,72. Vùng 21.5–23.0 / Chốt 25.5→28 / Cắt đóng <$20.5. | CŨ: Vẽ lại 28/10: đáy 52w $25.39 ngày 26/10, nền mới 2 phiên — discount sâu nhất nhóm -82% vs đỉnh $152. Nền còn non, size nhỏ.",
   "tp": [
    25.5,
    28
-  ]
+  ],
+  "status": "watch",
+  "obs": "kệ quan sát đáy 52 tuần $17,28"
  },
  "SOXX": {
   "entry": [
