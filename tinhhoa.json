@@ -16,7 +16,8 @@
    "guidance": "Không công bố guidance mới; ưu tiên chất lượng tài sản + mở rộng hải ngoại (Indonesia duyệt tăng sở hữu đối tác địa phương lên cổ đông kiểm soát); gia hạn buyback tới 12/06/2027 (đã mua lại ~7,6 triệu ADS, $34,9 triệu).",
    "reaction_pct": "+8,5% after-hours vs đóng 03/12 $1,18 (Finnhub 16:02 ET, thanh khoản mỏng)",
    "price_after": 1.28,
-   "essence": "Lỗ ròng RMB220,5 triệu (US$32,9 triệu) sau khi doanh thu sụt -74,4% YoY còn RMB376,0 triệu (US$56,1 triệu, nhỉnh hơn kỳ vọng $53,38 triệu); lỗ/ADS -$0,64 so với kỳ vọng lãi +$0,17 — premarket +12,7% lên $1,33."
+   "essence": "Lỗ ròng RMB220,5 triệu (US$32,9 triệu) sau khi doanh thu sụt -74,4% YoY còn RMB376,0 triệu (US$56,1 triệu, nhỉnh hơn kỳ vọng $53,38 triệu); lỗ/ADS -$0,64 so với kỳ vọng lãi +$0,17 — premarket +12,7% lên $1,33.",
+   "audio": "earnings-jfin-2026-12-04.mp3"
   },
   {
    "ticker": "CMCM",
@@ -34,7 +35,8 @@
    "guidance": "Không công bố guidance mới; ưu tiên cải thiện hiệu quả hoạt động, robot/AI có kỷ luật; tiền mặt US$207,2 triệu.",
    "reaction_pct": "+0,5% after-hours vs đóng 03/12 $1,87 (MarketBeat 17:15 ET, thanh khoản mỏng)",
    "price_after": 1.88,
-   "essence": "Doanh thu RMB241,0 triệu (US$35,9 triệu) vượt kỳ vọng RMB232 triệu nhưng -16,1% YoY; EPS non-GAAP $0,34/ADS hụt kỳ vọng $0,44; lãi ròng RMB63,4 triệu nhờ bán khoản đầu tư trong khi lỗ hoạt động RMB39,6 triệu — premarket +12,8% lên $2,11."
+   "essence": "Doanh thu RMB241,0 triệu (US$35,9 triệu) vượt kỳ vọng RMB232 triệu nhưng -16,1% YoY; EPS non-GAAP $0,34/ADS hụt kỳ vọng $0,44; lãi ròng RMB63,4 triệu nhờ bán khoản đầu tư trong khi lỗ hoạt động RMB39,6 triệu — premarket +12,8% lên $2,11.",
+   "audio": "earnings-cmcm-2026-12-04.mp3"
   },
   {
    "ticker": "KNOP",
@@ -52,7 +54,8 @@
    "guidance": "Không công bố guidance mới; nhấn mạnh tỷ lệ sử dụng 96,6% + hợp đồng thuê dài hạn vững.",
    "reaction_pct": "+3,1% after-hours vs đóng 03/12 $9,29 (Finnhub 16:20 ET, thanh khoản mỏng)",
    "price_after": 9.58,
-   "essence": "Vượt EPS ($0,12 vs $0,07) và doanh thu $94,67 triệu (kỳ vọng $94,35 triệu); lợi nhuận ròng $4,2 triệu, sử dụng đội tàu 96,6%; giá AH +1,6% lên $9,44."
+   "essence": "Vượt EPS ($0,12 vs $0,07) và doanh thu $94,67 triệu (kỳ vọng $94,35 triệu); lợi nhuận ròng $4,2 triệu, sử dụng đội tàu 96,6%; giá AH +1,6% lên $9,44.",
+   "audio": "earnings-knop-2026-12-04.mp3"
   },
   {
    "ticker": "MNY",
@@ -70,7 +73,8 @@
    "guidance": "FY26 adjusted EBITDA kỳ vọng vượt 2025; chi phí Q4 tăng nhẹ có kỷ luật so với Q3.",
    "reaction_pct": "+7,1% after-hours vs đóng 03/12 $0,56 (MarketBeat 16:01 ET, thanh khoản mỏng)",
    "price_after": 0.6,
-   "essence": "Doanh thu $15,8 triệu hụt xa kỳ vọng $21,53 triệu (-25% YoY do chủ động rút khỏi volume kém + Cash Rewards trừ thẳng vào doanh thu), nhưng lỗ ròng thu hẹp 80% còn $(0,7) triệu, EBITDA điều chỉnh cải thiện; giá +1,6%."
+   "essence": "Doanh thu $15,8 triệu hụt xa kỳ vọng $21,53 triệu (-25% YoY do chủ động rút khỏi volume kém + Cash Rewards trừ thẳng vào doanh thu), nhưng lỗ ròng thu hẹp 80% còn $(0,7) triệu, EBITDA điều chỉnh cải thiện; giá +1,6%.",
+   "audio": "earnings-mny-2026-12-04.mp3"
   },
   {
    "ticker": "TOL",
@@ -730,11 +734,11 @@
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-12-03.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 03/12 — 12 mã, ~25 phút"
+  "file": "playlist-earnings-2026-12-04.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 — 4 mã, ~8 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-12-03-en.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 03/12 (EN) — 12 mã, ~33 phút"
+  "file": "playlist-earnings-2026-12-04-en.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 (EN) — 4 mã, ~9 phút"
  }
 }
