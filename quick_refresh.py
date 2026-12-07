@@ -3009,7 +3009,10 @@ def rebuild_daytrade(h, prices):
             st = _zone_state_of(z, px) if z and z.get("entry") else None
             grp = key = None
             if st == "IN":
-                grp, key = "EP", 0.0
+                # 07/12: xep IN theo do nong (|%|) thay cho 0.0 —
+                # tie-break chu cai + tran 9 da day SNDK (-12%, trong
+                # vung, vol 1.6x) ra khoi strip trong khi MELI +0.04% con o lai.
+                grp, key = "EP", -abs(pc)
             elif st == "BELOW":
                 d = (z["entry"][0] / px - 1) * 100
                 if d <= 3.5:
