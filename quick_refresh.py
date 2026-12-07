@@ -1882,6 +1882,23 @@ def _big_px(px):
             f'{_lt_money(px)}</b>')
 
 
+def _note_cur(note):
+    """Phần HIỆN TẠI của note (trước '| CŨ:' = lịch sử vẽ lại).
+    07/12: note vẽ lại 4/12 giữ '| CŨ: TAM VO HIEU 30/10...' làm lịch
+    sử — check TẠM TREO trên toàn note nhận nhầm vùng ĐÃ VẼ LẠI thành
+    treo (VLO/NOW/SLV/MRVL/META/SOXL)."""
+    return ((note or "").split("| CŨ:")[0]).upper()
+
+
+def _zone_paused(note):
+    """Vùng đang tạm treo / chết? Chỉ xét phần hiện tại của note.
+    Vùng chết thật bắt đầu bằng 'VÙNG CHẾT' (IOVA/CRDO/NVDA...);
+    vùng vẽ lại bắt đầu bằng 'VẼ LẠI' — không treo."""
+    cur = _note_cur(note)
+    return ("TAM VO HIEU" in cur or "TEMP-INVALID" in cur
+            or cur.strip().startswith("VÙNG CHẾT"))
+
+
 def _zone_chip_text(t, px, st, z, bare=False):
     """(cls, text) của khung vùng: tên mã + trạng thái + giá + vùng + cắt.
     Dùng chung cho hàng bảng (tr) và khối FOCUS (div).
@@ -1897,7 +1914,7 @@ def _zone_chip_text(t, px, st, z, bare=False):
                 f' · Giá {_big_px(px)}{_obstr}')
     lo, hi = z["entry"]
     note = (z.get("note") or "").upper()
-    if "TAM VO HIEU" in note or "TEMP-INVALID" in note:
+    if _zone_paused(note):
         # Luật 5/11 (Tom bắt lỗi lần 2 ở sec-special/sec-watch): chip tạm
         # treo vẫn phải đủ bộ 3 THAM CHIẾU — nhánh cũ nuốt mất Vùng/Chốt/
         # Cắt dù zones.json còn đủ số (vụ STX/MRVL/SOXL). Số lấy từ chính
@@ -3712,7 +3729,7 @@ def steel_net_update(h, prices, highs52, pm=False):
                 # Mã TẠM TREO: ghi nhãn rõ ngay trong ô chi tiết, thống
                 # nhất với dòng xe companion ("chưa dịch giá xe") — số ở
                 # đây là số THAM CHIẾU của vùng cũ, không còn hiệu lực.
-                if "TAM VO HIEU" in (z.get("note") or "").upper():
+                if _zone_paused(z.get("note") or ""):
                     zinfo = ("⏸️ VÙNG TẠM TREO — số tham chiếu, chưa "
                              "hiệu lực · " + zinfo)
             else:
@@ -6717,7 +6734,7 @@ def _comp_line(u, v, px, zones, suffix=""):
     if not z or not z.get("entry"):
         return head + " · ⚪ Chưa có vùng duyệt — xe chạy theo đà" + suffix, False
     note = (z.get("note") or "").upper()
-    if "TAM VO HIEU" in note or "TEMP-INVALID" in note:
+    if _zone_paused(note):
         return head + (" · ⚪ Chưa có vùng duyệt (vùng cũ tạm treo)"
                        " — chưa dịch giá xe") + suffix, False
     try:
@@ -6732,7 +6749,7 @@ def _comp_line(u, v, px, zones, suffix=""):
     # MÃ CHỜ DỰNG NỀN (Tom 22:57 4/11: vẫn phải CÓ SỐ — vùng chờ tham
     # chiếu + chốt + cắt, ghi rõ chưa hiệu lực; không giấu số như nhánh
     # TẠM VÔ HIỆU ở trên)
-    if "CHỜ DỰNG NỀN" in note or "CHO DUNG NEN" in note:
+    if "CHỜ DỰNG NỀN" in _note_cur(note) or "CHO DUNG NEN" in _note_cur(note):
         if tps and z.get("cut"):
             wbody = ("⏸️ CHỜ DỰNG NỀN — vùng chờ tham chiếu (chưa hiệu "
                      "lực) · Vùng chờ dịch "
@@ -8249,7 +8266,7 @@ def update_leverage_signals(h, prices):
                 if u in zones and zones[u].get("entry") and u in px:
                     z = zones[u]
                     note = (z.get("note") or "").upper()
-                    if "TAM VO HIEU" in note or "TEMP-INVALID" in note:
+                    if _zone_paused(note):
                         map_txt = (f"📐 {v} THEO VÙNG {u}: vùng gốc đang "
                                    f"TẠM TREO — chưa dịch giá ETF")
                     else:
@@ -8616,7 +8633,7 @@ def update_leverage_pairs(h, prices):
             paused = False
             if z and z.get("entry"):
                 note = (z.get("note") or "").upper()
-                paused = ("TAM VO HIEU" in note or "TEMP-INVALID" in note)
+                paused = _zone_paused(note)
                 st = "PAUSED" if paused else _zone_state_of(z, upx)
             else:
                 st = "NOZONE"
