@@ -1891,12 +1891,13 @@ def _note_cur(note):
 
 
 def _zone_paused(note):
-    """Vùng đang tạm treo / chết? Chỉ xét phần hiện tại của note.
-    Vùng chết thật bắt đầu bằng 'VÙNG CHẾT' (IOVA/CRDO/NVDA...);
-    vùng vẽ lại bắt đầu bằng 'VẼ LẠI' — không treo."""
+    """Vùng đang tạm treo? Chỉ xét phần HIỆN TẠI của note (trước '| CŨ:').
+    Vùng chết thật (IOVA/NVDA/COIN...) KHÔNG dùng cờ này — chúng mang
+    nhãn theo trạng thái như mọi mã (🔴 GÃY khi dưới cắt), đồng nhất với
+    cách các writer khác đã hiển thị; chỉ sửa lỗi nhận nhầm LỊCH SỬ
+    '| CŨ: TAM VO HIEU 30/10...' thành treo hiện tại."""
     cur = _note_cur(note)
-    return ("TAM VO HIEU" in cur or "TEMP-INVALID" in cur
-            or cur.strip().startswith("VÙNG CHẾT"))
+    return "TAM VO HIEU" in cur or "TEMP-INVALID" in cur
 
 
 def _zone_chip_text(t, px, st, z, bare=False):
