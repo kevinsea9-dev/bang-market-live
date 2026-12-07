@@ -188,8 +188,9 @@ def signature(data):
     return sig
 
 
-WRITER_WAIT_BUDGET = 120  # 04/12: trần chờ writer — wrapper cron giết ở
-# 240s; fetch hết ~10–30s nên chờ tối đa 120s là còn dư để in FAIL rõ ràng
+WRITER_WAIT_BUDGET = 120  # 04/12: trần chờ writer — wrapper cron nay giết ở
+# 480s (Tom duyệt 6/12/2026, nâng từ 280s vì deploy con cần tới 420s);
+# fetch hết ~10–30s nên chờ tối đa 120s vẫn còn dư để in FAIL rõ ràng
 # trước khi bị giết (bản 300s của 26/11 làm lượt chạy bị giết im lặng,
 # không output — parent không phân biệt được kẹt writer hay chết máy).
 
