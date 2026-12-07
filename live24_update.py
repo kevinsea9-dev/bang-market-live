@@ -210,9 +210,9 @@ def splice(h, strip):
     b = h.find("<!-- LIVE24-END -->")
     if a >= 0 and b > a:
         return h[:a] + strip + h[b + len("<!-- LIVE24-END -->"):]
-    anchor = '<div class="sec" id="sec-asia">'
+    anchor = '<div class="sec" id="sec-club">'
     i = h.find(anchor)
-    assert i >= 0, "không tìm thấy anchor sec-asia trong canon"
+    assert i >= 0, "không tìm thấy anchor sec-club trong canon"
     return h[:i] + strip + "\n" + h[i:]
 
 
@@ -276,7 +276,7 @@ def main():
             "PIN GATE còn sót trong canon (Tom đã lệnh gỡ hẳn) — DỪNG, không ghi"
         h_new = splice(h, strip)
         assert h_new.count("<!-- LIVE24-START -->") == 1, "LIVE24 marker != 1 sau splice"
-        assert h_new.count('id="sec-asia"') == 1, "sec-asia != 1 sau splice"
+        assert h_new.count('id="sec-club"') == 1, "sec-club != 1 sau splice"
         # Cổng ghi duy nhất (job single-writer 1/12): lock + version guard
         # nằm trong board_io.write_canon; STALE -> đọc lại bản mới nhất
         # rồi áp lại thay đổi (tối đa 3 lần), KHÔNG ghi đè bản mới.
