@@ -559,7 +559,7 @@ def main():
               if v and v[0] is not None}
     prices_ts = load_json(PRICES_PATH, {}).get("ts", "?")
     zone_state = load_json(os.path.join(HERE, "zone_state.json"), {})
-    gem_state = load_json(GEM_STATE, {"gems": {}, "near_misses": {}})
+    gem_state = load_json(GEM_STATE, {"gems": {}, "near_miss": {}, "near_misses": {}})
     gem_earn = load_json(GEM_EARN, {"gems": {}})
     room_doc = load_json(ROOM_PATH, {"members": []})
     excluded = set(load_json(ZONES_PATH, {}).get("_excluded", []))
@@ -597,7 +597,10 @@ def main():
             e.setdefault("systems", ["earnings"])
             gems[t] = e
     data = {"gems": gems,
-            "near_misses": gem_state.get("near_misses") or {},
+            # 07/12 12:07: gem_state.json ghi "near_miss" (số ít, theo
+            # chuẩn body bauvat-grade) nhưng script cũ đọc "near_misses"
+            # -> dải SẮP ĐẠT luôn trống. Đọc cả hai, ưu tiên số nhiều.
+            "near_misses": gem_state.get("near_misses") or gem_state.get("near_miss") or {},
             "room": kept, "prices": prices, "zones": zones,
             "zone_state": zone_state, "gem_state": gem_state}
     inner, n_gem, n_wait = build_section_inner(data, now)
