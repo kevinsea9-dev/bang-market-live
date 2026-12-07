@@ -5355,9 +5355,14 @@ def board_compact(h):
     # luôn là "bản thứ 3+" cùng chữ ký trạng thái). Chuỗi test 04/12:
     # update_leverage_pairs dựng đủ 93 khối -> board_compact còn 78,
     # 7 mã về 0. Miễn trừ cả vùng LEV-PAIRS như WHALE/REBOUND.
+    # VÁ 07/12 (SNDK -12% trong vùng $86-91, vol 1.6x, mất khỏi
+    # sec-daytrade dù rebuild_daytrade đã dựng: dedup giữ tối đa 2 bản
+    # chip (mã, trạng thái) — SNDK đã đủ 2 bản 🟢 TRONG VÙNG ở
+    # sec-urgent + sec-radar (ưu tiên cao hơn) nên khối daytrade bị
+    # xóa. Cùng gốc LEV-PAIRS 04/12 — miễn trừ cả DAY-HOT-AUTO.)
     _kept = []
     for _tag in ("WHALE-AUTO", "REBOUND-AUTO", "LEV-PAIRS",
-                 "SHARKRANK-AUTO", "CLUB-AUTO"):
+                 "SHARKRANK-AUTO", "CLUB-AUTO", "DAY-HOT-AUTO"):
         _mark = f"<!-- {_tag} -->"
         _s = h.find(_mark)
         if _s != -1:
