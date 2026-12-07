@@ -299,7 +299,6 @@ def main():
         d = data[sym]
         snippets.append(fmt_num(d["price"], 0 if d["price"] >= 10000 else 2))
     ok = verify_live(v, snippets)
-    json.dump(sig, open(STATE, "w"))
     parts = []
     for sym, label, cur, _tz in SYMBOLS:
         d = data[sym]
@@ -313,6 +312,10 @@ def main():
         print(f"LIVE24 FAIL verify-live: đã stamp v={v} + deploy exit={r.returncode} "
               f"nhưng live chưa khớp trong 120s | " + " · ".join(parts))
         return 1
+    # Chỉ ghi signature SAU KHI verify live thành công — ghi trước làm lượt sau
+    # in no-change và không đẩy lại bản đã stamp nhưng chưa lên live (bẫy 7/12:
+    # dải 24H kẹt 12:45 PT ~55 phút vì signature 13:25 đã ghi dù deploy kẹt).
+    json.dump(sig, open(STATE, "w"))
     print(f"LIVE24 OK version={v} | " + " · ".join(parts))
     return 0
 
