@@ -1,103 +1,180 @@
 {
-  "entries": [
-    {
-      "ticker": "GME",
-      "name": "GameStop Corp.",
-      "date": "2026-12-08",
-      "when": "T3 08/12",
-      "status": "PENDING",
-      "eps_est": 0.3,
-      "rev_est": "$779.3M",
-      "implied": null,
-      "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,30; DT $779,3 triệu). Điểm nhìn: bán lẻ game + đồ sưu tầm — doanh số phần cứng/phần mềm + tiền mặt & khoản đầu tư; mã meme, biến động mạnh quanh số. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API + MarketBeat (cập nhật 05/12) ghi 12/8 BMO, Finnhub/substack ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): GameStop CHÍNH THỨC dời sang T3 08/12 — Business Wire 04/12 'will report third quarter fiscal 2026 results on Tuesday, December 8, 2026'; MarketBeat/Finnhub cũng ghi 12/8. Đã dời entry sang 08/12.]"
-    },
-    {
-      "ticker": "DBI",
-      "name": "Designer Brands Inc.",
-      "date": "2026-12-08",
-      "when": "T3 08/12 BMO",
-      "status": "PENDING",
-      "eps_est": 0.25,
-      "rev_est": "$768.2M",
-      "implied": null,
-      "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,25; DT $768,2 triệu). Điểm nhìn: bán lẻ giày dép — doanh số cùng cửa hàng + tồn kho, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API ghi 12/8 BMO, Finnhub/earningscompass ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): DBI CHÍNH THỨC báo T3 08/12 BMO — công ty thông báo 17/11 (Yahoo), Reuters/TradingView + WallStreetZen + MarketBeat đều ghi 12/8 BMO. Đã dời entry sang 08/12.]"
-    },
-    {
-      "ticker": "PLAY",
-      "name": "Dave & Buster's Entertainment, Inc.",
-      "date": "2026-12-08",
-      "when": "T3 08/12 BMO",
-      "status": "PENDING",
-      "eps_est": -1.46,
-      "rev_est": "$457.1M",
-      "implied": null,
-      "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS -$1,46; DT $457,1 triệu). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): PLAY báo T3 08/12 ~07:00 ET theo TradingView 01/12; ⚠️ MarketBeat vẫn ước tính 12/14 — cần đối chiếu lại ở lượt 13:37/Cú Đêm. Đã dời entry sang 08/12.]"
-    },
-    {
-      "ticker": "TOL",
-      "name": "Toll Brothers, Inc.",
-      "date": "2026-12-07",
-      "when": "T2 07/12 AMC",
-      "status": "PENDING",
-      "eps_est": 4.95,
-      "rev_est": "$3.55B",
-      "implied": null,
-      "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $4,95; DT $3,55 tỷ). Điểm nhìn: nhà xây dựng cao cấp Q4 FY26 — đơn hàng tồn đọng + biên lợi nhuận gộp + nhu cầu nhà mới trước thềm FOMC 9/12 (thị trường đang giá tăng 25bp). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): CHƯA RA SỐ — wire/Finnhub/MarketBeat/Nexqual (cập nhật 12:54 PT) vẫn ghi 'estimated/still expected today', chưa có bản tin Q4 FY26. Giữ PENDING, lượt 13:37 hứng.]"
-    },
-    {
-      "ticker": "MOMO",
-      "name": "Hello Group Inc.",
-      "date": "2026-12-07",
-      "when": "T2 07/12 BMO",
-      "status": "DONE",
-      "eps_est": 0.2,
-      "rev_est": "$366.1M",
-      "implied": null,
-      "note": "✅ ĐÃ RA SỐ sáng 07/12 (PR Newswire/Seeking Alpha 03:45 ET) — EPS non-GAAP $0,28 vượt $0,20; DT $359,5M hụt $366,1M, -9% YoY. ⚠️ Sửa ước tính: bản nạp 04/12 ghi EPS 1,37/DT $2,49B là số RMB, đã đổi sang USD. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm.",
-      "eps_act": 0.28,
-      "rev_act": "$359.5M",
-      "verdict": "MIXED",
-      "guidance": "Q4 DT dự kiến RMB2,14–2,24 tỷ, giảm 13,0–16,9% YoY — thấp hơn consensus RMB2,46 tỷ, hướng dẫn yếu.",
-      "reaction_pct": "-2.2% premarket (thanh khoản mỏng)",
-      "price_after": 3.93,
-      "essence": "EPS vượt nhờ cắt chi phí nhưng DT hụt và Q4 hướng dẫn giảm sâu hơn; điểm sáng duy nhất là DT nước ngoài +38,7% lên $110,6M (31% tổng DT), Momo trả phí 3,7 triệu."
-    },
-    {
-      "ticker": "BRC",
-      "name": "Brady Corporation",
-      "date": "2026-12-08",
-      "when": "T3 08/12 BMO",
-      "status": "PENDING",
-      "eps_est": 1.51,
-      "rev_est": "$713.76M",
-      "implied": null,
-      "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 13/11 (lịch MarketBeat 13/11). [13:55 PT 16/11: KHÔNG BÁO CÁO hôm nay — IR Brady không có bản tin Q1 FY27, wire/Finnhub/MarketBeat vẫn N/A; ngày dời sang 17/11 BMO theo Stocktwits/Yahoo (Brady chưa xác nhận ngày mới trên IR). Đóng 16/11 $79,66 (-3,69%).] Điểm nhìn: đơn hàng công nghiệp + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (MarketBeat vẫn N/A) — giữ PENDING, Cú Đêm điền sau.] [13:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR Brady/wire (StockAnalysis/MarketBeat/wallsti vẫn N/A); ngày báo cáo chưa được Brady xác nhận. Đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [15:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (Stocks.News: Brady chưa xác nhận ngày mới); đóng 17/11 $76,90 (-3,46%). Cú Đêm bắt tiếp.] [17:37 PT 17/11: vẫn chưa ra số (MarketBeat vẫn N/A; Finnhub/TipRanks không còn lịch Q1 FY27 trong tuần này, ngày báo cáo chưa được Brady xác nhận). Đóng 17/11 $76,90 (-3,46%). Giữ PENDING.] [20:37 PT 17/11 (Cú Đêm 2): vẫn chưa ra số — Brady chưa xác nhận ngày báo cáo Q1 FY27 trên IR/wire; giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [01:37 PT 18/11 (Cú Đêm 3): vẫn chưa ra số — MarketBeat vẫn N/A (EPS thực tế chưa có), Stocks.News: Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [05:37 PT 18/11 (Cú Sáng): vẫn chưa ra số — MarketBeat vẫn N/A, ngày báo cáo tiếp theo hiển thị N/A, Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [13:15 PT 18/11: CHƯA RA SỐ — Brady thông báo (GlobeNewswire 18/11) dời ngày báo cáo Q1 FY27 sang T3 08/12/2026, giữ PENDING.]"
-    },
-    {
-      "ticker": "CAL",
-      "name": "Caleres, Inc.",
-      "date": "2026-12-03",
-      "when": "T5 03/12 BMO",
-      "status": "DONE",
-      "eps_est": 0.64,
-      "rev_est": "$809.1M",
-      "implied": null,
-      "note": "✅ ĐÃ RA SỐ từ T5 03/12 (Business Wire 03/12, call 03/12) — bản nạp 04/12 ghi sai ngày 07/12, đã sửa ngày về 03/12. EPS điều chỉnh $0,60 hụt $0,65; DT $792,2M hụt $809,1M. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm.",
-      "eps_act": 0.6,
-      "rev_act": "$792.2M",
-      "verdict": "MISS",
-      "guidance": "Q4 thận trọng: DT giảm low-single-digit YoY, EPS điều chỉnh -$0,05→+$0,06; cả năm EPS điều chỉnh $1,40–$1,50.",
-      "reaction_pct": "-5.7%",
-      "price_after": 9.13,
-      "essence": "EPS + DT đều hụt kỳ vọng; Famous Footwear -3,3% kéo xuống, Brand Portfolio +3,0% và biên cải thiện không đủ đỡ; Q4 hướng dẫn yếu."
-    }
-  ],
-  "playlist": {
-    "file": "playlist-earnings-2026-12-04.mp3",
-    "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 — 4 mã, ~8 phút"
+ "entries": [
+  {
+   "ticker": "TOL",
+   "name": "Toll Brothers, Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 AMC",
+   "status": "PENDING",
+   "eps_est": 4.95,
+   "rev_est": "$3.55B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $4,95; DT $3,55 tỷ). Điểm nhìn: nhà xây dựng cao cấp Q4 FY26 — đơn hàng tồn đọng + biên lợi nhuận gộp + nhu cầu nhà mới trước thềm FOMC 9/12 (thị trường đang giá tăng 25bp). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): CHƯA RA SỐ — wire/Finnhub/MarketBeat/Nexqual (cập nhật 12:54 PT) vẫn ghi 'estimated/still expected today', chưa có bản tin Q4 FY26. Giữ PENDING, lượt 13:37 hứng.] [13:40 PT 07/12 (làn 13:37): CHƯA RA SỐ — Nexqual 21:38 UTC vẫn ghi 'still expected today', Finnhub vẫn 'estimated', không có bản tin Q4 FY26 trên IR/wire (chỉ có bản preview HousingWire 04/12 + các bài FY25 Q4 cũ). Giữ PENDING, Cú Đêm hứng.]"
   },
-  "playlist_en": {
-    "file": "playlist-earnings-2026-12-04-en.mp3",
-    "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 (EN) — 4 mã, ~9 phút"
+  {
+   "ticker": "MOMO",
+   "name": "Hello Group Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 BMO",
+   "status": "DONE",
+   "eps_est": 0.2,
+   "rev_est": "$366.1M",
+   "implied": null,
+   "note": "✅ ĐÃ RA SỐ sáng 07/12 (PR Newswire/Seeking Alpha 03:45 ET) — EPS non-GAAP $0,28 vượt $0,20; DT $359,5M hụt $366,1M, -9% YoY. ⚠️ Sửa ước tính: bản nạp 04/12 ghi EPS 1,37/DT $2,49B là số RMB, đã đổi sang USD. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm.",
+   "eps_act": 0.28,
+   "rev_act": "$359.5M",
+   "verdict": "MIXED",
+   "guidance": "Q4 DT dự kiến RMB2,14–2,24 tỷ, giảm 13,0–16,9% YoY — thấp hơn consensus RMB2,46 tỷ, hướng dẫn yếu.",
+   "reaction_pct": "-2.2% premarket (thanh khoản mỏng)",
+   "price_after": 3.93,
+   "essence": "EPS vượt nhờ cắt chi phí nhưng DT hụt và Q4 hướng dẫn giảm sâu hơn; điểm sáng duy nhất là DT nước ngoài +38,7% lên $110,6M (31% tổng DT), Momo trả phí 3,7 triệu."
+  },
+  {
+   "ticker": "GME",
+   "name": "GameStop Corp.",
+   "date": "2026-12-08",
+   "when": "T3 08/12",
+   "status": "PENDING",
+   "eps_est": 0.3,
+   "rev_est": "$779.3M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,30; DT $779,3 triệu). Điểm nhìn: bán lẻ game + đồ sưu tầm — doanh số phần cứng/phần mềm + tiền mặt & khoản đầu tư; mã meme, biến động mạnh quanh số. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API + MarketBeat (cập nhật 05/12) ghi 12/8 BMO, Finnhub/substack ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): GameStop CHÍNH THỨC dời sang T3 08/12 — Business Wire 04/12 'will report third quarter fiscal 2026 results on Tuesday, December 8, 2026'; MarketBeat/Finnhub cũng ghi 12/8. Đã dời entry sang 08/12.] [13:40 PT 07/12 (làn 13:37): ⚠️ đối chiếu kỳ vọng — Nexqual/MacroFinance 07/12 ghi EPS $0,20 / DT ~$811M, thấp hơn số Tapeboard 04/12 ($0,30/$779,3M); đối chiếu lại khi điền số thật.]"
+  },
+  {
+   "ticker": "SNPS",
+   "name": "Synopsys, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "PENDING",
+   "eps_est": 4.12,
+   "rev_est": "$2.56B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $4,12; DT $2,56 tỷ). Điểm nhìn: phần mềm thiết kế chip EDA — DT + guidance FY27 sau thương vụ Ansys; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CASY",
+   "name": "Casey's General Stores, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "PENDING",
+   "eps_est": 5.77,
+   "rev_est": "$5.59B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $5,77; DT $5,59 tỷ). Điểm nhìn: cửa hàng tiện lợi + xăng dầu Q2 FY27 — biên nhiên liệu + doanh số thực phẩm chế biến; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "LULU",
+   "name": "lululemon athletica inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.01,
+   "rev_est": "$2.31B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $1,01; DT $2,31 tỷ). Điểm nhìn: thời trang thể thao Q3 — doanh số Bắc Mỹ vs quốc tế + tồn kho, cổ phiếu -43% trong 1 năm; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "AVAV",
+   "name": "AeroVironment, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.42,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (Nexqual 07/12: EPS $0,42; DT chưa xác minh được → để null, không bịa số). Điểm nhìn: drone quốc phòng Q2 FY27 — backlog + hợp đồng quốc phòng; 🟢 CÓ VÙNG DUYỆT Sổ 3: Vào $100–108 / Chốt $115→$124 / Cắt đóng <$94 (vẽ lại 4/12, zone note đã ghi earnings 8/12 AMC)."
+  },
+  {
+   "ticker": "DBI",
+   "name": "Designer Brands Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.25,
+   "rev_est": "$768.2M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,25; DT $768,2 triệu). Điểm nhìn: bán lẻ giày dép — doanh số cùng cửa hàng + tồn kho, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API ghi 12/8 BMO, Finnhub/earningscompass ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): DBI CHÍNH THỨC báo T3 08/12 BMO — công ty thông báo 17/11 (Yahoo), Reuters/TradingView + WallStreetZen + MarketBeat đều ghi 12/8 BMO. Đã dời entry sang 08/12.]"
+  },
+  {
+   "ticker": "PLAY",
+   "name": "Dave & Buster's Entertainment, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 BMO",
+   "status": "PENDING",
+   "eps_est": -1.46,
+   "rev_est": "$457.1M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS -$1,46; DT $457,1 triệu). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): PLAY báo T3 08/12 ~07:00 ET theo TradingView 01/12; ⚠️ MarketBeat vẫn ước tính 12/14 — cần đối chiếu lại ở lượt 13:37/Cú Đêm. Đã dời entry sang 08/12.]"
+  },
+  {
+   "ticker": "BRC",
+   "name": "Brady Corporation",
+   "date": "2026-12-08",
+   "when": "T3 08/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.41,
+   "rev_est": "$713.76M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 13/11 (lịch MarketBeat 13/11). [13:55 PT 16/11: KHÔNG BÁO CÁO hôm nay — IR Brady không có bản tin Q1 FY27, wire/Finnhub/MarketBeat vẫn N/A; ngày dời sang 17/11 BMO theo Stocktwits/Yahoo (Brady chưa xác nhận ngày mới trên IR). Đóng 16/11 $79,66 (-3,69%).] Điểm nhìn: đơn hàng công nghiệp + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (MarketBeat vẫn N/A) — giữ PENDING, Cú Đêm điền sau.] [13:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR Brady/wire (StockAnalysis/MarketBeat/wallsti vẫn N/A); ngày báo cáo chưa được Brady xác nhận. Đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [15:37 PT 17/11: vẫn chưa thấy bản tin Q1 FY27 trên IR/wire (Stocks.News: Brady chưa xác nhận ngày mới); đóng 17/11 $76,90 (-3,46%). Cú Đêm bắt tiếp.] [17:37 PT 17/11: vẫn chưa ra số (MarketBeat vẫn N/A; Finnhub/TipRanks không còn lịch Q1 FY27 trong tuần này, ngày báo cáo chưa được Brady xác nhận). Đóng 17/11 $76,90 (-3,46%). Giữ PENDING.] [20:37 PT 17/11 (Cú Đêm 2): vẫn chưa ra số — Brady chưa xác nhận ngày báo cáo Q1 FY27 trên IR/wire; giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [01:37 PT 18/11 (Cú Đêm 3): vẫn chưa ra số — MarketBeat vẫn N/A (EPS thực tế chưa có), Stocks.News: Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Sáng 18/11 bắt tiếp.] [05:37 PT 18/11 (Cú Sáng): vẫn chưa ra số — MarketBeat vẫn N/A, ngày báo cáo tiếp theo hiển thị N/A, Brady chưa xác nhận ngày mới; đóng 17/11 $76,90 (-3,46%). Giữ PENDING, Cú Đêm bắt tiếp.] [13:15 PT 18/11: CHƯA RA SỐ — Brady thông báo (GlobeNewswire 18/11) dời ngày báo cáo Q1 FY27 sang T3 08/12/2026, giữ PENDING.] [13:40 PT 07/12 (làn 13:37): cập nhật kỳ vọng theo Nexqual 07/12 — EPS $1,41 (bản nạp 13/11 ghi $1,51); DT giữ $713,76M chưa đối chiếu được hôm nay.]"
+  },
+  {
+   "ticker": "AZO",
+   "name": "AutoZone, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 BMO",
+   "status": "PENDING",
+   "eps_est": 35.24,
+   "rev_est": "$4.94B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $35,24; DT $4,94 tỷ). Điểm nhìn: bán lẻ phụ tùng ô tô Q1 FY27 — doanh số cùng cửa hàng + biên gộp; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "SUNB",
+   "name": "Sunbelt Rentals Holdings, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.27,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (Nexqual 07/12: EPS $1,27; DT chưa xác minh được → để null, không bịa số). Điểm nhìn: cho thuê thiết bị xây dựng — nhu cầu thuê + giá thuê; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "SAIL",
+   "name": "SailPoint, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.08,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (Nexqual 07/12: EPS $0,08; DT chưa xác minh được → để null, không bịa số). Điểm nhìn: bảo mật danh tính doanh nghiệp — ARR + tăng trưởng khách hàng lớn; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CAL",
+   "name": "Caleres, Inc.",
+   "date": "2026-12-03",
+   "when": "T5 03/12 BMO",
+   "status": "DONE",
+   "eps_est": 0.64,
+   "rev_est": "$809.1M",
+   "implied": null,
+   "note": "✅ ĐÃ RA SỐ từ T5 03/12 (Business Wire 03/12, call 03/12) — bản nạp 04/12 ghi sai ngày 07/12, đã sửa ngày về 03/12. EPS điều chỉnh $0,60 hụt $0,65; DT $792,2M hụt $809,1M. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm.",
+   "eps_act": 0.6,
+   "rev_act": "$792.2M",
+   "verdict": "MISS",
+   "guidance": "Q4 thận trọng: DT giảm low-single-digit YoY, EPS điều chỉnh -$0,05→+$0,06; cả năm EPS điều chỉnh $1,40–$1,50.",
+   "reaction_pct": "-5.7%",
+   "price_after": 9.13,
+   "essence": "EPS + DT đều hụt kỳ vọng; Famous Footwear -3,3% kéo xuống, Brand Portfolio +3,0% và biên cải thiện không đủ đỡ; Q4 hướng dẫn yếu."
   }
+ ],
+ "playlist": {
+  "file": "playlist-earnings-2026-12-04.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 — 4 mã, ~8 phút"
+ },
+ "playlist_en": {
+  "file": "playlist-earnings-2026-12-04-en.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 (EN) — 4 mã, ~9 phút"
+ }
 }
