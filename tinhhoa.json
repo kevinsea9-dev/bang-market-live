@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "TOL",
-   "name": "Toll Brothers, Inc.",
-   "date": "2026-12-07",
-   "when": "T2 07/12 AMC",
-   "status": "PENDING",
-   "eps_est": 4.95,
-   "rev_est": "$3.55B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $4,95; DT $3,55 tỷ). Điểm nhìn: nhà xây dựng cao cấp Q4 FY26 — đơn hàng tồn đọng + biên lợi nhuận gộp + nhu cầu nhà mới trước thềm FOMC 9/12 (thị trường đang giá tăng 25bp). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): CHƯA RA SỐ — wire/Finnhub/MarketBeat/Nexqual (cập nhật 12:54 PT) vẫn ghi 'estimated/still expected today', chưa có bản tin Q4 FY26. Giữ PENDING, lượt 13:37 hứng.] [13:40 PT 07/12 (làn 13:37): CHƯA RA SỐ — Nexqual 21:38 UTC vẫn ghi 'still expected today', Finnhub vẫn 'estimated', không có bản tin Q4 FY26 trên IR/wire (chỉ có bản preview HousingWire 04/12 + các bài FY25 Q4 cũ). Giữ PENDING, Cú Đêm hứng.]"
-  },
-  {
    "ticker": "MOMO",
    "name": "Hello Group Inc.",
    "date": "2026-12-07",
@@ -28,6 +17,24 @@
    "reaction_pct": "-2.2% premarket (thanh khoản mỏng)",
    "price_after": 3.93,
    "essence": "EPS vượt nhờ cắt chi phí nhưng DT hụt và Q4 hướng dẫn giảm sâu hơn; điểm sáng duy nhất là DT nước ngoài +38,7% lên $110,6M (31% tổng DT), Momo trả phí 3,7 triệu."
+  },
+  {
+   "ticker": "TOL",
+   "name": "Toll Brothers, Inc.",
+   "date": "2026-12-07",
+   "when": "T2 07/12 AMC",
+   "status": "DONE",
+   "eps_est": 4.95,
+   "rev_est": "$3.55B",
+   "implied": null,
+   "note": "✅ ĐÃ RA SỐ 13:30 PT 07/12 (GlobeNewswire — bản tin chính thức, đối chiếu Minyanville). EPS $4,11 vs kỳ vọng $4,89–4,95 = MISS; DT nhà bán $3,55 tỷ ~ngang kỳ vọng $3,50–3,55 tỷ = MIXED. AH −5,4% ($136,81 lúc 13:43 PT vs đóng $144,64). ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [ĐÍNH CHÍNH: làn 13:37 ghi \"chưa ra số\" là SAI — bản tin đã ra 13:30 PT, lane check nguồn cũ chưa cập nhật.]",
+   "eps_act": 4.11,
+   "rev_act": "$3.55B",
+   "verdict": "MIXED",
+   "guidance": "FY27: giao 8.500–9.500 căn (GIẢM mạnh vs 10.484 căn FY26 và ~10.000 kỳ vọng), biên gộp điều chỉnh 25,0%; Q1 giao 1.600–1.700 căn.",
+   "reaction_pct": "-5.4% AH",
+   "price_after": 136.81,
+   "essence": "EPS $4,11 hụt xa kỳ vọng ~$4,89 (MISS), doanh thu nhà bán $3,55 tỷ ngang kỳ vọng; nhu cầu chậm rõ khi lãi vay tăng nhanh, tồn kho đơn $4,81 tỷ (từ $5,49 tỷ), hợp đồng ký mới $2,11 tỷ (từ $2,53 tỷ)."
   },
   {
    "ticker": "GME",
