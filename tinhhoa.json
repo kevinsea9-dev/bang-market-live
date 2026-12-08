@@ -9,29 +9,7 @@
    "eps_est": 0.29,
    "rev_est": "$771.6M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,30; DT $779,3 triệu). Điểm nhìn: bán lẻ game + đồ sưu tầm — doanh số phần cứng/phần mềm + tiền mặt & khoản đầu tư; mã meme, biến động mạnh quanh số. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API + MarketBeat (cập nhật 05/12) ghi 12/8 BMO, Finnhub/substack ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): GameStop CHÍNH THỨC dời sang T3 08/12 — Business Wire 04/12 'will report third quarter fiscal 2026 results on Tuesday, December 8, 2026'; MarketBeat/Finnhub cũng ghi 12/8. Đã dời entry sang 08/12.] [13:40 PT 07/12 (làn 13:37): ⚠️ đối chiếu kỳ vọng — Nexqual/MacroFinance 07/12 ghi EPS $0,20 / DT ~$811M, thấp hơn số Tapeboard 04/12 ($0,30/$779,3M); đối chiếu lại khi điền số thật.] [05:37 PT 08/12 (làn chốt 05:37): cập nhật kỳ vọng theo TipRanks/MarketBeat/TradingView 08/12: EPS $0,29 / DT $771,6M (thay Tapeboard $0,30/$779,3M; Nexqual ghi $0,20). ⚠️ Giờ báo cáo mâu thuẫn: Nasdaq API ghi BMO, TipRanks xếp P.M. (sau đóng cửa), Nexqual ghi \"time not announced\"; premarket −0,4% phẳng, chưa ra số tính tới 05:37 PT — Cú Đêm bắt tiếp.] [13:16 PT 08/12 (làn nhanh 13:12): chưa ra số trên wire (dự kiến ~16:05 ET) — AH phẳng +0,27% (Finnhub 16:03 ET); lượt 13:37 bắt tiếp.]"
-  },
-  {
-   "ticker": "CASY",
-   "name": "Casey's General Stores, Inc.",
-   "date": "2026-12-08",
-   "when": "T3 08/12 AMC",
-   "status": "PENDING",
-   "eps_est": 5.77,
-   "rev_est": "$5.59B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $5,77; DT $5,59 tỷ). Điểm nhìn: cửa hàng tiện lợi + xăng dầu Q2 FY27 — biên nhiên liệu + doanh số thực phẩm chế biến; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:16 PT 08/12 (làn nhanh 13:12): chưa ra số trên wire — AH phẳng 0,00% (Finnhub 16:01 ET); lượt 13:37 bắt tiếp.]"
-  },
-  {
-   "ticker": "LULU",
-   "name": "lululemon athletica inc.",
-   "date": "2026-12-08",
-   "when": "T3 08/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.01,
-   "rev_est": "$2.31B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $1,01; DT $2,31 tỷ). Điểm nhìn: thời trang thể thao Q3 — doanh số Bắc Mỹ vs quốc tế + tồn kho, cổ phiếu -43% trong 1 năm; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:16 PT 08/12 (làn nhanh 13:12): chưa có bản tin chính thức trên wire — Stocknear 13:10 PT báo DT ~$2,34 tỷ vượt ~$33M nhưng số EPS ghi '12,39' lẫn lộn với EPS TTM, không xác minh được → GIỮ PENDING, lượt 13:37 điền sau khi có bản tin gốc. AH phẳng −0,06% (Finnhub 16:03 ET).]"
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,30; DT $779,3 triệu). Điểm nhìn: bán lẻ game + đồ sưu tầm — doanh số phần cứng/phần mềm + tiền mặt & khoản đầu tư; mã meme, biến động mạnh quanh số. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API + MarketBeat (cập nhật 05/12) ghi 12/8 BMO, Finnhub/substack ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): GameStop CHÍNH THỨC dời sang T3 08/12 — Business Wire 04/12 'will report third quarter fiscal 2026 results on Tuesday, December 8, 2026'; MarketBeat/Finnhub cũng ghi 12/8. Đã dời entry sang 08/12.] [13:40 PT 07/12 (làn 13:37): ⚠️ đối chiếu kỳ vọng — Nexqual/MacroFinance 07/12 ghi EPS $0,20 / DT ~$811M, thấp hơn số Tapeboard 04/12 ($0,30/$779,3M); đối chiếu lại khi điền số thật.] [05:37 PT 08/12 (làn chốt 05:37): cập nhật kỳ vọng theo TipRanks/MarketBeat/TradingView 08/12: EPS $0,29 / DT $771,6M (thay Tapeboard $0,30/$779,3M; Nexqual ghi $0,20). ⚠️ Giờ báo cáo mâu thuẫn: Nasdaq API ghi BMO, TipRanks xếp P.M. (sau đóng cửa), Nexqual ghi \"time not announced\"; premarket −0,4% phẳng, chưa ra số tính tới 05:37 PT — Cú Đêm bắt tiếp.] [13:16 PT 08/12 (làn nhanh 13:12): chưa ra số trên wire (dự kiến ~16:05 ET) — AH phẳng +0,27% (Finnhub 16:03 ET); lượt 13:37 bắt tiếp.] [13:37 PT 08/12 (làn 13:37): chưa ra số trên wire (dự kiến ~16:05 ET, call 17:00 ET) — MarketBeat vẫn N/A; AH +0,55% $25,55 (Finnhub 16:24 ET). Cú Đêm bắt tiếp.]"
   },
   {
    "ticker": "DBI",
@@ -124,6 +102,42 @@
    "essence": "EPS điều chỉnh $0,08 đúng kỳ vọng, DT $328,6M (+17%) nhích trên FactSet; SaaS ARR +37% lên $916M, ARR từ AI vượt $120M (vượt mục tiêu cả năm $100M); nâng hướng dẫn lợi nhuận FY27."
   },
   {
+   "ticker": "CASY",
+   "name": "Casey's General Stores, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "DONE",
+   "eps_est": 5.77,
+   "rev_est": "$5.59B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $5,77; DT $5,59 tỷ). Điểm nhìn: cửa hàng tiện lợi + xăng dầu Q2 FY27 — biên nhiên liệu + doanh số thực phẩm chế biến; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:16 PT 08/12 (làn nhanh 13:12): chưa ra số trên wire — AH phẳng 0,00% (Finnhub 16:01 ET); lượt 13:37 bắt tiếp.] [13:37 PT 08/12 (làn 13:37): ✅ ĐÃ RA SỐ (FundSpec 08/12 — nguồn duy nhất lúc này, DT làm tròn $5,9 tỷ) — EPS $5,95 vượt ~$5,74, DT ~$5,9 tỷ vượt ~$5,5 tỷ; AH -2,01% $706 (Finnhub 16:21 ET). ⚠️ Cần đối chiếu số DT chính xác + guidance FY27 từ bản tin gốc/call sáng mai. ⚪ Chưa có vùng duyệt → không 💎.]",
+   "eps_act": 5.95,
+   "rev_act": "$5.9B",
+   "verdict": "BEAT",
+   "guidance": "Chưa xác minh được — công ty dự kiến cập nhật hướng dẫn FY27 trong call sáng mai 9/12 08:30 ET; bản tin gốc chưa lên wire lúc 13:37 PT.",
+   "reaction_pct": "-2.01% AH (thanh khoản mỏng)",
+   "price_after": 706.0,
+   "essence": "EPS $5,95 vượt kỳ vọng ~$5,74–5,77, DT ~$5,9 tỷ vượt ~$5,59 tỷ; cổ phiếu vẫn -2,0% AH — thị trường chờ cập nhật hướng dẫn FY27 trong call sáng mai."
+  },
+  {
+   "ticker": "LULU",
+   "name": "lululemon athletica inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "DONE",
+   "eps_est": 1.01,
+   "rev_est": "$2.31B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $1,01; DT $2,31 tỷ). Điểm nhìn: thời trang thể thao Q3 — doanh số Bắc Mỹ vs quốc tế + tồn kho, cổ phiếu -43% trong 1 năm; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:16 PT 08/12 (làn nhanh 13:12): chưa có bản tin chính thức trên wire — Stocknear 13:10 PT báo DT ~$2,34 tỷ vượt ~$33M nhưng số EPS ghi '12,39' lẫn lộn với EPS TTM, không xác minh được → GIỮ PENDING, lượt 13:37 điền sau khi có bản tin gốc. AH phẳng −0,06% (Finnhub 16:03 ET).] [13:37 PT 08/12 (làn 13:37): ✅ ĐÃ RA SỐ (Reuters/MarketBeat/10-Q 08/12) — EPS $1,74 vượt $1,01 (+$0,73), DT $2,34 tỷ vượt $2,31 tỷ; AH -5,84% $90,51 (Finnhub 16:24 ET). ⚪ Chưa có vùng duyệt → không 💎; BEAT số nhưng CẮT guidance (ĐK2 rớt).]",
+   "eps_act": 1.74,
+   "rev_act": "$2.34B",
+   "verdict": "BEAT",
+   "guidance": "CẮT: FY26 DT hạ còn $10,26–10,36 tỷ (từ $10,35–10,50 tỷ); Q4 EPS guide $3,26–3,48 (non-GAAP, dưới kỳ vọng $4,13), DT Q4 $3,03–3,13 tỷ (dưới $3,3 tỷ); thoái khỏi mảng giày dép H1/2027, chi phí ~$30–35M; tăng mua lại thêm $1 tỷ.",
+   "reaction_pct": "-5.84% AH (thanh khoản mỏng)",
+   "price_after": 90.51,
+   "essence": "EPS $1,74 vượt xa $1,01 (gồm $0,56 hoàn thuế quan IEEPA), DT $2,34 tỷ vượt nhẹ $2,31 tỷ — nhưng cắt guidance cả năm + Q4, doanh số cùng cửa hàng -13% (Bắc Mỹ -19%), thoái mảng giày dép; cổ phiếu -5,8% AH."
+  },
+  {
    "ticker": "SNPS",
    "name": "Synopsys, Inc.",
    "date": "2026-12-08",
@@ -158,6 +172,50 @@
    "reaction_pct": "+0.34% AH (thanh khoản mỏng)",
    "price_after": 105.0,
    "essence": "EPS non-GAAP $0,89 vượt xa $0,42, DT kỷ lục $549,5M vượt ~$509,8M; backlog kỷ lục $2,0 tỷ (+80% YoY), đơn hàng $1,2 tỷ, book-to-bill 2,2; nâng guidance FY27 toàn diện."
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 AMC",
+   "status": "PENDING",
+   "eps_est": 3.83,
+   "rev_est": "$34.89B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (TradingView/AlphaStreet/TipRanks/Zacks 08/12: EPS $3,83; DT $34,89 tỷ). Điểm nhìn: Q4 FY26 — DT AI chip $21,7 tỷ (kỳ vọng +236% YoY) + hướng dẫn FY27; công ty tự guide DT ~$34,8 tỷ, biên gộp ~73%. 🟢 CÓ VÙNG Sổ 1 $290–305 / Chốt $320→$350 / Cắt đóng <$280 (vùng chờ có điều kiện — giữ đóng ≥$290 + lấy lại $311,50). ⚠️ Cùng ngày FOMC quyết định 11:00 PT + hạn nộp 10-Q của NVDA — tâm điểm AI cả phiên."
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 AMC",
+   "status": "PENDING",
+   "eps_est": 6.33,
+   "rev_est": "$6.83B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TipRanks/Zacks 08/12: EPS $6,33; DT $6,83 tỷ; công ty guide EPS $6,30–6,35, DT $6,80–6,85 tỷ). Điểm nhìn: Q4 FY26 — tăng trưởng ARR/RPO + tiền thu AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CHWY",
+   "name": "Chewy, Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.19,
+   "rev_est": "$3.34B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TradingView/Finviz 08/12: EPS GAAP $0,19; DT $3,34 tỷ). ⚠️ Zacks/Earnings Whispers ghi non-GAAP $0,38 — đối chiếu khi điền số thật. Điểm nhìn: Q3 — doanh số + biên; công ty guide DT $3,323–3,358 tỷ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CPB",
+   "name": "The Campbell's Company",
+   "date": "2026-12-09",
+   "when": "T4 09/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.44,
+   "rev_est": "$2.57B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (Zacks 08/12: EPS $0,44; DT ~$2,57 tỷ; TradingView/Finviz ghi $0,42/$2,56 tỷ). Điểm nhìn: Q1 FY27 — quý đáy theo guidance (EPS -43% YoY), biên gộp + giá bán/snack; FY27 guide EPS $1,65–1,80. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
   },
   {
    "ticker": "PLAY",
