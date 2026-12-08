@@ -439,6 +439,17 @@ def main():
     except Exception as e:
         issues.append(f"check mục rỗng lỗi: {e}")
 
+    # 2c3. MỤC AI 36 BỊ XÓA (08/12 ~05:43 PT — commit tinhhoa update xóa cả
+    # mục NGHIÊN CỨU sec-ai36 trong khi nút 🧠 AI 36 trên topnav vẫn còn,
+    # thành nút chết; đã khôi phục từ commit cha cùng ngày). Mất hẳn mục
+    # là NGUY HIỂM vì writer khác sẽ không tự dựng lại.
+    try:
+        if 'id="sec-ai36"' not in h:
+            issues.append("mất hẳn mục AI 36 (sec-ai36) — NGUY HIỂM, "
+                          "cần khôi phục từ bản tốt gần nhất")
+    except Exception as e:
+        issues.append(f"check ai36 lỗi: {e}")
+
     # 2d. CRYPTO 2 poller đánh nhau + % sai nguồn (Tom bắt lỗi 2/11 ~20:21;
     # fix ~20:35: prices.json là chủ DUY NHẤT — cg từ CoinGecko phía server,
     # % 24h thật; poller CoinGecko trong trang chỉ là dự phòng khi
