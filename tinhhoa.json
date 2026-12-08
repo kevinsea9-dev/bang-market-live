@@ -16,7 +16,9 @@
    "guidance": "Q4 DT dự kiến RMB2,14–2,24 tỷ, giảm 13,0–16,9% YoY — thấp hơn consensus RMB2,46 tỷ, hướng dẫn yếu.",
    "reaction_pct": "-3.8% AH (thanh khoản mỏng)",
    "price_after": 3.78,
-   "essence": "EPS vượt nhờ cắt chi phí nhưng DT hụt và Q4 hướng dẫn giảm sâu hơn; điểm sáng duy nhất là DT nước ngoài +38,7% lên $110,6M (31% tổng DT), Momo trả phí 3,7 triệu."
+   "essence": "EPS vượt nhờ cắt chi phí nhưng DT hụt và Q4 hướng dẫn giảm sâu hơn; điểm sáng duy nhất là DT nước ngoài +38,7% lên $110,6M (31% tổng DT), Momo trả phí 3,7 triệu.",
+   "audio": "earnings-momo-2026-12-07.mp3",
+   "audio_en": "earnings-momo-2026-12-07-en.mp3"
   },
   {
    "ticker": "TOL",
@@ -34,7 +36,9 @@
    "guidance": "FY27: giao 8.500–9.500 căn (GIẢM mạnh vs 10.484 căn FY26 và ~10.000 kỳ vọng), biên gộp điều chỉnh 25,0%; Q1 giao 1.600–1.700 căn.",
    "reaction_pct": "-9.2% AH (thanh khoản mỏng)",
    "price_after": 131.36,
-   "essence": "EPS $4,11 hụt xa kỳ vọng ~$4,89 (MISS), doanh thu nhà bán $3,55 tỷ ngang kỳ vọng; nhu cầu chậm rõ khi lãi vay tăng nhanh, tồn kho đơn $4,81 tỷ (từ $5,49 tỷ), hợp đồng ký mới $2,11 tỷ (từ $2,53 tỷ)."
+   "essence": "EPS $4,11 hụt xa kỳ vọng ~$4,89 (MISS), doanh thu nhà bán $3,55 tỷ ngang kỳ vọng; nhu cầu chậm rõ khi lãi vay tăng nhanh, tồn kho đơn $4,81 tỷ (từ $5,49 tỷ), hợp đồng ký mới $2,11 tỷ (từ $2,53 tỷ).",
+   "audio": "earnings-tol-2026-12-07.mp3",
+   "audio_en": "earnings-tol-2026-12-07-en.mp3"
   },
   {
    "ticker": "GME",
@@ -173,15 +177,17 @@
    "guidance": "Q4 thận trọng: DT giảm low-single-digit YoY, EPS điều chỉnh -$0,05→+$0,06; cả năm EPS điều chỉnh $1,40–$1,50.",
    "reaction_pct": "-5.7%",
    "price_after": 9.13,
-   "essence": "EPS + DT đều hụt kỳ vọng; Famous Footwear -3,3% kéo xuống, Brand Portfolio +3,0% và biên cải thiện không đủ đỡ; Q4 hướng dẫn yếu."
+   "essence": "EPS + DT đều hụt kỳ vọng; Famous Footwear -3,3% kéo xuống, Brand Portfolio +3,0% và biên cải thiện không đủ đỡ; Q4 hướng dẫn yếu.",
+   "audio": "earnings-cal-2026-12-03.mp3",
+   "audio_en": "earnings-cal-2026-12-03-en.mp3"
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-12-04.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 — 4 mã, ~8 phút"
+  "file": "playlist-earnings-2026-12-07.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-07 — 3 mã, ~7 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-12-04-en.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-04 (EN) — 4 mã, ~9 phút"
+  "file": "playlist-earnings-2026-12-07-en.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-07 (EN) — 3 mã, ~7 phút"
  }
 }
