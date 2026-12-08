@@ -1796,22 +1796,28 @@ def prune_old_alerts(h):
 
     h = re.sub(r'(<div class="sec"[^>]*>\s*<h2>🌙 CÚ ĐÊM.*?</h2>)(.*?)(?=<div class="sec"|<div class="footer")',
                trim_cudem, h, flags=re.S)
-    if _ai_seg:
-        h = h.replace('@@SEC-AI36-KEEP@@', _ai_seg, 1)
-    if _bm_seg:
-        h = h.replace('@@SEC-BOOM-KEEP@@', _bm_seg, 1)
-    if _dv_seg:
-        h = h.replace('@@SEC-DIVIDEND-KEEP@@', _dv_seg, 1)
-    if _gv_seg:
-        h = h.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
-    if _rd_seg:
-        h = h.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
-    if _wh_seg:
-        h = h.replace('@@WHALE-AUTO-KEEP@@', _wh_seg, 1)
-    if _srk_seg:
-        h = h.replace('@@SHARKRANK-AUTO-KEEP@@', _srk_seg, 1)
+    # VÁ 08/12 ~09:00 PT (GỐC RỄ vụ mất mục AI 36 tái diễn — cùng lỗi
+    # như board_healthcheck.py: tách ai36 TRƯỚC, boom SAU thì đoạn boom
+    # nuốt placeholder @@SEC-AI36-KEEP@@; gắn ai36 TRƯỚC thì replace
+    # trượt vì placeholder còn giấu trong _bm_seg. Prune này được cứu
+    # bởi self-heal cuối hàm, nhưng các lượt khác dùng cùng pattern
+    # thì không. GẮN LẠI NGƯỢC THỨ TỰ TÁCH: đoạn tách sau gắn trước.)
     if _club_seg:
         h = h.replace('@@CLUB-AUTO-KEEP@@', _club_seg, 1)
+    if _srk_seg:
+        h = h.replace('@@SHARKRANK-AUTO-KEEP@@', _srk_seg, 1)
+    if _wh_seg:
+        h = h.replace('@@WHALE-AUTO-KEEP@@', _wh_seg, 1)
+    if _rd_seg:
+        h = h.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
+    if _gv_seg:
+        h = h.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
+    if _dv_seg:
+        h = h.replace('@@SEC-DIVIDEND-KEEP@@', _dv_seg, 1)
+    if _bm_seg:
+        h = h.replace('@@SEC-BOOM-KEEP@@', _bm_seg, 1)
+    if _ai_seg:
+        h = h.replace('@@SEC-AI36-KEEP@@', _ai_seg, 1)
     # VÁ 08/12 ~08:35 PT (mục sec-ai36 bị commit tinhhoa update 05:43 PT
     # xóa cả mục; khôi phục tay bị lượt full đọc bản cũ ghi đè lại 2 lần;
     # gắn giữa hàm KHÔNG bền vì placeholder @@SEC-AI36-KEEP@@ bị một lượt

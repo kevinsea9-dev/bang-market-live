@@ -674,16 +674,26 @@ def main():
         h = h[:_rd_s] + '@@SEC-RADAR-KEEP@@' + h[_rd_e:]
     h2 = re.sub(r'<div class="alert[^"]*">(.*?</span>)</div>', old_alert, h, flags=re.S)
     n_old = h.count('<div class="alert') - h2.count('<div class="alert')
-    if _ai_seg:
-        h2 = h2.replace('@@SEC-AI36-KEEP@@', _ai_seg, 1)
-    if _bm_seg:
-        h2 = h2.replace('@@SEC-BOOM-KEEP@@', _bm_seg, 1)
-    if _dv_seg:
-        h2 = h2.replace('@@SEC-DIVIDEND-KEEP@@', _dv_seg, 1)
-    if _gv_seg:
-        h2 = h2.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
+    # VÁ 08/12 ~09:00 PT (GỐC RỄ vụ mất mục AI 36 tái diễn trong ngày —
+    # healthcheck 08:57 tự ăn mất mục vừa khôi phục 08:55): thứ tự tách/gắn
+    # NGƯỢC nhau là sai — tách ai36 TRƯỚC rồi tách boom SAU thì đoạn boom
+    # nuốt luôn placeholder @@SEC-AI36-KEEP@@ (ranh giới tìm '<div
+    # class="sec" id=' kế tiếp mà ai36 đã thành placeholder nên không thấy);
+    # gắn lại ai36 TRƯỚC thì placeholder còn giấu trong biến _bm_seg nên
+    # replace trượt, mục mất hẳn, chỉ còn placeholder trơ trên bảng.
+    # GẮN LẠI NGƯỢC THỨ TỰ TÁCH (đoạn tách sau gắn trước): đoạn nào nuốt
+    # placeholder của đoạn khác được gắn trước để lộ placeholder ra, rồi
+    # đoạn bị nuốt mới gắn được. Không bao giờ gắn ai36 trước boom nữa.
     if _rd_seg:
         h2 = h2.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
+    if _gv_seg:
+        h2 = h2.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
+    if _dv_seg:
+        h2 = h2.replace('@@SEC-DIVIDEND-KEEP@@', _dv_seg, 1)
+    if _bm_seg:
+        h2 = h2.replace('@@SEC-BOOM-KEEP@@', _bm_seg, 1)
+    if _ai_seg:
+        h2 = h2.replace('@@SEC-AI36-KEEP@@', _ai_seg, 1)
     if n_old:
         issues.append(f"alert cũ x{n_old}")
         fixed.append(f"xóa {n_old} alert cũ")
