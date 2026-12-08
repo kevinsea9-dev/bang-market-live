@@ -1547,6 +1547,7 @@ def prune_old_alerts(h):
         _ai_seg = h[_ai_s:_ai_e]
         h = h[:_ai_s] + '@@SEC-AI36-KEEP@@' + h[_ai_e:]
 
+
     # VÁ 11/11 ~09:57 PT (mục 💥 SẮP BÙNG NỔ — Tom lệnh 09:54 PT: pick nhanh
     # mã + xe x2 có khả năng bùng nổ, lên web): sec-boom là mục PICK theo
     # CATALYST — ngày trong khối là ngày sự kiện TƯƠNG LAI (earnings/PDUFA),
@@ -1811,6 +1812,25 @@ def prune_old_alerts(h):
         h = h.replace('@@SHARKRANK-AUTO-KEEP@@', _srk_seg, 1)
     if _club_seg:
         h = h.replace('@@CLUB-AUTO-KEEP@@', _club_seg, 1)
+    # VÁ 08/12 ~08:35 PT (mục sec-ai36 bị commit tinhhoa update 05:43 PT
+    # xóa cả mục; khôi phục tay bị lượt full đọc bản cũ ghi đè lại 2 lần;
+    # gắn giữa hàm KHÔNG bền vì placeholder @@SEC-AI36-KEEP@@ bị một lượt
+    # quét sau đó xóa mất): TỰ CHỮA CUỐI HÀM — thiếu mục thì chèn template
+    # trước sec-news. Fail-soft: thiếu template/neo thì bỏ qua, healthcheck
+    # vẫn gắn cờ NGUY HIỂM.
+    if '@@SEC-AI36-KEEP@@' in h:
+        # placeholder sót từ lượt prune trước (mục bị xóa nhưng marker còn)
+        h = h.replace('@@SEC-AI36-KEEP@@', '')
+    if 'id="sec-ai36"' not in h:
+        try:
+            _tpl = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                'sec_ai36_template.html')
+            _ai_seg0 = open(_tpl, encoding='utf-8').read()
+            _nw = h.find('<div class="sec" id="sec-news">')
+            if _ai_seg0.strip() and _nw != -1:
+                h = h[:_nw] + _ai_seg0 + '\n' + h[_nw:]
+        except Exception:
+            pass
     return h, removed[0]
 
 
