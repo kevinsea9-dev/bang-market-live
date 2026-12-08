@@ -9,18 +9,7 @@
    "eps_est": 0.29,
    "rev_est": "$771.6M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,30; DT $779,3 triệu). Điểm nhìn: bán lẻ game + đồ sưu tầm — doanh số phần cứng/phần mềm + tiền mặt & khoản đầu tư; mã meme, biến động mạnh quanh số. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API + MarketBeat (cập nhật 05/12) ghi 12/8 BMO, Finnhub/substack ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): GameStop CHÍNH THỨC dời sang T3 08/12 — Business Wire 04/12 'will report third quarter fiscal 2026 results on Tuesday, December 8, 2026'; MarketBeat/Finnhub cũng ghi 12/8. Đã dời entry sang 08/12.] [13:40 PT 07/12 (làn 13:37): ⚠️ đối chiếu kỳ vọng — Nexqual/MacroFinance 07/12 ghi EPS $0,20 / DT ~$811M, thấp hơn số Tapeboard 04/12 ($0,30/$779,3M); đối chiếu lại khi điền số thật.] [05:37 PT 08/12 (làn chốt 05:37): cập nhật kỳ vọng theo TipRanks/MarketBeat/TradingView 08/12: EPS $0,29 / DT $771,6M (thay Tapeboard $0,30/$779,3M; Nexqual ghi $0,20). ⚠️ Giờ báo cáo mâu thuẫn: Nasdaq API ghi BMO, TipRanks xếp P.M. (sau đóng cửa), Nexqual ghi \"time not announced\"; premarket −0,4% phẳng, chưa ra số tính tới 05:37 PT — Cú Đêm bắt tiếp.]"
-  },
-  {
-   "ticker": "SNPS",
-   "name": "Synopsys, Inc.",
-   "date": "2026-12-08",
-   "when": "T3 08/12 AMC",
-   "status": "PENDING",
-   "eps_est": 4.12,
-   "rev_est": "$2.56B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $4,12; DT $2,56 tỷ). Điểm nhìn: phần mềm thiết kế chip EDA — DT + guidance FY27 sau thương vụ Ansys; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS $0,30; DT $779,3 triệu). Điểm nhìn: bán lẻ game + đồ sưu tầm — doanh số phần cứng/phần mềm + tiền mặt & khoản đầu tư; mã meme, biến động mạnh quanh số. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. ⚠️ Lịch mâu thuẫn: Nasdaq API + MarketBeat (cập nhật 05/12) ghi 12/8 BMO, Finnhub/substack ghi 12/7 — giữ PENDING 07/12, nếu sáng 08/12 chưa ra số thì dời entry sang 08/12. [13:14 PT 07/12 (làn nhanh 13:12): GameStop CHÍNH THỨC dời sang T3 08/12 — Business Wire 04/12 'will report third quarter fiscal 2026 results on Tuesday, December 8, 2026'; MarketBeat/Finnhub cũng ghi 12/8. Đã dời entry sang 08/12.] [13:40 PT 07/12 (làn 13:37): ⚠️ đối chiếu kỳ vọng — Nexqual/MacroFinance 07/12 ghi EPS $0,20 / DT ~$811M, thấp hơn số Tapeboard 04/12 ($0,30/$779,3M); đối chiếu lại khi điền số thật.] [05:37 PT 08/12 (làn chốt 05:37): cập nhật kỳ vọng theo TipRanks/MarketBeat/TradingView 08/12: EPS $0,29 / DT $771,6M (thay Tapeboard $0,30/$779,3M; Nexqual ghi $0,20). ⚠️ Giờ báo cáo mâu thuẫn: Nasdaq API ghi BMO, TipRanks xếp P.M. (sau đóng cửa), Nexqual ghi \"time not announced\"; premarket −0,4% phẳng, chưa ra số tính tới 05:37 PT — Cú Đêm bắt tiếp.] [13:16 PT 08/12 (làn nhanh 13:12): chưa ra số trên wire (dự kiến ~16:05 ET) — AH phẳng +0,27% (Finnhub 16:03 ET); lượt 13:37 bắt tiếp.]"
   },
   {
    "ticker": "CASY",
@@ -31,7 +20,7 @@
    "eps_est": 5.77,
    "rev_est": "$5.59B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $5,77; DT $5,59 tỷ). Điểm nhìn: cửa hàng tiện lợi + xăng dầu Q2 FY27 — biên nhiên liệu + doanh số thực phẩm chế biến; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $5,77; DT $5,59 tỷ). Điểm nhìn: cửa hàng tiện lợi + xăng dầu Q2 FY27 — biên nhiên liệu + doanh số thực phẩm chế biến; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:16 PT 08/12 (làn nhanh 13:12): chưa ra số trên wire — AH phẳng 0,00% (Finnhub 16:01 ET); lượt 13:37 bắt tiếp.]"
   },
   {
    "ticker": "LULU",
@@ -42,18 +31,7 @@
    "eps_est": 1.01,
    "rev_est": "$2.31B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $1,01; DT $2,31 tỷ). Điểm nhìn: thời trang thể thao Q3 — doanh số Bắc Mỹ vs quốc tế + tồn kho, cổ phiếu -43% trong 1 năm; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
-   "ticker": "AVAV",
-   "name": "AeroVironment, Inc.",
-   "date": "2026-12-08",
-   "when": "T3 08/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.42,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (Nexqual 07/12: EPS $0,42; DT chưa xác minh được → để null, không bịa số). Điểm nhìn: drone quốc phòng Q2 FY27 — backlog + hợp đồng quốc phòng; 🟢 CÓ VÙNG DUYỆT Sổ 3: Vào $100–108 / Chốt $115→$124 / Cắt đóng <$94 (vẽ lại 4/12, zone note đã ghi earnings 8/12 AMC)."
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $1,01; DT $2,31 tỷ). Điểm nhìn: thời trang thể thao Q3 — doanh số Bắc Mỹ vs quốc tế + tồn kho, cổ phiếu -43% trong 1 năm; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:16 PT 08/12 (làn nhanh 13:12): chưa có bản tin chính thức trên wire — Stocknear 13:10 PT báo DT ~$2,34 tỷ vượt ~$33M nhưng số EPS ghi '12,39' lẫn lộn với EPS TTM, không xác minh được → GIỮ PENDING, lượt 13:37 điền sau khi có bản tin gốc. AH phẳng −0,06% (Finnhub 16:03 ET).]"
   },
   {
    "ticker": "DBI",
@@ -144,6 +122,42 @@
    "reaction_pct": "+7.5% premarket (thanh khoản mỏng)",
    "price_after": 25.33,
    "essence": "EPS điều chỉnh $0,08 đúng kỳ vọng, DT $328,6M (+17%) nhích trên FactSet; SaaS ARR +37% lên $916M, ARR từ AI vượt $120M (vượt mục tiêu cả năm $100M); nâng hướng dẫn lợi nhuận FY27."
+  },
+  {
+   "ticker": "SNPS",
+   "name": "Synopsys, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "DONE",
+   "eps_est": 4.12,
+   "rev_est": "$2.56B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (TheStreet Pro/MarketBeat/Newsquawk 07/12: EPS $4,12; DT $2,56 tỷ). Điểm nhìn: phần mềm thiết kế chip EDA — DT + guidance FY27 sau thương vụ Ansys; ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:16 PT 08/12 (làn nhanh 13:12): ✅ ĐÃ RA SỐ (PR Newswire 08/12) — EPS non-GAAP $4,42 vượt $4,12, DT $2,612 tỷ vượt $2,56 tỷ; GAAP EPS $0,84; backlog kỷ lục ~$14 tỷ. AH $420,50 (+0,16% vs đóng $419,81, 16:03 ET, Finnhub). ⚪ Chưa có vùng duyệt → không 💎.]",
+   "eps_act": 4.42,
+   "rev_act": "$2.612B",
+   "verdict": "BEAT",
+   "guidance": "Q1 FY27: DT $2,825–2,875M, EPS non-GAAP $5,24–5,30; FY27: DT $11,10–11,20 tỷ, EPS non-GAAP $19,04–19,12 — giữ nguyên hướng dẫn Investor Day.",
+   "reaction_pct": "+0.16% AH (thanh khoản mỏng)",
+   "price_after": 420.5,
+   "essence": "EPS non-GAAP $4,42 vượt $4,12 (+7%), DT kỷ lục $2,612 tỷ vượt $2,56 tỷ; backlog kỷ lục ~$14 tỷ (+$3 tỷ QoQ), Ansys đóng góp $3,03 tỷ cả năm FY26; hướng dẫn FY27 giữ nguyên."
+  },
+  {
+   "ticker": "AVAV",
+   "name": "AeroVironment, Inc.",
+   "date": "2026-12-08",
+   "when": "T3 08/12 AMC",
+   "status": "DONE",
+   "eps_est": 0.42,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 07/12 (Nexqual 07/12: EPS $0,42; DT chưa xác minh được → để null, không bịa số). Điểm nhìn: drone quốc phòng Q2 FY27 — backlog + hợp đồng quốc phòng; 🟢 CÓ VÙNG DUYỆT Sổ 3: Vào $100–108 / Chốt $115→$124 / Cắt đóng <$94 (vẽ lại 4/12, zone note đã ghi earnings 8/12 AMC). [13:16 PT 08/12 (làn nhanh 13:12): ✅ ĐÃ RA SỐ (bản tin chính thức avinc.com 08/12) — EPS non-GAAP $0,89 vượt $0,42, DT $549,5M vượt ~$509,8M (GAAP EPS $0,25); backlog kỷ lục $2,0 tỷ (+80% YoY). AH $105,00 (+0,34% vs đóng $104,64, 16:02 ET, Finnhub). 💎 ỨNG VIÊN BÁU VẬT: BEAT cả EPS+DT, giá sau báo cáo $105,00 LỌT VÙNG Sổ 3 $100–108; guidance NÂNG — lọc đủ 4 điều kiện ở lượt 13:37.]",
+   "eps_act": 0.89,
+   "rev_act": "$549.5M",
+   "verdict": "BEAT",
+   "guidance": "NÂNG FY27: DT $2,175–2,275 tỷ (từ $2,125–2,225 tỷ), EPS non-GAAP $3,50–3,82 (từ $3,02–3,34), EBITDA điều chỉnh $315–335M, lợi nhuận ròng $38–54M.",
+   "reaction_pct": "+0.34% AH (thanh khoản mỏng)",
+   "price_after": 105.0,
+   "essence": "EPS non-GAAP $0,89 vượt xa $0,42, DT kỷ lục $549,5M vượt ~$509,8M; backlog kỷ lục $2,0 tỷ (+80% YoY), đơn hàng $1,2 tỷ, book-to-bill 2,2; nâng guidance FY27 toàn diện."
   },
   {
    "ticker": "PLAY",
