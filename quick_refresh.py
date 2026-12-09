@@ -4196,11 +4196,15 @@ def _fmt_vol(v):
     return f"{v:.0f}"
 
 
-def _vol_line_html(t, vd):
+def _vol_line_html(t, vd, gold=False):
     """Dòng volume hiện đại 1 mã — CÙNG khuôn câu chữ Báu Vật/Club +
     THANH VOLUME TRỰC QUAN (Tom duyệt 09/12 ~10:39): mức đầy =
     pace/2,5× (đầy thanh ở 2,5×), PHÁT SÁNG XANH khi pace ≥1,5×,
-    xám khi yên ắng; số pace dạng chữ nhỏ cạnh thanh."""
+    xám khi yên ắng; số pace dạng chữ nhỏ cạnh thanh.
+    gold=True (Đòn Bẩy + Cổ Tức — Tom duyệt 09/12 ~11:51-11:54
+    "bản hay hơn · theo phong cách hiện đại"): thanh PHÁT SÁNG
+    VÀNG #f5c518 khi pace ≥1,5× (đúng chuẩn Club 23/24/Báu Vật),
+    chữ cạnh thanh dạng "X,XX lần TB20"."""
     d = vd.get(t) if vd else None
     if not d:
         return ""
@@ -4208,13 +4212,41 @@ def _vol_line_html(t, vd):
     ps = f"{pace:.1f}".replace(".", ",")
     w = min(max(pace / 2.5, 0.0), 1.0) * 100
     hot = " hot" if pace >= 1.5 else ""
+    gld = " gld" if gold else ""
+    if gold:
+        btxt = f'{pace:.2f} lần TB20'.replace(".", ",")
+    else:
+        btxt = f'pace {ps}× TB20'
     return (f'<div class="gemvol">💰 Dòng tiền: pace hôm nay {ps}× '
             f'TB20 ({_fmt_vol(today)} cp vs TB20 {_fmt_vol(avg)} cp)'
             f'</div>'
             f'<div class="gemvolbar"><div class="gemvolbar-track">'
-            f'<div class="gemvolbar-fill{hot}" style="width:{w:.0f}%">'
-            f'</div></div><span class="gemvolbar-txt">pace {ps}× '
-            f'TB20</span></div>')
+            f'<div class="gemvolbar-fill{hot}{gld}" '
+            f'style="width:{w:.0f}%">'
+            f'</div></div><span class="gemvolbar-txt">{btxt}'
+            f'</span></div>')
+
+
+def _vbar_inline_html(t, vd, veh=False):
+    """THANH VOLUME INLINE hiện đại (Tom duyệt 09/12 ~11:51-11:54):
+    thanh ngang NHỎ gắn cạnh tên mã (dải TOP Đòn Bẩy) hoặc cạnh tên
+    XE 2x trong dòng xe — dài theo pace (đầy ở 2,5× TB20), xám/tối
+    khi yên ắng, PHÁT SÁNG VÀNG #f5c518 khi pace ≥1,5× = tiền lớn
+    đang vào (nhìn màu là biết, khỏi đọc số). veh=True = bản nhỏ
+    cho xe. Không có dữ liệu volume -> '' (ẩn thanh, không bịa số).
+    """
+    d = vd.get(t) if vd else None
+    if not d:
+        return ""
+    pace = d[0]
+    w = min(max(pace / 2.5, 0.0), 1.0) * 100
+    hot = " hot" if pace >= 1.5 else ""
+    ps = f"{pace:.2f}".replace(".", ",")
+    cls = "vbar veh" if veh else "vbar"
+    return (f'<span class="{cls}"><span class="vbar-tr">'
+            f'<span class="vbar-fl{hot}" style="width:{w:.0f}%">'
+            f'</span></span><span class="vbar-tx">💰 {ps}× '
+            f'TB20</span></span>')
 
 
 # =====================================================================
@@ -6849,7 +6881,9 @@ def sync_dividend_live(h):
             # --- DÒNG VOLUME HIỆN ĐẠI (mọi khối có giá — kể cả mã
             # chưa có vùng duyệt): gỡ bản cũ, gắn bản tươi trước thẻ
             # đóng của alert (sau thanh vị trí giá nếu có).
-            _vline = _vol_line_html(t, _volmap)
+            # 09/12 ~11:54: gold=True — PHÁT SÁNG VÀNG ≥1,5× như
+            # Đòn Bẩy/Club/Báu Vật (bản "hay hơn" Tom duyệt).
+            _vline = _vol_line_html(t, _volmap, gold=True)
             if _vline:
                 for _vcls in ("gemvol", "gemvolbar"):
                     while True:
@@ -6917,7 +6951,7 @@ def sync_dividend_live(h):
                 print(f"  dividend live sync: {n_upd} khối cập nhật giá",
                       file=sys.stderr)
             h = h[:s] + seg2 + h[e:]
-        return h
+        return ensure_volmod_css(h)
     except Exception as e:
         print(f"  ! sync_dividend_live: {e}", file=sys.stderr)
         return h
@@ -7830,6 +7864,32 @@ def ensure_modern_css(h):
     if i != -1:
         return h[:i] + MODERN_CSS + h[i:]
     return MODERN_CSS + h
+
+
+VOLMOD_CSS = """<style id="volmod-css">
+/* VOLMOD 09/12 ~11:54 - thanh volume hiện đại Đòn Bẩy + Cổ Tức (Tom duyệt bản hay hơn): glow VÀNG #f5c518 khi pace >=1,5x TB20 như Club 23/24/Báu Vật; .vbar = thanh inline nhỏ cho dải TOP + dòng xe 2x */
+.gemvolbar-fill.gld.hot{background:#f5c518;box-shadow:0 0 10px 2px rgba(245,197,24,.85)}
+.vbar{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-left:7px}
+.vbar-tr{position:relative;display:inline-block;width:92px;height:8px;border-radius:4px;background:#1a2233;overflow:hidden;flex:0 0 auto}
+.vbar-fl{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:#64748b}
+.vbar-fl.hot{background:#f5c518;box-shadow:0 0 9px 2px rgba(245,197,24,.85)}
+.vbar-tx{font-size:12px;color:#c6cdf0;white-space:nowrap}
+.vbar.veh .vbar-tr{width:58px;height:7px}
+.vbar.veh .vbar-tx{font-size:11.5px}
+</style>"""
+
+
+def ensure_volmod_css(h):
+    """Chèn <style id="volmod-css"> 1 lần (idempotent) — CSS cho
+    thanh volume VÀNG của Đòn Bẩy + Cổ Tức. Style riêng (không sửa
+    MODERN_CSS vì khối style đó đã đóng dấu trong canon, ensure cũ
+    không ghi đè)."""
+    if 'id="volmod-css"' in h:
+        return h
+    i = h.find("</head>")
+    if i != -1:
+        return h[:i] + VOLMOD_CSS + h[i:]
+    return VOLMOD_CSS + h
 
 
 def _prev_close(px, pct):
@@ -9437,7 +9497,9 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px, badges=""):
         # cho mã gốc ngay dưới thanh vị trí; volume của từng xe gắn
         # dạng chữ vào dòng xe ở dưới (cache 10 phút — không fetch
         # lại mỗi khối).
-        _vl = _vol_line_html(u, _vd)
+        # 09/12 ~11:54: gold=True — thanh PHÁT SÁNG VÀNG khi pace
+        # ≥1,5× (bản "hay hơn" Tom duyệt, phong cách Club/Báu Vật).
+        _vl = _vol_line_html(u, _vd, gold=True)
         if _vl:
             lines.append(_vl)
     else:
@@ -9445,7 +9507,7 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px, badges=""):
                 else "")
         lines.append(f'<div class="zchip zchip-n">{u}{_bdg} · ⚪ '
                      f'CHƯA CÓ VÙNG · Giá {_lt_money(upx)}</div>')
-        _vl = _vol_line_html(u, _vd)
+        _vl = _vol_line_html(u, _vd, gold=True)
         if _vl:
             lines.append(_vl)
     gold = ('<span class="baseflash" '
@@ -9471,11 +9533,14 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px, badges=""):
                f'{v} {_lt_money(vpx)}</span></span>')
         head = (f"{gold} ↳ {vlabel}: {sky} "
                 f'<span data-pct="{v}">({fmt_pct_vn(vpct)})</span>')
-        # VOLUME của chính xe (dạng chữ gọn trong dòng xe).
-        _vvd = _vd.get(v) if _vd else None
-        if _vvd:
-            head += (f' · 💰 pace {_vvd[0]:.1f}× TB20 '
-                     f'({_fmt_vol(_vvd[1])} cp)'.replace(".", ","))
+        # VOLUME của chính xe: THANH INLINE RIÊNG của xe (Tom duyệt
+        # 09/12 ~11:51 — xe thanh khoản mỏng = nguy hiểm khi thoát):
+        # thanh nhỏ cạnh tên xe, glow VÀNG khi pace xe ≥1,5× TB20
+        # của chính xe; xe không lấy được volume -> không gắn gì
+        # (giữ nguyên tên xe như cũ).
+        _vb = _vbar_inline_html(v, _vd, veh=True)
+        if _vb:
+            head += " · " + _vb
         if v in LEV_24H:
             head += MOON24_BADGE
         warn = COMP_WARN.get(v)
@@ -9538,6 +9603,17 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px, badges=""):
         else:
             body = "⚪ Chưa có vùng duyệt — xe chạy theo đà"
         lines.append(f'<div class="levveh">{head} · {body}</div>')
+    # THANH VỊ TRÍ MÃ GỐC — CHỈ khi khối có vùng duyệt mà CHƯA xe
+    # nào mang thanh (mọi xe đều ngược/không dịch/thiếu giá lượt
+    # này): nâng nốt các khối còn thiếu thanh vị trí lên khuôn hiện
+    # đại (Tom 09/12 ~11:57 — toàn bộ mục Đòn Bẩy cùng 1 khuôn).
+    # Vẫn giữ luật 1 khối = 1 thanh: xe đã mang thanh thì không gắn
+    # thêm thanh mã gốc (tránh trùng như vụ ANT/SKHY 09:54). Vùng
+    # tạm treo (paused) giữ nguyên không vẽ thang.
+    if z and z.get("entry") and not paused and not _veh_bar_used[0]:
+        _ub2 = _pos_bar_html(z, upx, prev=_prev_close(upx, upct))
+        if _ub2:
+            lines.append(_ub2)
     # (3) ghi chú vai trò riêng (SOXL/DRAM là ETF, không phải cổ phiếu)
     role = LEV_SELF.get(u)
     if role:
@@ -9649,6 +9725,7 @@ def update_leverage_pairs(h, prices):
             if i > 0:
                 h = h[:i] + css + h[i:]
         h = _ensure_baseflash_css(h)
+        h = ensure_volmod_css(h)
         b = _sec_bounds(h, "sec-leverage")
         if not b:
             return h, 0
@@ -9711,7 +9788,13 @@ def update_leverage_pairs(h, prices):
         # ngoại lệ canh chung đã có từ trước.
         _mem = _source_membership(h)
         try:
-            _vd_all = _vol_data([u for u in groups if u in _mem])
+            # 09/12 ~11:54: nạp volume cho cả XE (dải TOP gắn thanh
+            # volume riêng từng xe — trước đây chỉ nạp mã gốc nên
+            # dải TOP không có dữ liệu xe để vẽ thanh).
+            _vd_all = _vol_data(
+                [u for u in groups if u in _mem]
+                + [v for u in groups if u in _mem
+                   for v in groups[u]])
         except Exception:
             _vd_all = {}
         order = {"IN": 0, "BELOW": 1, "ABOVE": 2, "PAUSED": 3,
@@ -9819,6 +9902,7 @@ def update_leverage_pairs(h, prices):
                 _vs = [f"{_name_chip_sky(_v)} {_lt_money(px[_v][0])} "
                        f"({fmt_pct_vn(px[_v][1])})"
                        + (MOON24_BADGE if _v in LEV_24H else "")
+                       + _vbar_inline_html(_v, _vd_all, veh=True)
                        for _v in _vehs if _v in px]
                 if _vs:
                     _seg.append(" · XE: " + " · ".join(_vs))
@@ -9829,6 +9913,21 @@ def update_leverage_pairs(h, prices):
                 # mở đầu chip tên mã vàng (lệnh Tom 01/12 13:44).
                 _seg.append(_zone_pills_z(_z, _upx,
                                           name_chip=_name_chip_gold(_u)))
+                # KHUÔN HIỆN ĐẠI ĐẦY ĐỦ cho dải TOP (Tom chỉ rõ
+                # 09/12 ~11:57 — dải TOP vẫn khuôn cũ): THANH VỊ TRÍ
+                # GIÁ (chấm màu trạng thái + chấm mờ đóng hôm qua +
+                # dòng khoảng cách, đúng _pos_bar_html của Club/Báu
+                # Vật) + THANH VOLUME PHÁT SÁNG VÀNG của mã gốc.
+                # Thanh volume của từng xe đã gắn ngay sau tên xe ở
+                # trên. Mã chưa có vùng -> _pos_bar_html '' (không
+                # bịa thang), vẫn còn thanh volume.
+                _pb = _pos_bar_html(_z, _upx,
+                                    prev=_prev_close(_upx, _upct))
+                if _pb:
+                    _seg.append(_pb)
+                _ub = _vbar_inline_html(_u, _vd_all)
+                if _ub:
+                    _seg.append(_ub)
                 return ('<div class="levhot-row">'
                         + "".join(_seg) + "</div>")
 

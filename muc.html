@@ -425,40 +425,53 @@ function loadMuc(){
 })();
 </script>
 <script>
-/* CLUB-MUC-REPAINT (6/12): script nam trong HTML inject bang innerHTML
-   khong chay duoc tren trang rieng, nen engine son gia Club chay tu day:
-   chi bat khi ?s=sec-club, cho #sec-club xuat hien sau loadMuc() roi fetch
-   club_prices.json moi 45s son lai gia/tick nhu trang chinh. */
+/* CLUB-MUC-REPAINT v2 (09/12): engine son gia Club cho TRANG RIENG —
+   DONG BO bang chinh (ban cu 6/12 chi doc feed dem nen trang rieng
+   ket kieu "GIA DEM" trong khi bang chinh da chuyen sang gia ngay):
+   fetch CA club_prices.json LAN prices.json moi 45s, gia CHINH cua
+   tung ma = nguon co TIMESTAMP moi hon (ngay/dem tu doi qua lai
+   khong can tai lai trang), dong phu la nguon con lai, dau muc co
+   dong trang thai nguon (.cn-srcstat) — logic y het CLUB_JS trong
+   club_night.py cua bang chinh. */
 (function(){
 "use strict";
 try{if(secParam()!=="sec-club")return;}catch(e){return;}
 function money(x){if(x==null||isNaN(x))return "?";var s=Number(x).toFixed(2);var p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");var r="$"+p[0]+","+p[1];if(r.slice(-3)===",00")r=r.slice(0,-3);else if(r.slice(-1)==="0")r=r.slice(0,-1);return r;}
-function pct(x){if(x==null||isNaN(x))return "";return (x>=0?"+":"\u2212")+Math.abs(x).toFixed(1).replace(".",",")+"%";}
+function pct(x){if(x==null||isNaN(x))return "";return (x>=0?"+":"−")+Math.abs(x).toFixed(1).replace(".",",")+"%";}
 var FMT=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Los_Angeles",hour:"2-digit",minute:"2-digit",hour12:false});
 var FMTD=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Los_Angeles",day:"2-digit",month:"2-digit"});
 function hhmm(ep){try{return FMT.format(new Date(ep*1000));}catch(e){return "?";}}
 function setT(el,txt){if(el&&el.textContent!==txt)el.textContent=txt;}
-function repaint(d){
- var q=d.q||{},now=Date.now()/1000,i,it,px,pc,tk,e,b;
+function stateColors(px,lo,hi,cut){if(px<cut)return ["#f87171","#dc2626"];if(px<lo)return ["#fb923c","#ea580c"];if(px<=hi)return ["#fde047","#eab308"];return ["#4ade80","#16a34a"];}
+function repaint(d,dd){
+ var q=d.q||{},dq=(dd&&dd.q)||{},dayEpoch=(dd&&dd.ts_epoch)||0,now=Date.now()/1000,i,it,de,mode,mpx,mpct,mts,e,b;
  var blocks=document.querySelectorAll("#sec-club .cn-block[data-ticker]");
- for(i=0;i<blocks.length;i++){b=blocks[i];it=q[b.getAttribute("data-ticker")];if(!it)continue;px=it[0];pc=it[1];tk=it[2];
-  setT(b.querySelector(".cn-px"),money(px));
-  e=b.querySelector(".cn-pxp");if(e)setT(e,"\uD83C\uDF19 Đêm "+money(px));
-  e=b.querySelector(".cn-pct");if(e&&pc!=null){setT(e,pct(pc));e.className="cn-pct "+(pc>=0?"cn-up":"cn-dn");}
-  e=b.querySelector(".cn-tickts");if(e)setT(e,"("+hhmm(tk)+" PT)");
-  e=b.querySelector(".cn-foottick");if(e)setT(e,hhmm(tk)+" PT "+FMTD.format(new Date(tk*1000)));
+ for(i=0;i<blocks.length;i++){b=blocks[i];it=q[b.getAttribute("data-ticker")];de=dq[b.getAttribute("data-ticker")];
+  if(!it&&!de)continue;
+  if(it&&de)mode=(dayEpoch>=it[2])?"day":"night";else mode=de?"day":"night";
+  if(mode==="day"){mpx=de[0];mpct=de[1];mts=dayEpoch;}else{mpx=it[0];mpct=it[1];mts=it[2];}
+  setT(b.querySelector(".cn-px"),money(mpx));
+  e=b.querySelector(".cn-pxkind");if(e)setT(e,mode==="day"?"💲 Giá ngày":"🌙 Giá đêm");
+  e=b.querySelector(".cn-pct");if(e&&mpct!=null){setT(e,pct(mpct));e.className="cn-pct "+(mpct>=0?"cn-up":"cn-dn");}
+  e=b.querySelector(".cn-tickts");if(e)setT(e,"("+hhmm(mts)+" PT)");
+  e=b.querySelector(".cn-pxp");if(e&&it)setT(e,"🌙 Đêm "+money(it[0]));
+  e=b.querySelector(".cn-daypx");if(e&&de)setT(e,"💲 Ngày "+money(de[0]));
+  e=b.querySelector(".cn-sub");
+  if(e){if(mode==="day"&&it){e.style.display="";setT(e.querySelector(".cn-subpx"),money(it[0]));var st=e.querySelector(".cn-subts");if(st)setT(st,"("+hhmm(it[2])+" PT)");}else{e.style.display="none";}}
+  e=b.querySelector(".cn-foottick");if(e&&it)setT(e,hhmm(it[2])+" PT "+FMTD.format(new Date(it[2]*1000)));
   var lo=parseFloat(b.getAttribute("data-lo")),hi=parseFloat(b.getAttribute("data-hi")),cut=parseFloat(b.getAttribute("data-cut")),t1=parseFloat(b.getAttribute("data-t1")),t2=parseFloat(b.getAttribute("data-t2"));
-  if(!isNaN(lo)&&px!=null){
+  if(!isNaN(lo)&&mpx!=null){
    var parts=[];
-   if(!isNaN(cut)){var dc=(px/cut-1)*100;parts.push((dc>=0?"cách cắt ":"dưới cắt ")+pct(dc)+(dc<0?" \u26A0\uFE0F":""));}
-   if(px<lo)parts.push("về lại vùng "+pct((lo/px-1)*100));
-   else if(px<=hi)parts.push("giá đêm đang trong vùng");
-   else parts.push("trên vùng "+pct((px/hi-1)*100));
-   if(!isNaN(t1)){var d1=(t1/px-1)*100;parts.push(d1>=0?("tới chốt 1 "+pct(d1)):("đã qua chốt 1 "+pct(-d1)));}
-   e=b.querySelector(".cn-dist");if(e&&parts.length)setT(e,"\uD83C\uDF19 Từ giá đêm: "+parts.join(" · "));
-   if(!isNaN(cut)&&!isNaN(t2)&&t2>cut){var pos=Math.min(Math.max((px-cut)/(t2-cut),0),1)*100;
-    var dn=b.querySelector(".cn-dot-night");if(dn){dn.style.left=pos.toFixed(1)+"%";dn.classList.toggle("cn-dot-fresh",(now-tk)<300);dn.classList.toggle("cn-dot-stale",(now-tk)>=300);}
-    var dm=b.querySelector(".cn-dotmoon");if(dm)dm.style.left=pos.toFixed(1)+"%";}
+   if(!isNaN(cut)){var dc=(mpx/cut-1)*100;parts.push((dc>=0?"cách cắt ":"dưới cắt ")+pct(dc)+(dc<0?" ⚠️":""));}
+   if(mpx<lo)parts.push("về lại vùng "+pct((lo/mpx-1)*100));
+   else if(mpx<=hi)parts.push((mode==="day"?"giá ngày":"giá đêm")+" đang trong vùng");
+   else parts.push("trên vùng "+pct((mpx/hi-1)*100));
+   if(!isNaN(t1)){var d1=(t1/mpx-1)*100;parts.push(d1>=0?("tới chốt 1 "+pct(d1)):("đã qua chốt 1 "+pct(-d1)));}
+   e=b.querySelector(".cn-dist");if(e&&parts.length)setT(e,(mode==="day"?"💲 Từ giá ngày: ":"🌙 Từ giá đêm: ")+parts.join(" · "));
+   if(!isNaN(cut)&&!isNaN(t2)&&t2>cut){var pos=Math.min(Math.max((mpx-cut)/(t2-cut),0),1)*100;
+    var dn=b.querySelector(".cn-dot-night");if(dn){dn.style.left=pos.toFixed(1)+"%";var cc=stateColors(mpx,lo,hi,cut);dn.style.background=cc[0];dn.style.borderColor=cc[1];dn.classList.toggle("cn-dot-fresh",(now-mts)<300);dn.classList.toggle("cn-dot-stale",(now-mts)>=300);}
+    var dm=b.querySelector(".cn-dotmoon");if(dm){dm.style.left=pos.toFixed(1)+"%";dm.style.display=(mode==="night")?"":"none";}
+   }
   }
  }
  var minis=document.querySelectorAll("#sec-club [data-mini]");
@@ -473,8 +486,17 @@ function repaint(d){
   e=c.querySelector(".cn-mtick");if(e)setT(e,"("+hhmm(it[2])+" PT)");}
  var f=document.querySelector("#sec-club .cn-feedts");
  if(f&&d.ts_epoch){var age=Math.max(0,Math.round(now-d.ts_epoch));setT(f,"giá tự làm mới từ feed "+hhmm(d.ts_epoch)+" PT ("+age+" giây trước)");}
+ var sd=document.querySelector("#sec-club .cn-src-day"),sn=document.querySelector("#sec-club .cn-src-night");
+ if(sd&&sn){var cm=(dayEpoch&&(!d.ts_epoch||dayEpoch>=d.ts_epoch))?"day":"night";
+  setT(sd,"💲 Đang hiển thị GIÁ NGÀY trực tiếp (feed "+hhmm(dayEpoch)+" PT) · 🌙 tick đêm cuối "+hhmm(d.ts_epoch||0)+" PT");
+  setT(sn,"🌙 Đang hiển thị GIÁ ĐÊM trực tiếp (tick "+hhmm(d.ts_epoch||0)+" PT) · 💲 feed giá ngày cuối "+hhmm(dayEpoch)+" PT");
+  sd.style.display=(cm==="day")?"":"none";sn.style.display=(cm==="night")?"":"none";}
 }
-function pull(){fetch("club_prices.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(repaint).catch(function(){});}
+function pull(){
+ var p1=fetch("club_prices.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return null;});
+ var p2=fetch("prices.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return null;});
+ Promise.all([p1,p2]).then(function(a){if(a[0])repaint(a[0],a[1]);});
+}
 var tries=0;
 var iv=setInterval(function(){
  tries++;
