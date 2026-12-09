@@ -7198,6 +7198,106 @@ def render_unified_block(t, prices, zones, note_html="", extra_top="",
 _UNI_SKIP_WORDS = ("CANH THÊM",)
 
 
+# =====================================================================
+# KHUÔN HIỆN ĐẠI THỐNG NHẤT (Tom chốt 09/12/2026 ~09:15 PT — "Gắn
+# thẳng lên bảng, khỏi preview"): 8 mục Daytrade · Swing · Cá Mập
+# (sec-urgent) · HOT · Đòn Bẩy · Bùng Nổ · Cổ Tức · Crypto dùng ĐÚNG
+# khuôn Sắp Bùng Nổ · Club 23/24 · 💎 Báu Vật: khung vàng #f5c518
+# (class .gemblock của gem-css) · dải pill _zone_pills · THANH VỊ TRÍ
+# GIÁ 3 đoạn + chấm cyan phát sáng · dòng khoảng cách · dòng xe 2x.
+# Thống nhất ở TẦNG MÁY DỰNG: _unified_rebuild(modern=True) gắn thanh
+# + khung vào mọi khối mã của 4 mục alert (daytrade/swing/hot/urgent)
+# mỗi lượt normalize; các renderer chuyên mục (boom_build,
+# crypto_update, _lev_pair_block) gọi thẳng _pos_bar_html.
+MODERN_SECTIONS = ("sec-daytrade", "sec-swing", "sec-hot", "sec-urgent")
+
+MODERN_CSS = """<style id="modern-css">
+/* MODERN-CSS 09/12 - thống nhất khuôn Sắp Bùng Nổ · Club 23/24 · Báu Vật cho 8 mục: Daytrade · Swing · Cá Mập · HOT · Đòn Bẩy · Bùng Nổ · Cổ Tức · Crypto */
+#sec-daytrade,#sec-swing,#sec-urgent,#sec-hot,#sec-leverage,#sec-boom,#sec-dividend,#sec-crypto{background:linear-gradient(160deg,#0d1526 0%,#1a1408 55%,#241a06 100%);border:2px solid #f5c518;border-radius:14px;padding:12px 12px 14px;box-shadow:0 0 22px rgba(245,197,24,.28)}
+#sec-daytrade .gembar-dot,#sec-swing .gembar-dot,#sec-urgent .gembar-dot,#sec-hot .gembar-dot,#sec-leverage .gembar-dot,#sec-boom .gembar-dot,#sec-dividend .gembar-dot,#sec-crypto .gembar-dot{width:17px;height:17px;background:#67e8f9;border:2.5px solid #0e7490;box-shadow:0 0 10px 3px rgba(103,232,249,.85);z-index:3}
+</style>"""
+
+
+def ensure_modern_css(h):
+    """Chèn <style id="modern-css"> 1 lần (idempotent): khung mục vàng
+    + chấm vị trí giá CYAN phát sáng kiểu Club 23/24 cho 8 mục thống
+    nhất. Chấm vàng gốc của .gembar-dot chìm vào đoạn vùng VÀNG đúng
+    lúc giá trong vùng — override cyan như sec-preboom đã làm."""
+    if 'id="modern-css"' in h:
+        return h
+    m = re.search(r'<style id="gem-css">.*?</style>', h, re.S)
+    if m:
+        return h[:m.end()] + "\n" + MODERN_CSS + h[m.end():]
+    i = h.find("</head>")
+    if i != -1:
+        return h[:i] + MODERN_CSS + h[i:]
+    return MODERN_CSS + h
+
+
+def _pos_bar_html(z, px):
+    """THANH VỊ TRÍ GIÁ + DÒNG KHOẢNG CÁCH — KHUÔN CHUNG HIỆN ĐẠI
+    (cùng thang/cùng class với gem_section.build_price_bar để mọi mục
+    trông y hệt Báu Vật): 3 đoạn Cắt→Vùng (đỏ #dc2626) · Vùng (vàng
+    #eab308) · Vùng→Chốt 2 (xanh #16a34a) trên thang cắt→chốt 2; chấm
+    tại (giá − cắt)/(chốt 2 − cắt) clamp 0–100%. Thiếu cắt/chốt/giá
+    -> '' (không bịa thang)."""
+    try:
+        if not z or not z.get("entry") or not z.get("cut"):
+            return ""
+        lo, hi = float(z["entry"][0]), float(z["entry"][1])
+        tg = [float(x) for x in (z.get("targets") or []) if x]
+        if not tg:
+            return ""
+        t1 = tg[0]
+        t2 = tg[1] if len(tg) >= 2 else t1
+        cut_f = float(z["cut"])
+        px_f = float(px)
+    except Exception:
+        return ""
+    if t2 <= cut_f or px_f <= 0:
+        return ""
+    span = t2 - cut_f
+
+    def pos(v):
+        return min(max((float(v) - cut_f) / span, 0.0), 1.0) * 100
+
+    p_lo, p_hi, p_t2 = pos(lo), pos(hi), pos(t2)
+    segs = []
+    if p_lo > 0:
+        segs.append((0.0, p_lo, "#dc2626"))
+    if p_hi > p_lo:
+        segs.append((p_lo, p_hi - p_lo, "#eab308"))
+    if p_t2 > p_hi:
+        segs.append((p_hi, p_t2 - p_hi, "#16a34a"))
+    seg_html = "".join(
+        f'<div class="gembar-seg" style="left:{a:.1f}%;width:{w:.1f}%;'
+        f'background:{c}"></div>' for a, w, c in segs)
+    dot = f'<div class="gembar-dot" style="left:{pos(px_f):.1f}%"></div>'
+    tgt_txt = (f"{_lt_money(t1)}→{_lt_money(t2)}" if t2 != t1
+               else _lt_money(t1))
+    bar = (f'<div class="gembar"><div class="gembar-track">{seg_html}'
+           f'{dot}</div>'
+           f'<div class="gembar-lbl"><span>Cắt {_lt_money(cut_f)}</span>'
+           f'<span>Vùng {_lt_money(lo)}–{_lt_money(hi)}</span>'
+           f'<span>Chốt {tgt_txt}</span></div></div>')
+    dist = ""
+    try:
+        def _s(x):
+            return (f"{x:+.1f}".replace(".", ",").replace("-", "−")
+                    + "%")
+        d_cut = (px_f - cut_f) / cut_f * 100
+        d_t1 = (t1 - px_f) / px_f * 100
+        if d_t1 >= 0:
+            dist = (f'<div class="gemdist">cách cắt {_s(d_cut)} · '
+                    f'tới chốt 1 {_s(d_t1)}</div>')
+        else:
+            dist = (f'<div class="gemdist">cách cắt {_s(d_cut)} · '
+                    f'đã qua chốt 1 {_s(-d_t1)}</div>')
+    except Exception:
+        dist = ""
+    return bar + dist
+
+
 def _unified_subject(full):
     """Mã chính DUY NHẤT của 1 alert; None -> không chuẩn hoá (khối tin/
     khối nhiều mã/khối cấu trúc). Ưu tiên data-achip -> baseflash ->
@@ -7228,7 +7328,7 @@ def _unified_subject(full):
     return None
 
 
-def _unified_rebuild(full, t, prices, zones, pills=False):
+def _unified_rebuild(full, t, prices, zones, pills=False, modern=False):
     """Ép 1 alert về mẫu thống nhất: giữ class alert + div phụ đầu khối
     (specpick...) + dòng xe sẵn có + toàn bộ ghi chú; thay header bằng
     zchip chuẩn (giá tươi), thêm dòng xe nếu companion pass bỏ sót,
@@ -7287,6 +7387,21 @@ def _unified_rebuild(full, t, prices, zones, pills=False):
         if pe is None:
             break
         inner = inner[:pm2.start()] + inner[pe:]
+    # (b4) KHUÔN HIỆN ĐẠI (09/12): gỡ thanh vị trí giá + dòng khoảng
+    # cách cũ để sinh lại theo giá tươi ở cuối hàm — IDEMPOTENT như
+    # (b2)/(b3). Khối .gemblock (Báu Vật) GIỮ NGUYÊN thanh của
+    # gem_section (có chấm bóng ma) — không đụng.
+    if modern and "gemblock" not in open_tag:
+        for _cls in ("gembar", "gemdist"):
+            while True:
+                gm = re.search(r'<div class="' + _cls + r'"[^>]*>',
+                               inner)
+                if not gm:
+                    break
+                ge = _levcomp_balanced_end(inner, gm.start())
+                if ge is None:
+                    break
+                inner = inner[:gm.start()] + inner[ge:]
     # (c) bỏ header zchip cũ (thay bằng chip chuẩn giá tươi) — đồng
     # thời LƯU giá in trong chip làm mốc dự phòng cho bước (d).
     zm = re.search(r'<div class="zchip[^>]*>', inner)
@@ -7379,10 +7494,33 @@ def _unified_rebuild(full, t, prices, zones, pills=False):
                    f'chờ giá tươi, chưa gắn trong khối này</div>')
         else:
             veh = '<div class="noveh">↳ Không có xe 2x</div>'
+    # KHUÔN HIỆN ĐẠI (09/12): khung VÀNG .gemblock + thanh vị trí giá
+    # + dòng khoảng cách sinh từ zones.json + giá tươi (fallback giá
+    # trong khối như header). Thiếu cắt/chốt -> _pos_bar_html trả ''
+    # (không bịa thang) — mã chưa có vùng duyệt đã khai ở header.
+    if modern and "gemblock" not in open_tag:
+        open_tag = re.sub(r'class="alert', 'class="alert gemblock',
+                          open_tag, count=1)
+    bar = ""
+    if modern:
+        _zv = zones.get(t)
+        _pxv = None
+        _pv = prices.get(t) if isinstance(prices, dict) else None
+        if _pv and _pv[0]:
+            _pxv = _pv[0]
+        elif old_px:
+            try:
+                _pxv = float(old_px.replace(",", ""))
+            except Exception:
+                _pxv = None
+        if _zv and _pxv:
+            bar = _pos_bar_html(_zv, _pxv)
     out = open_tag + extras + hdr
     if pills:
         out += _zone_pills(t, zones)
     out += veh
+    if bar:
+        out += bar
     if inner:
         out += inner
     out += "<br>" + _unified_footer() + "</div>"
@@ -7395,6 +7533,9 @@ def normalize_unified_blocks(h, prices):
     ngoài ghi lệch mẫu đều bị dựng lại tại chỗ — header zchip chuẩn +
     dòng xe + chân khối. Fail-soft từng mục. Trả (h, {mục: số khối})."""
     counts = {}
+    # KHUÔN HIỆN ĐẠI (09/12): CSS thống nhất đi cùng normalize — mọi
+    # mode có normalize đều có CSS (idempotent, chèn 1 lần).
+    h = ensure_modern_css(h)
     try:
         zones, _excl = _zones_local()
     except Exception:
@@ -7436,7 +7577,8 @@ def normalize_unified_blocks(h, prices):
                             _cands.append(_tk)
                     if len(_cands) == 1:
                         _rb = _unified_rebuild(
-                            full, _cands[0], prices, zones, pills=True)
+                            full, _cands[0], prices, zones, pills=True,
+                            modern=(sec in MODERN_SECTIONS))
                         if _rb != full:
                             n[0] += 1
                         return _rb
@@ -7467,7 +7609,8 @@ def normalize_unified_blocks(h, prices):
                             return new
                     return full
                 new = _unified_rebuild(full, t, prices, zones,
-                                        pills=True)
+                                        pills=True,
+                                        modern=(sec in MODERN_SECTIONS))
                 if new != full:
                     n[0] += 1
                 return new
@@ -8459,6 +8602,11 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
         _pl = _zone_pills_z(z, upx, name_chip=_name_chip_gold(u))
         if _pl:
             lines.append(_pl)
+        # KHUÔN HIỆN ĐẠI (09/12): thanh vị trí giá + dòng khoảng cách
+        # ngay dưới dải pill mã gốc — cùng _pos_bar_html toàn bảng.
+        _bar = _pos_bar_html(z, upx)
+        if _bar:
+            lines.append(_bar)
     else:
         lines.append(f'<div class="zchip zchip-n">{u} · ⚪ CHƯA CÓ VÙNG '
                      f'· Giá {_lt_money(upx)}</div>')
@@ -8528,6 +8676,11 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
                                 name_chip=_name_chip_sky(v))
             if _vp:
                 body += f"<br>{_vp}"
+            # KHUÔN HIỆN ĐẠI (09/12): xe cũng có thanh vị trí giá theo
+            # vùng DỊCH (như thanh mini của xe trong khối 💎 Báu Vật).
+            _vbar = _pos_bar_html(_vz, vpx)
+            if _vbar:
+                body += f"<br>{_vbar}"
             # 05/11 (audit điểm 10): số dịch là SNAPSHOT tại lượt refresh
             # này — poller/streamer chỉ cập nhật GIÁ xe (data-px) chứ
             # không tính lại số dịch giữa 2 lượt, nên phải ghi rõ giờ
