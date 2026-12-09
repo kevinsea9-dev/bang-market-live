@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "AVGO",
-   "name": "Broadcom Inc.",
-   "date": "2026-12-09",
-   "when": "T4 09/12 AMC",
-   "status": "PENDING",
-   "eps_est": 3.83,
-   "rev_est": "$34.89B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (TradingView/AlphaStreet/TipRanks/Zacks 08/12: EPS $3,83; DT $34,89 tỷ). Điểm nhìn: Q4 FY26 — DT AI chip $21,7 tỷ (kỳ vọng +236% YoY) + hướng dẫn FY27; công ty tự guide DT ~$34,8 tỷ, biên gộp ~73%. 🟢 CÓ VÙNG Sổ 1 $290–305 / Chốt $320→$350 / Cắt đóng <$280 (vùng chờ có điều kiện — giữ đóng ≥$290 + lấy lại $311,50). ⚠️ Cùng ngày FOMC quyết định 11:00 PT + hạn nộp 10-Q của NVDA — tâm điểm AI cả phiên."
-  },
-  {
    "ticker": "CHWY",
    "name": "Chewy, Inc.",
    "date": "2026-12-09",
@@ -20,14 +9,14 @@
    "eps_est": 0.19,
    "rev_est": "$3.34B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TradingView/Finviz 08/12: EPS GAAP $0,19; DT $3,34 tỷ). ⚠️ Zacks/Earnings Whispers ghi non-GAAP $0,38 — đối chiếu khi điền số thật. Điểm nhìn: Q3 — doanh số + biên; công ty guide DT $3,323–3,358 tỷ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 09/12 (làn chốt 05:37): ✅ ĐÃ RA SỐ (BusinessWire/Morningstar 09/12) — EPS điều chỉnh $0,39 vượt $0,38 (GAAP $0,19 đúng kỳ vọng $0,19), DT $3,38 tỷ vượt $3,34 tỷ; biên EBITDA điều chỉnh 6,8% (+100bps), Autoship +9,4%, khách hàng 21,9tr. Premarket $23,29 (+13,2% vs đóng $20,57, 08:11 ET, Finnhub). Hướng dẫn Q4 chưa có trong bản tin — chờ call 8:00 ET. ⚪ Chưa có vùng duyệt → không 💎.]",
+   "note": "✅ ĐÃ RA SỐ 09/12 (BusinessWire/WSJ/StockAnalysis 09/12) — EPS điều chỉnh $0,39 vượt $0,38 (GAAP $0,19 đúng kỳ vọng), DT $3,38 tỷ vượt $3,34 tỷ; biên EBITDA điều chỉnh 6,8% (+100bps), Autoship +9,4%. NÂNG FY26 DT $13,56–13,59 tỷ; Q4 DT $3,50–3,53 tỷ + EPS ~$0,36. Đóng $26,38 (+28,2% vs $20,57). ⚪ Chưa có vùng duyệt → không 💎.",
    "eps_act": 0.39,
    "rev_act": "$3.38B",
    "verdict": "BEAT",
-   "guidance": "Chưa công bố hướng dẫn Q4 trong bản tin sáng nay — chờ call 8:00 ET; HĐQT duyệt tăng mua lại thêm $1,25 tỷ (8/12).",
-   "reaction_pct": "+13.2% premarket vs đóng $20,57 (thanh khoản mỏng, 08:11 ET, Finnhub)",
-   "price_after": 23.29,
-   "essence": "EPS điều chỉnh $0,39 vượt $0,38, DT $3,38 tỷ vượt $3,34 tỷ (GAAP EPS $0,19 đúng kỳ vọng); biên EBITDA điều chỉnh 6,8% (+100bps), Autoship +9,4% lên $2,86 tỷ, khách hàng 21,9tr; cả DT lẫn biên đều trên mức cao nhất của hướng dẫn Q3."
+   "guidance": "NÂNG FY26: DT $13,56–13,59 tỷ (từ $13,46–13,57 tỷ); Q4 DT $3,50–3,53 tỷ (kỳ vọng ~$3,50 tỷ), EPS điều chỉnh Q4 ~$0,36, biên EBITDA điều chỉnh Q4 5,9–6,1%; mua lại thêm $1,25 tỷ.",
+   "reaction_pct": "+28.2% đóng cửa vs $20,57 (đóng $26,38; AH $26,28, −0,4% vs đóng, Finnhub 16:32 ET)",
+   "price_after": 26.38,
+   "essence": "EPS điều chỉnh $0,39 vượt $0,38 (GAAP $0,19 đúng kỳ vọng), DT $3,38 tỷ vượt $3,34 tỷ; biên EBITDA điều chỉnh 6,8% (+100bps), Autoship +9,4% lên $2,86 tỷ, khách hàng 21,9tr; NÂNG guidance FY26 + Q4, mua lại thêm $1,25 tỷ — cổ phiếu +28,2% đóng cửa."
   },
   {
    "ticker": "CPB",
@@ -48,6 +37,24 @@
    "essence": "EPS điều chỉnh $0,45 vượt ~$0,42–0,44, DT $2,64 tỷ vượt $2,57 tỷ; dù EPS điều chỉnh −41,6% YoY (đúng quý đáy theo guidance), giữ nguyên hướng dẫn FY27 — Meals & Beverages +2,8%, Snacks −8,3%."
   },
   {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 AMC",
+   "status": "DONE",
+   "eps_est": 3.83,
+   "rev_est": "$34.89B",
+   "implied": null,
+   "note": "✅ ĐÃ RA SỐ 09/12 (PR Newswire/Reuters 09/12) — EPS non-GAAP $3,91 vượt $3,83; DT $35,44 tỷ vượt $34,89 tỷ; DT AI chip $22,3 tỷ (+245% YoY). Guide Q1 FY27 ~$38,7 tỷ (kỳ vọng $37,21 tỷ) + cổ tức +11%, mua lại $20 tỷ. AH $318,00 (+0,52% vs đóng $316,37, Finnhub 16:32 ET, thanh khoản mỏng). ⚠️ Số đẹp đã chạy — giá $318 trên vùng Sổ 1 $290–305 (+4,3%, vượt ngưỡng sát vùng ≤2%), volume phiên 0,96x TB20 → 2/4, KHÔNG 💎; canh retest, không đuổi.",
+   "eps_act": 3.91,
+   "rev_act": "$35.44B",
+   "verdict": "BEAT",
+   "guidance": "NÂNG: Q1 FY27 DT ~$38,7 tỷ (kỳ vọng $37,21 tỷ, LSEG) +100% YoY, biên HĐ non-GAAP ~66%; DT AI chip Q1 guide $26,0 tỷ (Q4 $22,3 tỷ, +245% YoY); cổ tức quý +11% lên $0,72; mua lại thêm $20 tỷ tới 31/12/2027.",
+   "reaction_pct": "+0.52% AH vs đóng $316,37 (thanh khoản mỏng, 16:32 ET, Finnhub)",
+   "price_after": 318.0,
+   "essence": "EPS non-GAAP $3,91 vượt $3,83, DT $35,44 tỷ vượt $34,89 tỷ (LSEG $34,88 tỷ); DT AI chip $22,3 tỷ +245% YoY vượt guide $21,7 tỷ, DT cả FY26 $106,5 tỷ +67%; guide Q1 FY27 $38,7 tỷ vượt kỳ vọng $37,21 tỷ."
+  },
+  {
    "ticker": "ADBE",
    "name": "Adobe Inc.",
    "date": "2026-12-09",
@@ -56,25 +63,14 @@
    "eps_est": 6.33,
    "rev_est": "$6.83B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TipRanks/Zacks 08/12: EPS $6,33; DT $6,83 tỷ; công ty guide EPS $6,30–6,35, DT $6,80–6,85 tỷ). Điểm nhìn: Q4 FY26 — tăng trưởng ARR/RPO + tiền thu AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:12 PT 09/12 (làn nhanh 13:12): ✅ ĐÃ RA SỐ (Adobe press release + wire Markedchart 09/12, 13:05 PT) — EPS điều chỉnh $6,38 vượt $6,33; DT $6,866 tỷ vượt $6,83 tỷ; EPS +16%, DT +11% YoY. Sau giờ $192,41 (−7,54% vs đóng $208,10, 16:08 ET, Finnhub, thanh khoản mỏng) — hướng dẫn FY27 chưa có trên wire, chờ call 14:00 PT. ⚪ Chưa có vùng duyệt → không 💎.]",
+   "note": "✅ ĐÃ RA SỐ 09/12 (Adobe press release/TheStreet/Barron's 09/12) — EPS điều chỉnh $6,38 vượt $6,33; DT $6,866 tỷ vượt $6,83 tỷ. Guide FY27: DT $27,90–28,10 tỷ DƯỚI kỳ vọng $29,05 tỷ (EPS $28,00–28,20 trên kỳ vọng $27,51; ARR +~3%); Q1 FY27 DT + EPS đều trên kỳ vọng. AH $196,23 (−5,70% vs đóng $208,10, Finnhub 16:32 ET, thanh khoản mỏng). ⚪ Chưa có vùng duyệt → không 💎.",
    "eps_act": 6.38,
    "rev_act": "$6.866B",
    "verdict": "BEAT",
-   "price_after": 192.41,
-   "reaction_pct": "-7.54% after-hours vs đóng $208.10 (thanh khoản mỏng, 16:08 ET, Finnhub)",
-   "guidance": "⏳ Chưa có trên wire lúc 13:12 PT — chờ call 14:00 PT, lượt 13:37 bổ sung.",
-   "essence": "EPS điều chỉnh $6,38 vượt $6,33, DT $6,866 tỷ vượt $6,83 tỷ (EPS +16%, DT +11% YoY) — beat cả 2 nhưng cổ phiếu rớt −7,5% sau giờ, thị trường chờ hướng dẫn FY27 của CEO mới (call 14:00 PT)."
-  },
-  {
-   "ticker": "CIEN",
-   "name": "Ciena Corporation",
-   "date": "2026-12-10",
-   "when": "T5 10/12 BMO",
-   "status": "PENDING",
-   "eps_est": 2.08,
-   "rev_est": "$1.76B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — trước giờ mở cửa T5 10/12 (ngày đã xác nhận). Điểm nhìn: đơn hàng mạng quang cho AI datacenter + backlog. 🟡 Vùng chờ Sổ 3 $255–275 (chờ dựng nền) · Chốt $313→$355 · Cắt đóng <$245."
+   "price_after": 196.23,
+   "reaction_pct": "-5.70% AH vs đóng $208,10 (thanh khoản mỏng, 16:32 ET, Finnhub)",
+   "guidance": "HỖN HỢP — CẮT DT FY27: DT $27,90–28,10 tỷ DƯỚI kỳ vọng $29,05 tỷ; EPS điều chỉnh FY27 $28,00–28,20 TRÊN kỳ vọng $27,51; ARR cuối kỳ +~3% (từ +10,2% FY26); Q1 FY27 DT $7,30–7,35 tỷ + EPS $7,30–7,35 đều TRÊN kỳ vọng ($7,07 tỷ / $6,77).",
+   "essence": "EPS điều chỉnh $6,38 vượt $6,33, DT $6,866 tỷ vượt $6,83 tỷ (EPS +16%, DT +11% YoY) — beat cả 2 nhưng cổ phiếu rớt −5,7% sau giờ vì guide DT FY27 $27,90–28,10 tỷ dưới kỳ vọng $29,05 tỷ; EPS FY27 $28,00–28,20 lại trên kỳ vọng $27,51; ARR cuối kỳ chỉ +~3%."
   },
   {
    "ticker": "COST",
@@ -86,6 +82,17 @@
    "rev_est": "$74.8B",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — sau giờ đóng cửa T5 10/12 (công ty đã xác nhận). Điểm nhìn: doanh số cùng cửa hàng + tăng trưởng hội viên, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CIEN",
+   "name": "Ciena Corporation",
+   "date": "2026-12-10",
+   "when": "T5 10/12 BMO",
+   "status": "PENDING",
+   "eps_est": 2.08,
+   "rev_est": "$1.76B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — trước giờ mở cửa T5 10/12 (ngày đã xác nhận). Điểm nhìn: đơn hàng mạng quang cho AI datacenter + backlog. 🟡 Vùng chờ Sổ 3 $255–275 (chờ dựng nền) · Chốt $313→$355 · Cắt đóng <$245."
   },
   {
    "ticker": "PLAY",
