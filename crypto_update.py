@@ -187,6 +187,64 @@ def _zone_line(sup, res, price):
               ' 90 ngày – 1 năm)</span>')
 
 
+def _bar_html(pair, price):
+    """KHUÔN HIỆN ĐẠI (09/12): thanh vị trí giá + dòng khoảng cách —
+    CÙNG class/thang với _pos_bar_html của quick_refresh (thang
+    cắt→chốt 2; đoạn đỏ cắt→vùng · vàng vùng · xanh vùng→chốt), chỉ
+    khác hàm format giá (coin nhỏ cần nhiều số lẻ — dùng fmt_price
+    của mục này). Cắt = mép dưới kệ gom (như dòng 🎯 đã khai)."""
+    try:
+        sup, res = pair
+        if not sup or not res or not price:
+            return ""
+        lo, hi = float(sup[0]), float(sup[1])
+        t1, t2 = float(res[0]), float(res[1])
+        cut_f = lo
+        px_f = float(price)
+    except Exception:  # noqa: BLE001
+        return ""
+    if t2 <= cut_f or px_f <= 0:
+        return ""
+    span = t2 - cut_f
+
+    def pos(v):
+        return min(max((float(v) - cut_f) / span, 0.0), 1.0) * 100
+
+    p_lo, p_hi, p_t2 = pos(lo), pos(hi), pos(t2)
+    segs = []
+    if p_lo > 0:
+        segs.append((0.0, p_lo, "#dc2626"))
+    if p_hi > p_lo:
+        segs.append((p_lo, p_hi - p_lo, "#eab308"))
+    if p_t2 > p_hi:
+        segs.append((p_hi, p_t2 - p_hi, "#16a34a"))
+    seg_html = "".join(
+        f'<div class="gembar-seg" style="left:{a:.1f}%;width:{w:.1f}%;'
+        f'background:{c}"></div>' for a, w, c in segs)
+    dot = f'<div class="gembar-dot" style="left:{pos(px_f):.1f}%"></div>'
+    bar = (f'<div class="gembar"><div class="gembar-track">{seg_html}'
+           f'{dot}</div>'
+           f'<div class="gembar-lbl"><span>Cắt {fmt_price(cut_f)}</span>'
+           f'<span>Vùng {fmt_price(lo)}–{fmt_price(hi)}</span>'
+           f'<span>Chốt {fmt_price(t1)}→{fmt_price(t2)}</span></div>'
+           f'</div>')
+    try:
+        d_cut = (px_f - cut_f) / cut_f * 100
+        d_t1 = (t1 - px_f) / px_f * 100
+
+        def _s(x):
+            return f"{x:+.1f}".replace(".", ",") + "%"
+        if d_t1 >= 0:
+            dist = (f'<div class="gemdist">cách cắt {_s(d_cut)} · '
+                    f'tới chốt 1 {_s(d_t1)}</div>')
+        else:
+            dist = (f'<div class="gemdist">cách cắt {_s(d_cut)} · '
+                    f'đã qua chốt 1 {_s(-d_t1)}</div>')
+    except Exception:  # noqa: BLE001
+        dist = ""
+    return bar + dist
+
+
 def coin_zones(cid, price):
     """Vùng gom / vùng bán cho coin neo — 3 tầng, LUÔN đủ 2 đầu (Tom 1/11:
     ETH/DOGE thiếu vùng gom nhìn như hệ thống chưa chạy):
@@ -238,12 +296,16 @@ def coin_block(c, tag=""):
     ]
     if pair:
         lines.append(_zone_line(pair[0], pair[1], c["current_price"]))
+        _bar = _bar_html(pair, c["current_price"])
+        if _bar:
+            lines.append(_bar)
     if tag:
         lines.append(tag)
     stamp = datetime.now(ZoneInfo("America/Los_Angeles")).strftime(
         "%H:%M PT %d/%m")
     lines.append(f'<span class="t">Giá trực tiếp • cập nhật {stamp}</span>')
-    return '<div class="alert">' + '<br>'.join(lines) + '</div>'
+    # KHUÔN HIỆN ĐẠI (09/12): khung vàng .gemblock như toàn bảng.
+    return '<div class="alert gemblock">' + '<br>'.join(lines) + '</div>'
 
 
 def build_section():

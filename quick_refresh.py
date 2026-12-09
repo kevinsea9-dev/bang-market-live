@@ -784,15 +784,114 @@ def clean_shark_layers(h):
     return h, notes
 
 
+def _hot_catalyst_today(t):
+    """Dấu vết catalyst/tin CỦA HÔM NAY cho mã t — nguồn theo thứ tự:
+    (a) earnings hôm nay (tinhhoa.json), (b) catalyst có ngày hôm nay
+    (boom_watch.json), (c) signal journal hôm nay (money_flow/bounce/
+    gap/capitulation/reversal — pipeline tự ghi khi sự kiện xảy ra).
+    Trả chuỗi lý do ngắn hoặc None. Fail-soft: lỗi đọc -> None."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    today = now_pt().strftime("%Y-%m-%d")
+    try:
+        th = json.load(open(os.path.join(here, "tinhhoa.json"),
+                            encoding="utf-8"))
+        for e in th.get("entries", []):
+            if e.get("ticker") == t and e.get("date") == today:
+                return f"📊 Earnings hôm nay ({e.get('when', '')})"
+    except Exception:
+        pass
+    try:
+        bw = json.load(open(os.path.join(here, "boom_watch.json"),
+                            encoding="utf-8"))
+        for it in bw.get("items", []):
+            if (it.get("ticker") == t
+                    and it.get("event_date") == today):
+                cat = re.sub(r"\s+", " ", str(it.get("catalyst", "")))
+                return f"💥 Catalyst hôm nay: {cat[:80]}"
+    except Exception:
+        pass
+    try:
+        jp = os.path.join(here, "signal_journal.jsonl")
+        best = None
+        with open(jp, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or f'"{t}"' not in line:
+                    continue
+                try:
+                    d = json.loads(line)
+                except Exception:
+                    continue
+                if (d.get("ticker") == t
+                        and str(d.get("date", "")) == today
+                        and d.get("type") in (
+                            "money_flow", "bounce", "gap",
+                            "capitulation", "reversal", "accumulation",
+                            "broad_rebound")):
+                    best = d
+        if best:
+            lab = {"money_flow": "💰 Dòng tiền vào",
+                   "bounce": "🌱 Bounce từ đáy",
+                   "gap": "🕳️ Gap phiên",
+                   "capitulation": "😱 Capitulation",
+                   "reversal": "🔄 Đảo chiều",
+                   "accumulation": "🦈 Gom hàng",
+                   "broad_rebound": "🌊 Rebound toàn thị trường"
+                   }.get(best.get("type"), "Sự kiện phiên")
+            ex = re.sub(r"\s+", " ", str(best.get("extra", "")))[:70]
+            return f"{lab} hôm nay" + (f" — {ex}" if ex else "")
+    except Exception:
+        pass
+    return None
+
+
+def _shark_stage_map():
+    """CẦU NỐI CÁ MẬP -> HOT (Tom chốt 09/12 ~09:22 PT): {ticker:
+    nhãn nấc gom} cho ứng viên accumulation_registry còn SỐNG
+    (status watching/triggered/confirmed + stage 1–3 do shark_rank
+    chấm). Mã Cá Mập bùng nổ sang HOT mang huy hiệu 🦈 kèm nấc;
+    mã không có trong registry -> không dấu, để trơn."""
+    out = {}
+    try:
+        p = os.path.expanduser(
+            "~/workspace/goals/watchlist-l-t-s-ng-h-ng-ng-y/"
+            "hidden_files/accumulation_registry.json")
+        reg = json.load(open(p, encoding="utf-8"))
+        for c in reg.get("candidates", []):
+            if c.get("status") not in ("watching", "triggered",
+                                       "confirmed"):
+                continue
+            st = c.get("stage")
+            if st not in (1, 2, 3):
+                continue
+            lab = c.get("stage_label") or {
+                1: "🌱 ĐANG GOM", 2: "🎯 SẮP KÍCH HOẠT",
+                3: "🚀 ĐÃ KÍCH HOẠT"}[st]
+            out[c.get("ticker")] = lab
+    except Exception:
+        pass
+    return out
+
+
 def build_hot_feed(h, prices):
     """Dựng TĨNH nội dung #hotFeed (Tom bắt lỗi 30/10: mục HOT trên trang
     riêng trống trơn — bản cũ chỉ có JS buildHotFeed chạy trên bảng
     chính, trang riêng trích HTML tĩnh nên #hotFeed mãi kẹt ở dòng chờ
-    'Đang gom tin hot…'). Cùng luật chọn như JS: (1) headline của alert
-    gắn HOT (class hot / badge b-hot) khắp bảng, trừ sec-hot + sec-cudem;
-    (2) mã chạy ≥|3%| trong phiên từ prices (giá, %) — top 5 theo |%|.
-    Bảng chính vẫn được JS làm tươi thêm khi mở; trang riêng đọc bản
-    tĩnh này là có mã ngay."""
+    'Đang gom tin hot…'). Bảng chính vẫn được JS làm tươi thêm khi mở;
+    trang riêng đọc bản tĩnh này là có mã ngay.
+
+    🔥 HOT ĐÚNG DANH (Tom chốt 09/12/2026 ~09:22 PT) — 2 làn:
+    (1) headline của alert gắn HOT (class hot / badge b-hot) khắp bảng,
+        trừ sec-hot + sec-cudem — headline chính là lý do nóng;
+    (2) MÃ CHẠY TRONG PHIÊN: chỉ mã đủ CẢ 3 — biến động |%| ≥ 3% hôm
+        nay · volume pace ≥ 2x TB20 (fetch_vol_ratio) · có catalyst/
+        tin CỦA HÔM NAY (_hot_catalyst_today). Xếp hạng theo ĐIỂM
+        NÓNG = |%| × vol_x; top 5. Mỗi khối 1 dòng lý do cụ thể
+        (biến động · volume · catalyst). Feed dựng lại từ đầu mỗi
+        lượt refresh -> mã nguội (rớt đà/volume/catalyst) TỰ RỚT ở
+        lượt kế, không treo mã nóng của phiên trước. Mã đang ở mục
+        🦈 Cá Mập mà bùng sang HOT mang huy hiệu 🦈 + nấc gom
+        (_shark_stage_map); mã không có dấu thì để trơn."""
     m = re.search(r'<div id="hotFeed">', h)
     if not m:
         return h, 0
@@ -841,23 +940,49 @@ def build_hot_feed(h, prices):
             return full
 
         sub_balanced_alerts(seg, _grab)
-    movers = []
+    # --- làn (2): mã chạy trong phiên, ĐỦ CẢ 3 chuẩn nóng ---
+    cand = []
     for t, v in prices.items():
         try:
             pct = v[1]
         except Exception:
             continue
         if pct is not None and abs(pct) >= 3:
-            movers.append((t, pct))
-    movers.sort(key=lambda x: -abs(x[1]))
+            cand.append(t)
+    cand.sort(key=lambda t: -abs(prices[t][1]))
+    cand = cand[:30]
+    volmap = {}
+    if cand:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for t, r in ex.map(fetch_vol_ratio, cand):
+                if r:
+                    volmap[t] = r
+    shark = _shark_stage_map()
+    scored = []
+    for t in cand:
+        vr = volmap.get(t)
+        if not vr or vr < 2.0:
+            continue  # thiếu volume bùng -> chưa đúng danh HOT
+        cat = _hot_catalyst_today(t)
+        if not cat:
+            continue  # thiếu catalyst/tin hôm nay -> chưa đúng danh
+        pct = prices[t][1]
+        scored.append((abs(pct) * vr, t, pct, vr, cat))
+    scored.sort(key=lambda x: -x[0])
     now = now_pt()
-    for t, pct in movers[:5]:
+    for _score, t, pct, vr, cat in scored[:5]:
         cls = 'up' if pct > 0 else 'down'
+        badge = ""
+        if t in shark:
+            badge = (f' · 🦈 <b>CÁ MẬP {shark[t]}</b> '
+                     f'(đang gom bên mục 🦈)')
         entries.append(
             f'<div class="alert hot"><b>🔥 {t} chạy <span class="{cls}">'
-            f'{pct:+.1f}%</span></b> trong phiên — mã nóng, canh vùng.<br>'
+            f'{pct:+.1f}%</span></b> · vol {vr:.1f}x TB20 · {cat}'
+            f'{badge}<br>'
             f'<span class="t">Giá trực tiếp • cập nhật '
-            f'{now.strftime("%H:%M")} PT {now.strftime("%d/%m")}</span></div>')
+            f'{now.strftime("%H:%M")} PT {now.strftime("%d/%m")}</span>'
+            f'</div>')
     inner = ''.join(entries) if entries else \
         '<div class="note">Chưa có tin/mã HOT nào lúc này.</div>'
     return h[:m.end()] + inner + h[end - 6:], len(entries)
@@ -8587,7 +8712,9 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
     companion pass xóa mọi .levcomp toàn bảng rồi chỉ gắn lại trong
     COMP_SECTIONS (sec-leverage không nằm trong đó) -> levcomp ở đây
     sẽ bị xóa trắng ngay lượt refresh kế tiếp."""
-    cls = "alert levflash" if st == "IN" else "alert levpair"
+    # KHUÔN HIỆN ĐẠI (09/12): khung vàng .gemblock như toàn bảng.
+    cls = ("alert levflash gemblock" if st == "IN"
+           else "alert levpair gemblock")
     stamp = now_pt().strftime("%H:%M PT %d/%m")
     lines = [f'<div class="{cls}">']
     # (1) khung đầu khối
