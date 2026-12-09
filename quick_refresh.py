@@ -4520,7 +4520,7 @@ def _build_top_strip(rows, bench, prices, zones):
         pills = _zone_pills_z(z, px, name_chip=_name_chip_gold(t))
         bar = _pos_bar_html(z, px, prev=_prev_close(
             px, pv[1] if len(pv) > 1 else None))
-        vl = _vol_line_html(t, vd)
+        vl = _vol_line_html(t, vd, gold=True)
         cert = (f'<div class="gemcert">🏆 Điểm mạnh {r["score"]}/100'
                 f' — RS {r["rs"]:+.1f}% vs SPY/QQQ · pace '
                 f'{r["pace"]:.1f}× TB20 · {r["zlab"]} '
@@ -7001,8 +7001,12 @@ def sync_dividend_live(h):
             _ptxt = re.sub(r'\s+', ' ',
                            re.sub(r'<[^>]+>', ' ', blk))
             _am2 = re.search(r'Cổ tức \$([\d.,]+)/năm', _ptxt)
-            _mm2 = re.search(r'\$([\d.,]+)/tháng ·', _ptxt)
-            _qm2 = re.search(r'\$([\d.,]+)/quý', _ptxt)
+            # Dòng thu nhập/cp có dạng "$D/tháng · Y% · ~$M/tháng" —
+            # bắt BUỘC có lợi suất % ngay sau để không nhầm với dòng
+            # "💵 Góp $X/tháng" của khối kế hoạch góp (số tiền góp,
+            # KHÔNG phải cổ tức/cp — vụ BND 842% ngày 09/12).
+            _mm2 = re.search(r'\$([\d.,]+)/tháng · [\d.,]+% ·', _ptxt)
+            _qm2 = re.search(r'\$([\d.,]+)/quý · [\d.,]+%', _ptxt)
             if _am2:
                 _dps = _num(_am2.group(1))
             elif _mm2:
@@ -7071,6 +7075,131 @@ def sync_dividend_live(h):
         return ensure_volmod_css(h)
     except Exception as e:
         print(f"  ! sync_dividend_live: {e}", file=sys.stderr)
+        return h
+
+
+_MODERN_EXTRA_SECTIONS = ("sec-daytrade", "sec-swing", "sec-special",
+                          "sec-hot", "sec-preboom", "sec-boom",
+                          "sec-crypto", "sec-bauvat")
+
+
+def _sync_modern_extras(h):
+    """KHUÔN CHUNG TOÀN WEB (Tom chốt 09/12 12:09) — lớp phủ thành
+    phần hiện đại cho các mục có builder riêng (Daytrade · Swing ·
+    Đặc Biệt · HOT · Sắp Bùng Nổ · Bùng Nổ · Crypto · Báu Vật): các
+    builder đó chỉ dựng nội dung; 2 thành phần khuôn chung còn thiếu
+    được gắn ở ĐÂY, cùng 1 chỗ, mỗi lượt refresh:
+      · THANH VỊ TRÍ GIÁ (_pos_bar_html) cho khối có mã + vùng
+        zones.json mà builder chưa gắn;
+      · THANH VOLUME PHÁT SÁNG VÀNG (_vol_line_html gold) cho MỌI
+        khối có mã (gỡ bản cũ trước khi gắn — idempotent, pace luôn
+        tươi). Khối chứa ≠1 mã rõ ràng -> bỏ qua (không đoán).
+    Chạy cuối pipeline như sync_dividend_live; fail-soft từng mục."""
+    try:
+        try:
+            _pj = json.load(open(os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "prices.json")))["q"]
+            prices = {k: tuple(v) for k, v in _pj.items()}
+        except Exception:
+            return h
+        if not prices:
+            return h
+        zones = _zones_local()
+        if isinstance(zones, tuple):
+            zones = zones[0]
+        for sid in _MODERN_EXTRA_SECTIONS:
+            try:
+                b = _sec_bounds(h, sid)
+                if not b:
+                    continue
+                s, e = b
+                seg = h[s:e]
+                _tick_re = (r'ai36tk">([A-Z0-9.]+)<'
+                            r'|data-achip="([A-Z0-9.]+)"'
+                            r'|class="cn-tk">(?:👑 )?([A-Z0-9.\-]+)<'
+                            r'|180deg,#ffe066,#f5c518\)[^>]*>'
+                            r'([A-Z0-9.]+)</span>')
+                _ticks = [next(g for g in m.groups() if g)
+                          for m in re.finditer(_tick_re, seg)]
+                try:
+                    if sid == "sec-crypto":
+                        # Crypto không có trong prices.json (feed
+                        # riêng) — volume lấy từ Yahoo mã -USD rồi
+                        # map ngược về mã gốc của khối.
+                        _raw = _vol_data(sorted(set(
+                            t + "-USD" for t in _ticks)))
+                        _vd = {k[:-4]: v for k, v in _raw.items()
+                               if k.endswith("-USD")}
+                    else:
+                        _vd = _vol_data(sorted(set(
+                            t for t in _ticks if t in prices)))
+                except Exception:
+                    _vd = {}
+                parts = re.split(r'(?=<div class="alert)', seg)
+                changed = False
+                for idx, blk in enumerate(parts):
+                    _ts = set()
+                    for _pat in (r'ai36tk">([A-Z0-9.]+)<',
+                                 r'data-achip="([A-Z0-9.]+)"',
+                                 r'class="cn-tk">(?:👑 )?'
+                                 r'([A-Z0-9.\-]+)<',
+                                 r'180deg,#ffe066,#f5c518\)[^>]*>'
+                                 r'([A-Z0-9.]+)</span>'):
+                        _ts |= set(re.findall(_pat, blk))
+                    if len(_ts) != 1:
+                        continue
+                    t = next(iter(_ts))
+                    if t in prices and prices[t][0]:
+                        px, pct = prices[t]
+                    elif sid == "sec-crypto":
+                        px = pct = None  # chỉ gắn volume (đã có thanh)
+                    else:
+                        continue
+                    orig = blk
+                    # gỡ dòng volume cũ (của chính lượt trước)
+                    for _vcls in ("gemvol", "gemvolbar"):
+                        while True:
+                            _vm = re.search(
+                                r'<div class="' + _vcls + r'"[^>]*>',
+                                blk)
+                            if not _vm:
+                                break
+                            _ve = _levcomp_balanced_end(
+                                blk, _vm.start())
+                            if _ve is None:
+                                break
+                            blk = blk[:_vm.start()] + blk[_ve:]
+                    # thanh vị trí: chỉ khi builder chưa gắn + có
+                    # vùng duyệt dạng số trong zones.json + có giá
+                    if px and 'class="gembar"' not in blk:
+                        z = zones.get(t) if zones else None
+                        if z and z.get("entry"):
+                            _bar = _pos_bar_html(
+                                z, px, prev=_prev_close(px, pct))
+                            if _bar:
+                                _ae = _levcomp_balanced_end(blk, 0)
+                                if _ae is not None and _ae >= 6:
+                                    _li = _ae - len("</div>")
+                                    blk = blk[:_li] + _bar + blk[_li:]
+                    _vl = _vol_line_html(t, _vd, gold=True)
+                    if _vl:
+                        _ae = _levcomp_balanced_end(blk, 0)
+                        if _ae is not None and _ae >= 6:
+                            _li = _ae - len("</div>")
+                            blk = blk[:_li] + _vl + blk[_li:]
+                    if blk != orig:
+                        parts[idx] = blk
+                        changed = True
+                if changed:
+                    h = h[:s] + "".join(parts) + h[e:]
+            except Exception as _e:
+                print(f"  ! modern_extras {sid}: {_e}",
+                      file=sys.stderr)
+                continue
+        return ensure_volmod_css(h)
+    except Exception as e:
+        print(f"  ! _sync_modern_extras: {e}", file=sys.stderr)
         return h
 
 
@@ -10828,6 +10957,7 @@ def main():
         h = restyle_pills(h)
         h = ensure_sec_deflines(h)
         h = sync_dividend_live(h)
+        h = _sync_modern_extras(h)
         h = dash_top_merge(h)
         # GHI QUA CỔNG DUY NHẤT board_io: flock + version guard + ghi
         # nguyên tử + stamp trong lock. STALE -> bỏ lượt, không ghi đè
@@ -11209,6 +11339,10 @@ def main():
     h = restyle_pills(h)
     h = ensure_sec_deflines(h)
     h = sync_dividend_live(h)
+    # KHUÔN CHUNG (09/12 12:09): gắn thanh vị trí + thanh volume VÀNG
+    # cho các mục builder riêng còn thiếu (Daytrade · Swing · Đặc Biệt
+    # · HOT · Sắp Bùng Nổ · Bùng Nổ · Crypto · Báu Vật).
+    h = _sync_modern_extras(h)
     h = dash_top_merge(h)
     # GHI QUA CỔNG DUY NHẤT board_io (xem chú thích nhánh lite).
     okw, _vres = board_io.write_canon(h, _base_version)
