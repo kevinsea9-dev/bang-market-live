@@ -9381,7 +9381,7 @@ LEV_PAIR_JS = (
     "setInterval(f,30000);})();</script>")
 
 
-def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
+def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px, badges=""):
     """Khối CẶP mã gốc + xe — TỪ 5/11 THEO MẪU KHỐI 🔥 HOT (Tom duyệt
     ảnh chụp sec-hot, áp thống nhất toàn bảng):
     (1) KHUNG ĐẦU KHỐI zchip màu theo trạng thái: MÃ · trạng thái ·
@@ -9414,6 +9414,11 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
             ztxt = ztxt.replace(
                 f'<span class="ai36tk">{u}</span>',
                 f'<span class="ai36tk">👑 {u}</span>', 1)
+        if badges:
+            # HUY HIỆU NGUỒN (tổng hợp 7 mục — Tom duyệt 09/12 ~11:00)
+            ztxt = ztxt.replace(
+                "</span>",
+                f'</span><span class="levsrc">{badges}</span>', 1)
         lines.append(f'<div class="zchip {zcls}" data-achip="{u}">'
                      f'{ztxt}</div>')
         # HIGHLIGHT 4 Ô kiểu Cổ tức (Tom lệnh 01/12 — mục Đòn Bẩy
@@ -9423,12 +9428,11 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
         _pl = _zone_pills_z(z, upx, name_chip=_name_chip_gold(u))
         if _pl:
             lines.append(_pl)
-        # KHUÔN HIỆN ĐẠI (09/12): thanh vị trí giá + dòng khoảng cách
-        # ngay dưới dải pill mã gốc — cùng _pos_bar_html toàn bảng,
-        # kèm chấm mờ giá đóng hôm qua (từ % ngày của mã gốc).
-        _bar = _pos_bar_html(z, upx, prev=_prev_close(upx, upct))
-        if _bar:
-            lines.append(_bar)
+        # THANH VỊ TRÍ: từ spec tổng hợp 09/12 ~11:00, khối đòn bẩy
+        # chỉ có ĐÚNG 1 thanh — thanh của XE (dải pill + chấm của
+        # chính xe, số dịch) gắn ở dòng xe đầu tiên bên dưới; thanh
+        # mã gốc KHÔNG gắn ở đây nữa (đã có ở mục nhà của mã gốc,
+        # tránh lặp như vụ ANT/SKHY 09:54).
         # VOLUME HIỆN ĐẠI (Tom lệnh 09/12 ~10:34): dòng + thanh volume
         # cho mã gốc ngay dưới thanh vị trí; volume của từng xe gắn
         # dạng chữ vào dòng xe ở dưới (cache 10 phút — không fetch
@@ -9437,8 +9441,10 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
         if _vl:
             lines.append(_vl)
     else:
-        lines.append(f'<div class="zchip zchip-n">{u} · ⚪ CHƯA CÓ VÙNG '
-                     f'· Giá {_lt_money(upx)}</div>')
+        _bdg = (f'<span class="levsrc">{badges}</span>' if badges
+                else "")
+        lines.append(f'<div class="zchip zchip-n">{u}{_bdg} · ⚪ '
+                     f'CHƯA CÓ VÙNG · Giá {_lt_money(upx)}</div>')
         _vl = _vol_line_html(u, _vd)
         if _vl:
             lines.append(_vl)
@@ -9447,6 +9453,7 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
             'color:#111;font-weight:900;padding:1px 7px;'
             f'border-radius:5px">{u}</span>')
     # (2) dòng xe
+    _veh_bar_used = [False]
     for v in vehs:
         if v not in px:
             continue
@@ -9513,9 +9520,16 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
                                 name_chip=_name_chip_sky(v))
             if _vp:
                 body += f"<br>{_vp}"
-            # FIX TRÙNG THANH (Tom bắt lỗi 09/12 ~09:54): dòng xe KHÔNG
-            # gắn thanh vị trí riêng nữa — 1 khối chỉ 1 thanh của mã
-            # gốc; xe giữ dạng chữ (Vùng dịch · Chốt · Cắt xe ở trên).
+            # THANH VỊ TRÍ CỦA CHÍNH XE (spec tổng hợp 09/12 ~11:00):
+            # chỉ xe ĐẦU TIÊN có vùng dịch trong khối mang thanh (1
+            # khối = 1 thanh, nhãn là số dịch của xe — không lẫn với
+            # thanh mã gốc ở mục nhà như vụ trùng 09:54).
+            if not _veh_bar_used[0]:
+                _vbar = _pos_bar_html(
+                    _vz, vpx, prev=_prev_close(vpx, vpct))
+                if _vbar:
+                    body += f"<br>{_vbar}"
+                    _veh_bar_used[0] = True
             # 05/11 (audit điểm 10): số dịch là SNAPSHOT tại lượt refresh
             # này — poller/streamer chỉ cập nhật GIÁ xe (data-px) chứ
             # không tính lại số dịch giữa 2 lượt, nên phải ghi rõ giờ
@@ -9528,10 +9542,50 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
     role = LEV_SELF.get(u)
     if role:
         lines.append(f"<br>{role} — khối cặp đòn bẩy")
-    # (4) chân khối
+    # (4) chân khối + ghi chú kỷ luật Sổ 3 (spec tổng hợp 09/12
+    # ~11:00: xe đòn bẩy chỉ daytrade/swing ngắn, cắt cứng theo phiên)
+    lines.append('<br><span class="t">⚠️ Sổ 3 — xe đòn bẩy chỉ '
+                 'daytrade/swing 1–3 phiên · cắt cứng theo phiên · '
+                 'không giữ qua earnings mã gốc</span>')
     lines.append(f'<br><span class="t">Giá trực tiếp • cập nhật '
                  f'{stamp}</span></div>')
     return "".join(lines)
+
+
+_LEV_SRC_SECTIONS = (("sec-bauvat", "💎"), ("sec-boom", "💥"),
+                     ("sec-preboom", "🚀"), ("sec-hot", "🔥"),
+                     ("sec-daytrade", "⚡"), ("sec-swing", "📈"),
+                     ("sec-longterm", "🌳"))
+
+
+def _source_membership(h):
+    """TỔNG HỢP NGUỒN cho mục Đòn Bẩy (Tom duyệt 09/12 ~11:00): quét
+    7 mục nguồn (Báu Vật · Bùng Nổ · Sắp Bùng Nổ · HOT · Daytrade ·
+    Swing · Long Term) -> {ticker: [huy hiệu nguồn theo thứ tự]}.
+    Nhận diện mã qua data-achip / data-ticker / chip cn-tk."""
+    mem = {}
+    for sid, badge in _LEV_SRC_SECTIONS:
+        try:
+            b = _sec_bounds(h, sid)
+            if not b:
+                continue
+            seg = h[b[0]:b[1]]
+            ticks = set(re.findall(
+                r'data-achip="([A-Z0-9.\-]{1,7})"', seg))
+            ticks |= set(re.findall(
+                r'data-ticker="([A-Z0-9.\-]{1,7})"', seg))
+            ticks |= set(re.findall(
+                r'class="cn-tk">(?:👑 )?([A-Z0-9.\-]{1,7})<', seg))
+            ticks |= set(re.findall(
+                r'<span class="ai36tk">(?:👑 )?([A-Z0-9.\-]{1,7})'
+                r'</span>', seg))
+            for t in ticks:
+                lst = mem.setdefault(t, [])
+                if badge not in lst:
+                    lst.append(badge)
+        except Exception:
+            continue
+    return mem
 
 
 def update_leverage_pairs(h, prices):
@@ -9582,6 +9636,15 @@ def update_leverage_pairs(h, prices):
                    ".levhot .levhot-g{font-size:15.5px;margin-top:0}"
                    ".levhot-def{font-size:13.5px;opacity:.88;"
                    "margin:2px 0 2px;line-height:1.45}")
+            i = h.find("</style>")
+            if i > 0:
+                h = h[:i] + css + h[i:]
+        if ".levnovehsum{" not in h:
+            css = (".levnovehsum{font-size:13.5px;color:#aeb9d6;"
+                   "border:1.5px dashed #475569;border-radius:8px;"
+                   "padding:6px 9px;margin:2px 0 8px;"
+                   "background:rgba(71,85,105,.12)}"
+                   ".levsrc{font-size:13px;margin-left:5px}")
             i = h.find("</style>")
             if i > 0:
                 h = h[:i] + css + h[i:]
@@ -9642,11 +9705,22 @@ def update_leverage_pairs(h, prices):
                 px.update(_g)
             except Exception:
                 pass
+        # TỔNG HỢP 7 MỤC (Tom duyệt 09/12 ~11:00): chỉ mã ĐANG CÓ
+        # MẶT ở ≥1 mục nguồn mới dựng khối tổng hợp (kèm huy hiệu
+        # nguồn); mã rớt hết mục nguồn thì rớt khỏi mục này. LNT giữ
+        # ngoại lệ canh chung đã có từ trước.
+        _mem = _source_membership(h)
+        try:
+            _vd_all = _vol_data([u for u in groups if u in _mem])
+        except Exception:
+            _vd_all = {}
         order = {"IN": 0, "BELOW": 1, "ABOVE": 2, "PAUSED": 3,
                  "BROKEN": 4, "NOZONE": 5}
         rows = []
         for u, vehs in list(groups.items()) + [("LNT", [])]:
             if u not in px:
+                continue
+            if u != "LNT" and u not in _mem:
                 continue
             # 13/11 (Tom lệnh đưa AMDL vào Đòn Bẩy — dựng lại phát hiện
             # builder KHÔNG lọc _excluded: APP/CRML/MRNA/NET sẽ quay lại
@@ -9665,10 +9739,18 @@ def update_leverage_pairs(h, prices):
             else:
                 st = "NOZONE"
             rows.append((order[st], u, vehs, z, st, paused, upx, upct))
-        rows.sort(key=lambda r: (r[0], r[1]))
+        # XẾP THEO ĐỘ MẠNH trong cùng nhóm trạng thái vùng: % ngày +
+        # pace volume ×2 (mã đang chạy + tiền vào lên trước).
+        def _strength(r):
+            _d = _vd_all.get(r[1])
+            _pace = _d[0] if _d else 0.0
+            return (r[7] or 0.0) + _pace * 2.0
+        rows.sort(key=lambda r: (r[0], -_strength(r), r[1]))
         blocks = []
         for _o, u, vehs, z, st, paused, upx, upct in rows:
-            blk = _lev_pair_block(u, vehs, z, st, paused, upx, upct, px)
+            blk = _lev_pair_block(
+                u, vehs, z, st, paused, upx, upct, px,
+                badges="".join(_mem.get(u, [])))
             if u == "LNT":
                 blk = blk.replace(
                     '<br><span class="t">Giá trực tiếp',
@@ -9697,7 +9779,8 @@ def update_leverage_pairs(h, prices):
                         _m = re.search(r'baseflash[^>]*>([A-Z]{2,6})<', full)
                         if _m:
                             _t = _m.group(1)
-                    if _t and _t not in _have:
+                    if _t and _t not in _have and (
+                            _t in _mem or _t == "LNT"):
                         _kept.append(full)
                     return full
 
@@ -9797,7 +9880,20 @@ def update_leverage_pairs(h, prices):
                       file=sys.stderr)
         except Exception as _he:
             print(f"  ! leverage hot strip: {_he}", file=sys.stderr)
-        inner = "".join(blocks) + LEV_PAIR_JS
+        # DÒNG TỔNG KẾT mã nguồn CHƯA CÓ XE 2X THẬT (Tom duyệt 09/12
+        # ~11:00 — không dựng khối, chỉ 1 dòng cuối vùng LEV-PAIRS để
+        # biết đã quét qua): mã nguồn không có xe qua đối chiếu
+        # LEV_MAP (không nằm trong groups).
+        _noveh = sorted(t for t in _mem
+                        if t not in groups and t != "LNT")
+        _sum_html = ""
+        if _noveh:
+            _sum_html = (
+                '<div class="levnovehsum">Chưa có xe 2x: '
+                + " · ".join(_noveh)
+                + " (đã quét qua 7 mục nguồn — không có xe 2x thật "
+                  "đã kiểm chứng nên không dựng khối)</div>")
+        inner = "".join(blocks) + _sum_html + LEV_PAIR_JS
         rendered = "<!-- LEV-PAIRS -->" + inner + "<!-- /LEV-PAIRS -->"
         if "<!-- LEV-PAIRS -->" in seg:
             seg = re.sub(r"<!-- LEV-PAIRS -->.*?<!-- /LEV-PAIRS -->",
