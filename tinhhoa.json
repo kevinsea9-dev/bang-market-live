@@ -1,6 +1,61 @@
 {
  "entries": [
   {
+   "ticker": "CHWY",
+   "name": "Chewy, Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.19,
+   "rev_est": "$3.34B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TradingView/Finviz 08/12: EPS GAAP $0,19; DT $3,34 tỷ). ⚠️ Zacks/Earnings Whispers ghi non-GAAP $0,38 — đối chiếu khi điền số thật. Điểm nhìn: Q3 — doanh số + biên; công ty guide DT $3,323–3,358 tỷ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "CPB",
+   "name": "The Campbell's Company",
+   "date": "2026-12-09",
+   "when": "T4 09/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.44,
+   "rev_est": "$2.57B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (Zacks 08/12: EPS $0,44; DT ~$2,57 tỷ; TradingView/Finviz ghi $0,42/$2,56 tỷ). Điểm nhìn: Q1 FY27 — quý đáy theo guidance (EPS -43% YoY), biên gộp + giá bán/snack; FY27 guide EPS $1,65–1,80. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 AMC",
+   "status": "PENDING",
+   "eps_est": 3.83,
+   "rev_est": "$34.89B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (TradingView/AlphaStreet/TipRanks/Zacks 08/12: EPS $3,83; DT $34,89 tỷ). Điểm nhìn: Q4 FY26 — DT AI chip $21,7 tỷ (kỳ vọng +236% YoY) + hướng dẫn FY27; công ty tự guide DT ~$34,8 tỷ, biên gộp ~73%. 🟢 CÓ VÙNG Sổ 1 $290–305 / Chốt $320→$350 / Cắt đóng <$280 (vùng chờ có điều kiện — giữ đóng ≥$290 + lấy lại $311,50). ⚠️ Cùng ngày FOMC quyết định 11:00 PT + hạn nộp 10-Q của NVDA — tâm điểm AI cả phiên."
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 AMC",
+   "status": "PENDING",
+   "eps_est": 6.33,
+   "rev_est": "$6.83B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TipRanks/Zacks 08/12: EPS $6,33; DT $6,83 tỷ; công ty guide EPS $6,30–6,35, DT $6,80–6,85 tỷ). Điểm nhìn: Q4 FY26 — tăng trưởng ARR/RPO + tiền thu AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "PLAY",
+   "name": "Dave & Buster's Entertainment, Inc.",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "PENDING",
+   "eps_est": -1.44,
+   "rev_est": "$447.8M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS -$1,46; DT $457,1 triệu). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): PLAY báo T3 08/12 ~07:00 ET theo TradingView 01/12; ⚠️ MarketBeat vẫn ước tính 12/14 — cần đối chiếu lại ở lượt 13:37/Cú Đêm. Đã dời entry sang 08/12.] [05:37 PT 08/12 (làn chốt 05:37): ⚠️ DỜI NGÀY — PLAY KHÔNG báo cáo hôm nay: MarketBeat/Finviz 08/12 ghi kỳ báo cáo tiếp theo 14/12 AMC (ước tính, chưa có xác nhận của công ty); premarket phẳng −0,2%. Kỳ vọng cập nhật: EPS −$1,44 / DT $447,8M. Đã dời entry sang 14/12.]"
+  },
+  {
    "ticker": "DBI",
    "name": "Designer Brands Inc.",
    "date": "2026-12-08",
@@ -199,61 +254,6 @@
    "essence": "EPS non-GAAP $0,89 vượt xa $0,42, DT kỷ lục $549,5M vượt ~$509,8M; backlog kỷ lục $2,0 tỷ (+80% YoY), đơn hàng $1,2 tỷ, book-to-bill 2,2; nâng guidance FY27 toàn diện.",
    "audio": "earnings-avav-2026-12-08.mp3",
    "audio_en": "earnings-avav-2026-12-08-en.mp3"
-  },
-  {
-   "ticker": "AVGO",
-   "name": "Broadcom Inc.",
-   "date": "2026-12-09",
-   "when": "T4 09/12 AMC",
-   "status": "PENDING",
-   "eps_est": 3.83,
-   "rev_est": "$34.89B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (TradingView/AlphaStreet/TipRanks/Zacks 08/12: EPS $3,83; DT $34,89 tỷ). Điểm nhìn: Q4 FY26 — DT AI chip $21,7 tỷ (kỳ vọng +236% YoY) + hướng dẫn FY27; công ty tự guide DT ~$34,8 tỷ, biên gộp ~73%. 🟢 CÓ VÙNG Sổ 1 $290–305 / Chốt $320→$350 / Cắt đóng <$280 (vùng chờ có điều kiện — giữ đóng ≥$290 + lấy lại $311,50). ⚠️ Cùng ngày FOMC quyết định 11:00 PT + hạn nộp 10-Q của NVDA — tâm điểm AI cả phiên."
-  },
-  {
-   "ticker": "ADBE",
-   "name": "Adobe Inc.",
-   "date": "2026-12-09",
-   "when": "T4 09/12 AMC",
-   "status": "PENDING",
-   "eps_est": 6.33,
-   "rev_est": "$6.83B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TipRanks/Zacks 08/12: EPS $6,33; DT $6,83 tỷ; công ty guide EPS $6,30–6,35, DT $6,80–6,85 tỷ). Điểm nhìn: Q4 FY26 — tăng trưởng ARR/RPO + tiền thu AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
-   "ticker": "CHWY",
-   "name": "Chewy, Inc.",
-   "date": "2026-12-09",
-   "when": "T4 09/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.19,
-   "rev_est": "$3.34B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TradingView/Finviz 08/12: EPS GAAP $0,19; DT $3,34 tỷ). ⚠️ Zacks/Earnings Whispers ghi non-GAAP $0,38 — đối chiếu khi điền số thật. Điểm nhìn: Q3 — doanh số + biên; công ty guide DT $3,323–3,358 tỷ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
-   "ticker": "CPB",
-   "name": "The Campbell's Company",
-   "date": "2026-12-09",
-   "when": "T4 09/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.44,
-   "rev_est": "$2.57B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (Zacks 08/12: EPS $0,44; DT ~$2,57 tỷ; TradingView/Finviz ghi $0,42/$2,56 tỷ). Điểm nhìn: Q1 FY27 — quý đáy theo guidance (EPS -43% YoY), biên gộp + giá bán/snack; FY27 guide EPS $1,65–1,80. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
-   "ticker": "PLAY",
-   "name": "Dave & Buster's Entertainment, Inc.",
-   "date": "2026-12-14",
-   "when": "T2 14/12 AMC",
-   "status": "PENDING",
-   "eps_est": -1.44,
-   "rev_est": "$447.8M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS -$1,46; DT $457,1 triệu). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): PLAY báo T3 08/12 ~07:00 ET theo TradingView 01/12; ⚠️ MarketBeat vẫn ước tính 12/14 — cần đối chiếu lại ở lượt 13:37/Cú Đêm. Đã dời entry sang 08/12.] [05:37 PT 08/12 (làn chốt 05:37): ⚠️ DỜI NGÀY — PLAY KHÔNG báo cáo hôm nay: MarketBeat/Finviz 08/12 ghi kỳ báo cáo tiếp theo 14/12 AMC (ước tính, chưa có xác nhận của công ty); premarket phẳng −0,2%. Kỳ vọng cập nhật: EPS −$1,44 / DT $447,8M. Đã dời entry sang 14/12.]"
   },
   {
    "ticker": "MOMO",
