@@ -10936,6 +10936,22 @@ def assembly_gates(h, prices, repo_dir=None):
     return h, rep
 
 
+def _earnings_guard_apply(h):
+    """🛡️ CHỐT TỰ LÀNH MỤC EARNINGS (Tom duyệt 9/12/2026): ngay trước
+    mỗi lượt ghi canon, đối chiếu mục EARNINGS EPS trong h với
+    tinhhoa.json; lệch (nhãn NGÀY MAI sai ngày / thiếu entry / entry
+    lạ) thì dựng lại khối bằng renderer chính chủ. FAIL-OPEN: mọi lỗi
+    của chốt đều giữ nguyên h — chốt không bao giờ được chặn lượt ghi."""
+    try:
+        import earnings_guard as _eg
+        h2, _fixed, _reasons = _eg.guard(h)
+        if _fixed:
+            print(f"  🛡️ earnings-guard TỰ SỬA: {_reasons}", flush=True)
+        return h2
+    except Exception as _e:
+        print(f"  ! earnings-guard skip ({_e})", file=sys.stderr)
+        return h
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -11111,6 +11127,7 @@ def main():
         h = convert_longterm_blocks(h)
         h = _sync_modern_extras(h)
         h = dash_top_merge(h)
+        h = _earnings_guard_apply(h)
         # GHI QUA CỔNG DUY NHẤT board_io: flock + version guard + ghi
         # nguyên tử + stamp trong lock. STALE -> bỏ lượt, không ghi đè
         # bản mới (lượt cron 5 phút sau chạy lại từ bản mới).
@@ -11499,6 +11516,7 @@ def main():
     # · HOT · Sắp Bùng Nổ · Bùng Nổ · Crypto · Báu Vật).
     h = _sync_modern_extras(h)
     h = dash_top_merge(h)
+    h = _earnings_guard_apply(h)
     # GHI QUA CỔNG DUY NHẤT board_io (xem chú thích nhánh lite).
     okw, _vres = board_io.write_canon(h, _base_version)
     if not okw:
