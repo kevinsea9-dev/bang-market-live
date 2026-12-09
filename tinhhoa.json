@@ -16,7 +16,9 @@
    "guidance": "Giữ nguyên EPS điều chỉnh FY26 $0,47–0,52; DT cả năm ngang tới −1%.",
    "reaction_pct": "+0.5% AH vs đóng $4,38 (+6,8% cả phiên)",
    "price_after": 4.4,
-   "essence": "EPS điều chỉnh $0,31 vượt ~$0,25, DT $755,4M hụt nhẹ ~$760,6M; doanh số cùng cửa hàng −1,9% nhưng biên gộp cải thiện 45,9%; giữ nguyên hướng dẫn EPS cả năm."
+   "essence": "EPS điều chỉnh $0,31 vượt ~$0,25, DT $755,4M hụt nhẹ ~$760,6M; doanh số cùng cửa hàng −1,9% nhưng biên gộp cải thiện 45,9%; giữ nguyên hướng dẫn EPS cả năm.",
+   "audio": "earnings-dbi-2026-12-08.mp3",
+   "audio_en": "earnings-dbi-2026-12-08-en.mp3"
   },
   {
    "ticker": "BRC",
@@ -34,7 +36,9 @@
    "guidance": "Giữ nguyên FY27: EPS điều chỉnh $6,25–6,75 (kèm ~$0,80 từ IPS); HĐQT duyệt mua lại thêm $100M (6/12).",
    "reaction_pct": "+4.0% vs đóng hôm qua $77,04 (thanh khoản mỏng)",
    "price_after": 80.13,
-   "essence": "EPS điều chỉnh $1,60 vượt $1,41 (+14%), DT $726,4M vượt $713,8M nhờ thương vụ IPS (+79% YoY, tăng trưởng hữu cơ 9%); lợi nhuận hoạt động GAAP giảm do chi phí mua lại — hướng dẫn FY27 giữ nguyên."
+   "essence": "EPS điều chỉnh $1,60 vượt $1,41 (+14%), DT $726,4M vượt $713,8M nhờ thương vụ IPS (+79% YoY, tăng trưởng hữu cơ 9%); lợi nhuận hoạt động GAAP giảm do chi phí mua lại — hướng dẫn FY27 giữ nguyên.",
+   "audio": "earnings-brc-2026-12-08.mp3",
+   "audio_en": "earnings-brc-2026-12-08-en.mp3"
   },
   {
    "ticker": "AZO",
@@ -52,7 +56,9 @@
    "guidance": "Chưa có hướng dẫn mới — call 10:00 ET hôm nay (8/12).",
    "reaction_pct": "-6.1% vs đóng hôm qua $3.237,06 (thanh khoản mỏng)",
    "price_after": 3040.48,
-   "essence": "EPS $37,51 vượt ~$35,2, DT $4,96 tỷ vượt $4,94 tỷ; doanh số cùng cửa hàng +3,7% (nội địa +3,5%), mảng DIY cải thiện nhờ số giao dịch tăng."
+   "essence": "EPS $37,51 vượt ~$35,2, DT $4,96 tỷ vượt $4,94 tỷ; doanh số cùng cửa hàng +3,7% (nội địa +3,5%), mảng DIY cải thiện nhờ số giao dịch tăng.",
+   "audio": "earnings-azo-2026-12-08.mp3",
+   "audio_en": "earnings-azo-2026-12-08-en.mp3"
   },
   {
    "ticker": "SUNB",
@@ -70,7 +76,9 @@
    "guidance": "NÂNG FY27: DT +10,5–12,5%, EBITDA điều chỉnh $5,15–5,27 tỷ; cổ tức quý $0,30/cp.",
    "reaction_pct": "+4.7% premarket (thanh khoản mỏng)",
    "price_after": 84.4,
-   "essence": "Kỷ lục Q2: EPS điều chỉnh $1,42 vượt $1,27 (+12%), DT $3,34 tỷ vượt ~$3,23 tỷ; cho thuê chuyên dụng +25,7%; nâng guidance FY27."
+   "essence": "Kỷ lục Q2: EPS điều chỉnh $1,42 vượt $1,27 (+12%), DT $3,34 tỷ vượt ~$3,23 tỷ; cho thuê chuyên dụng +25,7%; nâng guidance FY27.",
+   "audio": "earnings-sunb-2026-12-08.mp3",
+   "audio_en": "earnings-sunb-2026-12-08-en.mp3"
   },
   {
    "ticker": "SAIL",
@@ -88,7 +96,9 @@
    "guidance": "Q4: DT $350,5–354,5M + EPS điều chỉnh $0,10–0,11 (ngang kỳ vọng); nâng hướng dẫn lợi nhuận hoạt động điều chỉnh FY27 lên $245–246M.",
    "reaction_pct": "+4.5% vs đóng hôm qua $23,57 (thanh khoản mỏng)",
    "price_after": 24.63,
-   "essence": "EPS điều chỉnh $0,08 đúng kỳ vọng, DT $328,6M (+17%) nhích trên FactSet; SaaS ARR +37% lên $916M, ARR từ AI vượt $120M (vượt mục tiêu cả năm $100M); nâng hướng dẫn lợi nhuận FY27."
+   "essence": "EPS điều chỉnh $0,08 đúng kỳ vọng, DT $328,6M (+17%) nhích trên FactSet; SaaS ARR +37% lên $916M, ARR từ AI vượt $120M (vượt mục tiêu cả năm $100M); nâng hướng dẫn lợi nhuận FY27.",
+   "audio": "earnings-sail-2026-12-08.mp3",
+   "audio_en": "earnings-sail-2026-12-08-en.mp3"
   },
   {
    "ticker": "GME",
@@ -106,7 +116,9 @@
    "guidance": "Không có hướng dẫn mới trong bản tin Q3.",
    "reaction_pct": "-3.97% AH (thanh khoản mỏng)",
    "price_after": 24.4,
-   "essence": "EPS điều chỉnh $0,30 (kỳ vọng $0,29 theo entry / $0,37 TipRanks / $0,20 MarketBeat — nguồn không thống nhất), DT $746M −9,1% YoY (kỳ vọng $771,6M); đồ sưu tầm +47% lên $376,6M (50,5% tổng DT), lợi nhuận hoạt động kỷ lục Q3 $163,7M, biên 21,9%; tiền mặt $5,2 tỷ + cổ phiếu eBay $5,3 tỷ."
+   "essence": "EPS điều chỉnh $0,30 (kỳ vọng $0,29 theo entry / $0,37 TipRanks / $0,20 MarketBeat — nguồn không thống nhất), DT $746M −9,1% YoY (kỳ vọng $771,6M); đồ sưu tầm +47% lên $376,6M (50,5% tổng DT), lợi nhuận hoạt động kỷ lục Q3 $163,7M, biên 21,9%; tiền mặt $5,2 tỷ + cổ phiếu eBay $5,3 tỷ.",
+   "audio": "earnings-gme-2026-12-08.mp3",
+   "audio_en": "earnings-gme-2026-12-08-en.mp3"
   },
   {
    "ticker": "CASY",
@@ -124,7 +136,9 @@
    "guidance": "NÂNG FY27: EBITDA +10–12% (từ 8–10%); same-store sales trong cửa hàng +3–4,5%; mở ~140 cửa hàng (Business Wire 08/12).",
    "reaction_pct": "-2.01% AH (thanh khoản mỏng)",
    "price_after": 706.0,
-   "essence": "EPS $5,95 vượt kỳ vọng ~$5,74–5,77, DT ~$5,9 tỷ vượt ~$5,59 tỷ; cổ phiếu vẫn -2,0% AH — thị trường chờ cập nhật hướng dẫn FY27 trong call sáng mai."
+   "essence": "EPS $5,95 vượt kỳ vọng ~$5,74–5,77, DT ~$5,9 tỷ vượt ~$5,59 tỷ; cổ phiếu vẫn -2,0% AH — thị trường chờ cập nhật hướng dẫn FY27 trong call sáng mai.",
+   "audio": "earnings-casy-2026-12-08.mp3",
+   "audio_en": "earnings-casy-2026-12-08-en.mp3"
   },
   {
    "ticker": "LULU",
@@ -142,7 +156,9 @@
    "guidance": "CẮT: FY26 DT hạ còn $10,26–10,36 tỷ (từ $10,35–10,50 tỷ); Q4 EPS guide $3,26–3,48 (non-GAAP, dưới kỳ vọng $4,13), DT Q4 $3,03–3,13 tỷ (dưới $3,3 tỷ); thoái khỏi mảng giày dép H1/2027, chi phí ~$30–35M; tăng mua lại thêm $1 tỷ.",
    "reaction_pct": "-6.9% AH (thanh khoản mỏng)",
    "price_after": 89.45,
-   "essence": "EPS $1,74 vượt xa $1,01 (gồm $0,56 hoàn thuế quan IEEPA), DT $2,34 tỷ vượt nhẹ $2,31 tỷ — nhưng cắt guidance cả năm + Q4, doanh số cùng cửa hàng -13% (Bắc Mỹ -19%), thoái mảng giày dép; cổ phiếu -5,8% AH."
+   "essence": "EPS $1,74 vượt xa $1,01 (gồm $0,56 hoàn thuế quan IEEPA), DT $2,34 tỷ vượt nhẹ $2,31 tỷ — nhưng cắt guidance cả năm + Q4, doanh số cùng cửa hàng -13% (Bắc Mỹ -19%), thoái mảng giày dép; cổ phiếu -5,8% AH.",
+   "audio": "earnings-lulu-2026-12-08.mp3",
+   "audio_en": "earnings-lulu-2026-12-08-en.mp3"
   },
   {
    "ticker": "SNPS",
@@ -160,7 +176,9 @@
    "guidance": "Q1 FY27: DT $2,825–2,875M, EPS non-GAAP $5,24–5,30; FY27: DT $11,10–11,20 tỷ, EPS non-GAAP $19,04–19,12 — giữ nguyên hướng dẫn Investor Day.",
    "reaction_pct": "+6.0% AH (thanh khoản mỏng)",
    "price_after": 445.1,
-   "essence": "EPS non-GAAP $4,42 vượt $4,12 (+7%), DT kỷ lục $2,612 tỷ vượt $2,56 tỷ; backlog kỷ lục ~$14 tỷ (+$3 tỷ QoQ), Ansys đóng góp $3,03 tỷ cả năm FY26; hướng dẫn FY27 giữ nguyên."
+   "essence": "EPS non-GAAP $4,42 vượt $4,12 (+7%), DT kỷ lục $2,612 tỷ vượt $2,56 tỷ; backlog kỷ lục ~$14 tỷ (+$3 tỷ QoQ), Ansys đóng góp $3,03 tỷ cả năm FY26; hướng dẫn FY27 giữ nguyên.",
+   "audio": "earnings-snps-2026-12-08.mp3",
+   "audio_en": "earnings-snps-2026-12-08-en.mp3"
   },
   {
    "ticker": "AVAV",
@@ -178,7 +196,9 @@
    "guidance": "NÂNG FY27: DT $2,175–2,275 tỷ (từ $2,125–2,225 tỷ), EPS non-GAAP $3,50–3,82 (từ $3,02–3,34), EBITDA điều chỉnh $315–335M, lợi nhuận ròng $38–54M.",
    "reaction_pct": "+14.4% AH (thanh khoản mỏng)",
    "price_after": 119.69,
-   "essence": "EPS non-GAAP $0,89 vượt xa $0,42, DT kỷ lục $549,5M vượt ~$509,8M; backlog kỷ lục $2,0 tỷ (+80% YoY), đơn hàng $1,2 tỷ, book-to-bill 2,2; nâng guidance FY27 toàn diện."
+   "essence": "EPS non-GAAP $0,89 vượt xa $0,42, DT kỷ lục $549,5M vượt ~$509,8M; backlog kỷ lục $2,0 tỷ (+80% YoY), đơn hàng $1,2 tỷ, book-to-bill 2,2; nâng guidance FY27 toàn diện.",
+   "audio": "earnings-avav-2026-12-08.mp3",
+   "audio_en": "earnings-avav-2026-12-08-en.mp3"
   },
   {
    "ticker": "AVGO",
@@ -277,11 +297,11 @@
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-12-07.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-07 — 3 mã, ~7 phút"
+  "file": "playlist-earnings-2026-12-08.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-08 — 10 mã, ~25 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-12-07-en.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-07 (EN) — 3 mã, ~7 phút"
+  "file": "playlist-earnings-2026-12-08-en.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-08 (EN) — 10 mã, ~27 phút"
  }
 }
