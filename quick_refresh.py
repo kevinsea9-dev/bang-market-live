@@ -4292,6 +4292,189 @@ def _exdiv_data(tickers):
     return m
 
 
+# =====================================================================
+# 👑 TOP MÃ MẠNH NHẤT HÔM NAY (Tom duyệt 09/12 ~10:44): dải trên cùng
+# bảng (sec-top, ngay trước Báu Vật) + huy hiệu 👑 trong các mục nhà.
+# ĐIỂM MẠNH minh bạch: (a) RS = % ngày − % SPY/QQQ (lấy chỉ số mạnh
+# hơn) ×4 (trần 12%) · (b) volume pace ×9 (trần 3×) · (c) điểm vùng:
+# trong vùng +25 · sát vùng ≤2% +15. ĐIỀU KIỆN CỨNG: có vùng duyệt +
+# giá trong/sát vùng + RS dương + chưa gãy cắt — mã chỉ nóng không
+# vùng thì để mục HOT lo. Tối đa 5 mã. Cập nhật trong
+# normalize_unified_blocks (mỗi lượt refresh; tính lại điểm khi file
+# top_strength.json quá 4 phút) — KHÔNG job mới. 🔴 = dải THEO DÕI
+# độ mạnh, ghi rõ không phải tín hiệu mua.
+_TOP_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "top_strength.json")
+_TOP_TICKERS = set()
+
+
+def _top_tickers():
+    """Set mã đang ở TOP — đọc file đã lưu (tươi ≤25 phút) cho các
+    renderer ngoài process (boom/preboom/lev), fallback biến nhớ."""
+    import time as _tm
+    try:
+        d = json.load(open(_TOP_PATH))
+        if _tm.time() - float(d.get("epoch", 0)) <= 1500:
+            return set(d.get("tickers", []))
+    except Exception:
+        pass
+    return set(_TOP_TICKERS)
+
+
+def _compute_top_strength(prices, zones):
+    """Tính TOP 5 + ghi top_strength.json. Trả list rows."""
+    import time as _tm
+    spy = prices.get("SPY") or (None, 0.0)
+    qqq = prices.get("QQQ") or (None, 0.0)
+    bench = max(float(spy[1] or 0.0), float(qqq[1] or 0.0))
+    cands = []
+    for t, z in zones.items():
+        if t.startswith("_") or not isinstance(z, dict):
+            continue
+        if not z.get("entry") or not z.get("cut"):
+            continue
+        pv = prices.get(t)
+        if not pv or not pv[0] or pv[1] is None:
+            continue
+        try:
+            px, pct = float(pv[0]), float(pv[1])
+            lo, hi = float(z["entry"][0]), float(z["entry"][1])
+            cut = float(z["cut"])
+        except Exception:
+            continue
+        if px <= cut:
+            continue
+        if lo <= px <= hi:
+            zpts, zlab = 25, "trong vùng duyệt"
+        elif px < lo and (lo - px) / lo <= 0.02:
+            zpts, zlab = 15, "sát vùng (dưới ≤2%)"
+        elif px > hi and (px - hi) / hi <= 0.02:
+            zpts, zlab = 15, "sát vùng (trên ≤2%)"
+        else:
+            continue
+        rs = pct - bench
+        if rs <= 0:
+            continue
+        cands.append({"t": t, "px": px, "pct": pct, "rs": rs,
+                      "zpts": zpts, "zlab": zlab, "z": z})
+    cands.sort(key=lambda r: -r["rs"])
+    try:
+        vd = _vol_data([c["t"] for c in cands[:30]])
+    except Exception:
+        vd = {}
+    for c in cands:
+        d = vd.get(c["t"])
+        c["pace"] = d[0] if d else 0.0
+        c["score"] = round(min(c["rs"], 12.0) * 4.0
+                           + min(c["pace"], 3.0) * 9.0 + c["zpts"], 1)
+    cands.sort(key=lambda r: -r["score"])
+    top = cands[:5]
+    global _TOP_TICKERS
+    _TOP_TICKERS = {c["t"] for c in top}
+    try:
+        json.dump({"epoch": _tm.time(),
+                   "ts": now_pt().strftime("%H:%M PT %d/%m"),
+                   "bench": bench,
+                   "tickers": [c["t"] for c in top],
+                   "rows": [{k: c[k] for k in
+                             ("t", "score", "rs", "pace", "zlab")}
+                            for c in top]},
+                  open(_TOP_PATH, "w"))
+    except Exception:
+        pass
+    return top
+
+
+def _top_rows_cached(prices, zones):
+    """Rows TOP cho lượt này: file quá 4 phút -> tính lại; còn tươi
+    -> dùng rows đã lưu (điểm ≤4 phút tuổi, giá lấy tươi khi dựng)."""
+    import time as _tm
+    try:
+        d = json.load(open(_TOP_PATH))
+        if _tm.time() - float(d.get("epoch", 0)) <= 240:
+            global _TOP_TICKERS
+            _TOP_TICKERS = set(d.get("tickers", []))
+            return d.get("rows", []), d.get("bench", 0.0)
+    except Exception:
+        pass
+    top = _compute_top_strength(prices, zones)
+    spy = prices.get("SPY") or (None, 0.0)
+    qqq = prices.get("QQQ") or (None, 0.0)
+    bench = max(float(spy[1] or 0.0), float(qqq[1] or 0.0))
+    return ([{k: c[k] for k in ("t", "score", "rs", "pace", "zlab")}
+             for c in top], bench)
+
+
+def _build_top_strip(rows, bench, prices, zones):
+    """Dựng dải sec-top (marker TOP-AUTO) từ rows + giá tươi."""
+    regime = ""
+    try:
+        regime = json.load(open(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "regime_state.json"))).get("regime", "")
+    except Exception:
+        regime = ""
+    stamp = now_pt().strftime("%H:%M PT %d/%m")
+    note = (f"🏆 Điểm mạnh = RS (% ngày − SPY/QQQ {bench:+.1f}%) ×4 "
+            f"+ pace volume ×9 + điểm vùng (trong vùng +25 · sát "
+            f"≤2% +15) · chỉ mã có vùng duyệt + RS dương · cập nhật "
+            f"{stamp}")
+    if regime == "RED":
+        note += (" · 🔴 PHÒNG THỦ: dải THEO DÕI độ mạnh — KHÔNG "
+                 "phải tín hiệu mua")
+    parts = ['<!-- TOP-AUTO --><div class="sec" id="sec-top">',
+             "<h2>👑 TOP MÃ MẠNH NHẤT HÔM NAY</h2>",
+             f'<div class="gemstatus">{note}</div>']
+    if not rows:
+        parts.append(
+            '<div class="alert">Chưa có mã nào đạt chuẩn TOP (vùng '
+            'duyệt + trong/sát vùng + mạnh hơn SPY/QQQ) — giữ chuẩn, '
+            'không nới điểm để lấp dải.</div>')
+    try:
+        vd = _vol_data([r["t"] for r in rows])
+    except Exception:
+        vd = {}
+    for i, r in enumerate(rows, 1):
+        t = r["t"]
+        z = zones.get(t)
+        pv = prices.get(t)
+        if not z or not pv or not pv[0]:
+            continue
+        px = float(pv[0])
+        st = _zone_state_of(z, px)
+        cls, txt = _zone_chip_text(t, px, st, z)
+        hdr = (f'<div class="zchip {cls}" data-achip="{t}">'
+               f'👑 #{i} {txt}</div>')
+        pills = _zone_pills_z(z, px, name_chip=_name_chip_gold(t))
+        bar = _pos_bar_html(z, px, prev=_prev_close(
+            px, pv[1] if len(pv) > 1 else None))
+        vl = _vol_line_html(t, vd)
+        cert = (f'<div class="gemcert">🏆 Điểm mạnh {r["score"]}/100'
+                f' — RS {r["rs"]:+.1f}% vs SPY/QQQ · pace '
+                f'{r["pace"]:.1f}× TB20 · {r["zlab"]} '
+                f'+{25 if r["zlab"].startswith("trong") else 15}đ'
+                f'</div>').replace(".", ",")
+        parts.append(f'<div class="alert gemblock">{hdr}{pills}{bar}'
+                     f'{vl}{cert}</div>')
+    parts.append("</div><!-- /TOP-AUTO -->")
+    return "".join(parts)
+
+
+def _splice_top_strip(h, strip):
+    """Thay dải TOP cũ (theo marker) hoặc chèn mới ngay trước
+    sec-bauvat (đầu các mục chính, dưới khối topfocus)."""
+    s = h.find("<!-- TOP-AUTO -->")
+    e = h.find("<!-- /TOP-AUTO -->")
+    if s != -1 and e != -1 and e > s:
+        return h[:s] + strip + h[e + len("<!-- /TOP-AUTO -->"):]
+    anchor = h.find('<div class="sec" id="sec-bauvat">')
+    if anchor == -1:
+        anchor = h.find('<div class="sec" id="sec-special">')
+    if anchor == -1:
+        return h
+    return h[:anchor] + strip + "\n" + h[anchor:]
+
+
 def _exdiv_chip_html(t, px, xd):
     """Chip chốt quyền — CHỈ khi có ngày đã xác minh trong 62 ngày
     tới. 'còn X ngày' tính theo ngày PT hôm nay."""
@@ -8021,6 +8204,16 @@ def _unified_rebuild(full, t, prices, zones, pills=False, modern=False):
                 _pctv = None
             bar = _pos_bar_html(_zv, _pxv,
                                 prev=_prev_close(_pxv, _pctv))
+    # HUY HIỆU 👑 (Tom duyệt 09/12 ~10:44): mã đang ở TOP MÃ MẠNH
+    # NHẤT gắn 👑 cạnh chip mã; rớt TOP thì header dựng lại không
+    # còn 👑 ở lượt kế (badge chỉ cộng tại đây, không lưu trong khối).
+    if t in _TOP_TICKERS and "👑" not in hdr:
+        _tk_span = f'<span class="ai36tk">{t}</span>'
+        if _tk_span in hdr:
+            hdr = hdr.replace(
+                _tk_span, f'<span class="ai36tk">👑 {t}</span>', 1)
+        elif f'>{t} ·' in hdr:
+            hdr = hdr.replace(f'>{t} ·', f'>👑 {t} ·', 1)
     out = open_tag + extras + hdr
     if pills:
         out += _zone_pills(t, zones)
@@ -8071,6 +8264,13 @@ def normalize_unified_blocks(h, prices):
         zones, _excl = _zones_local()
     except Exception:
         return h, counts
+    # 👑 TOP MÃ MẠNH NHẤT: tính rows + set huy hiệu TRƯỚC vòng dựng
+    # lại để _unified_rebuild gắn 👑 ngay trong cùng lượt.
+    _top_rows, _top_bench = [], 0.0
+    try:
+        _top_rows, _top_bench = _top_rows_cached(prices, zones)
+    except Exception as ex:
+        print(f"  ! top compute: {ex}", file=sys.stderr)
     for sec in UNIFIED_BLOCK_SECTIONS:
         try:
             # KHÔNG dùng _sec_bounds: id của vài mục (sec-ahshark) xuất
@@ -8154,6 +8354,13 @@ def normalize_unified_blocks(h, prices):
             print(f"  ! normalize {sec}: {ex}", file=sys.stderr)
     # KHỬ TRÙNG sec-urgent ở tầng dựng (Tom 09/12 ~09:52).
     h = _dedupe_urgent_blocks(h)
+    # 👑 DẢI TOP MÃ MẠNH NHẤT (Tom duyệt 09/12 ~10:44): dựng lại từ
+    # rows đã tính ở đầu hàm + giá tươi, thay theo marker TOP-AUTO.
+    try:
+        h = _splice_top_strip(h, _build_top_strip(
+            _top_rows, _top_bench, prices, zones))
+    except Exception as ex:
+        print(f"  ! top strip: {ex}", file=sys.stderr)
     return h, counts
 
 
@@ -9203,6 +9410,10 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
     # (1) khung đầu khối
     if z and z.get("entry"):
         zcls, ztxt = _zone_chip_text(u, upx, _zone_state_of(z, upx), z)
+        if u in _top_tickers():
+            ztxt = ztxt.replace(
+                f'<span class="ai36tk">{u}</span>',
+                f'<span class="ai36tk">👑 {u}</span>', 1)
         lines.append(f'<div class="zchip {zcls}" data-achip="{u}">'
                      f'{ztxt}</div>')
         # HIGHLIGHT 4 Ô kiểu Cổ tức (Tom lệnh 01/12 — mục Đòn Bẩy
