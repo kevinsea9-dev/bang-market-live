@@ -6025,9 +6025,12 @@ def board_compact(h):
 # =====================================================================
 _FOOT_PAT = re.compile(
     r"Giá trực tiếp • cập nhật \d{1,2}:\d{2} PT \d{2}/\d{2}")
-_FOOT_TABLE_SECS = {"sec-so2": 4, "sec-so3": 4, "sec-longterm": 4,
+_FOOT_TABLE_SECS = {"sec-so2": 4, "sec-so3": 4,
                     "sec-etf": 4, "sec-etf16": 4, "sec-steelnet": 5,
                     "sec-radar": 4, "sec-dram": 4}
+# sec-longterm ĐÃ RA khỏi bảng (09/12 12:50): convert_longterm_blocks
+# chuyển sang khối gemblock (chân khối do modern_block_html +
+# _FOOT_PAT làm tươi toàn cục lo), không còn hàng blkfoot-row.
 _FOOT_ALERT_SECS = ("sec-special", "sec-tickets", "sec-topfocus",
                     "sec-news", "sec-ahshark", "sec-asia", "sec-urgent",
                     "sec-tinhhoa", "sec-hot", "sec-crypto", "sec-plan",
@@ -7080,7 +7083,7 @@ def sync_dividend_live(h):
 
 _MODERN_EXTRA_SECTIONS = ("sec-daytrade", "sec-swing", "sec-special",
                           "sec-hot", "sec-preboom", "sec-boom",
-                          "sec-crypto", "sec-bauvat")
+                          "sec-crypto", "sec-bauvat", "sec-longterm")
 
 
 def _sync_modern_extras(h):
@@ -7200,6 +7203,143 @@ def _sync_modern_extras(h):
         return ensure_volmod_css(h)
     except Exception as e:
         print(f"  ! _sync_modern_extras: {e}", file=sys.stderr)
+        return h
+
+
+def convert_longterm_blocks(h):
+    """CHUYỂN BẢNG SỔ 1 (sec-longterm) -> KHỐI HIỆN ĐẠI (Tom duyệt
+    09/12 12:50 — "chuyển bảng Sổ 1 sang dạng khối hiện đại luôn"):
+    mục cuối cùng còn dạng BẢNG (hàng = mã, cột = vùng gom/chốt/cắt).
+    Mỗi nhóm hàng của 1 mã (zchip-row + levcomp-row? + hàng data +
+    blkfoot-row) -> 1 khối modern_block_html (KHUÔN CHUNG 12:09):
+    chip mã + giá/% + pill Vùng/Bán/Target/Cắt từ zones.json + thanh
+    vị trí + thanh volume vàng + dòng xe 2x (extra) + ghi chú NGUYÊN
+    VĂN ô vùng của hàng data + badge phụ (MỚI...). Thứ tự mã giữ
+    nguyên như bảng; nội dung ngoài bảng (secdef/secsummary + các
+    tiểu mục LÕI phía dưới) KHÔNG đụng. Idempotent: không còn
+    <table> -> trả nguyên. Thiếu giá 1 mã -> GIỮ NGUYÊN BẢNG (không
+    bịa số, không mất mã). Các pass cũ lo tiếp sau chuyển đổi:
+    _sync_zchips (data-achip) làm tươi chip, _compact_summary đếm
+    theo class zchip, ensure_block_footers làm tươi chân khối."""
+    try:
+        b = _sec_bounds(h, "sec-longterm")
+        if not b:
+            return h
+        s, e = b
+        seg = h[s:e]
+        ti = seg.find("<table")
+        if ti == -1:
+            return h
+        te = seg.find("</table>", ti)
+        if te == -1:
+            return h
+        tab = seg[ti:te + len("</table>")]
+        try:
+            _pj = json.load(open(os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "prices.json")))["q"]
+            prices = {k: tuple(v) for k, v in _pj.items()}
+        except Exception:
+            prices = {}
+        zones = _zones_local()
+        if isinstance(zones, tuple):
+            zones = zones[0]
+        groups = []
+        cur = None
+        for m in re.finditer(r"<tr[^>]*>.*?</tr>", tab, re.S):
+            rtxt = m.group(0)
+            zm = re.search(r'class="zchip-row" data-t="([A-Z0-9.]+)"',
+                           rtxt)
+            if zm:
+                cur = {"t": zm.group(1), "lev": [], "note": None,
+                       "badges": "", "px": None, "pct": None}
+                groups.append(cur)
+                # xe 2x lồng NGAY trong chip (vụ 7 mã levcomp lồng
+                # div): vớt ra làm extra kẻo mất dòng xe khi bỏ chip cũ
+                _ds = rtxt.find('<div class="levcomp')
+                if _ds != -1:
+                    _de = _levcomp_balanced_end(rtxt, _ds)
+                    if _de:
+                        cur["lev"].append(rtxt[_ds:_de])
+                continue
+            if cur is None:
+                continue
+            if 'class="levcomp-row"' in rtxt:
+                _ds = rtxt.find('<div class="levcomp')
+                if _ds != -1:
+                    _de = _levcomp_balanced_end(rtxt, _ds)
+                    if _de:
+                        cur["lev"].append(rtxt[_ds:_de])
+                continue
+            dm = re.match(r'<tr><td><b>([A-Z0-9.]+)</b></td>', rtxt)
+            if dm and dm.group(1) == cur["t"]:
+                pm = re.search(
+                    r'</b></td><td>(?:NAV )?\$([\d,]+\.?\d*)\s*'
+                    r'(?:<span class="(?:up|down)">'
+                    r'([+\-−]?[\d.]+)%</span>)?', rtxt)
+                if pm:
+                    try:
+                        cur["px"] = float(
+                            pm.group(1).replace(",", ""))
+                        if pm.group(2):
+                            cur["pct"] = float(pm.group(2)
+                                               .replace("−", "-"))
+                    except Exception:
+                        pass
+                cells = re.findall(r'<td[^>]*>(.*?)</td>', rtxt, re.S)
+                # Ghi chú = NỘI DUNG Ô VÙNG (ô thứ 3) — tách theo Ô,
+                # không regex trên cả hàng: vài hàng cũ (QQQ/VOO)
+                # quên đóng </span> của span.zone, regex </span></td>
+                # trên cả hàng sẽ nuốt sang ô badge.
+                for _c in cells:
+                    if 'class="zone"' in _c:
+                        cur["note"] = re.sub(
+                            r'^\s*<span class="zone">', '', _c)
+                        cur["note"] = re.sub(
+                            r'</span>\s*$', '', cur["note"])
+                        break
+                # Hàng có badge NHÚNG NGAY trong ghi chú thì ô cuối
+                # chính là ô vùng — badge đã nằm trong note, không
+                # vớt lại kẻo trùng.
+                if cells and 'class="zone"' not in cells[-1]:
+                    _bd = []
+                    for bm in re.finditer(
+                            r'<span class="badge ([a-z-]+)">(.*?)'
+                            r'</span>', cells[-1], re.S):
+                        if bm.group(1) in ("b-in", "b-out", "b-near",
+                                           "b-cut"):
+                            continue  # trạng thái: chip khối đã ghi
+                        _bd.append(bm.group(0))
+                    cur["badges"] = " ".join(_bd)
+        if not groups:
+            return h
+        try:
+            vd = _vol_data(sorted({g["t"] for g in groups}))
+        except Exception:
+            vd = {}
+        blocks = []
+        for g in groups:
+            t = g["t"]
+            if t in prices and prices[t][0]:
+                px, pct = prices[t]
+            elif g["px"]:
+                px, pct = g["px"], g["pct"]
+            else:
+                print(f"  ! longterm convert: {t} thiếu giá — giữ "
+                      f"nguyên bảng", file=sys.stderr)
+                return h
+            blocks.append(modern_block_html(
+                t, px, pct,
+                zone=zones.get(t) if zones else None,
+                vd=vd, note=g["note"] or "",
+                extra_html="".join(g["lev"]),
+                badges_html=g["badges"]))
+        seg = seg[:ti] + "\n".join(blocks) + seg[te + len("</table>"):]
+        print(f"  longterm: bảng Sổ 1 -> {len(blocks)} khối hiện đại",
+              flush=True)
+        return h[:s] + seg + h[e:]
+    except Exception as e:
+        print(f"  ! convert_longterm_blocks: {e}", file=sys.stderr)
         return h
 
 
@@ -8100,9 +8240,20 @@ def ensure_modern_css(h):
     """Chèn <style id="modern-css"> 1 lần (idempotent): khung mục vàng
     + chấm vị trí giá CYAN phát sáng kiểu Club 23/24 cho 8 mục thống
     nhất. Chấm vàng gốc của .gembar-dot chìm vào đoạn vùng VÀNG đúng
-    lúc giá trong vùng — override cyan như sec-preboom đã làm."""
-    if 'id="modern-css"' in h:
-        return h
+    lúc giá trong vùng — override cyan như sec-preboom đã làm.
+    NÂNG CẤP 09/12 12:57 (gốc rễ vụ thanh volume VÔ HÌNH trên live):
+    bản cũ thấy id="modern-css" tồn tại là BỎ QUA -> block CSS đóng
+    dấu từ lượt thống nhất buổi sáng (bản cũ, KHÔNG có rule
+    .gemvolbar/.gemvol/.gemexdiv) không bao giờ được nâng cấp, 937
+    phần tử .gemvolbar trên trang không có CSS nền -> thanh volume
+    không hiện dù markup đủ. NAY: block đã có mà nội dung KHÁC
+    MODERN_CSS hiện tại -> THAY bằng bản mới (đúng 1 block, giữ vị
+    trí); giống hệt -> giữ nguyên (idempotent thật)."""
+    m = re.search(r'<style id="modern-css">.*?</style>', h, re.S)
+    if m:
+        if m.group(0) == MODERN_CSS:
+            return h
+        return h[:m.start()] + MODERN_CSS + h[m.end():]
     m = re.search(r'<style id="gem-css">.*?</style>', h, re.S)
     if m:
         return h[:m.end()] + "\n" + MODERN_CSS + h[m.end():]
@@ -10957,6 +11108,7 @@ def main():
         h = restyle_pills(h)
         h = ensure_sec_deflines(h)
         h = sync_dividend_live(h)
+        h = convert_longterm_blocks(h)
         h = _sync_modern_extras(h)
         h = dash_top_merge(h)
         # GHI QUA CỔNG DUY NHẤT board_io: flock + version guard + ghi
@@ -11339,6 +11491,9 @@ def main():
     h = restyle_pills(h)
     h = ensure_sec_deflines(h)
     h = sync_dividend_live(h)
+    # BẢNG SỔ 1 -> KHỐI (09/12 12:50): chuyển sec-longterm khỏi dạng
+    # bảng TRƯỚC lớp phủ khuôn chung để khối mới nhận volume ngay.
+    h = convert_longterm_blocks(h)
     # KHUÔN CHUNG (09/12 12:09): gắn thanh vị trí + thanh volume VÀNG
     # cho các mục builder riêng còn thiếu (Daytrade · Swing · Đặc Biệt
     # · HOT · Sắp Bùng Nổ · Bùng Nổ · Crypto · Báu Vật).
