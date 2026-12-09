@@ -27,13 +27,13 @@
    "eps_est": 0.44,
    "rev_est": "$2.57B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (Zacks 08/12: EPS $0,44; DT ~$2,57 tỷ; TradingView/Finviz ghi $0,42/$2,56 tỷ). Điểm nhìn: Q1 FY27 — quý đáy theo guidance (EPS -43% YoY), biên gộp + giá bán/snack; FY27 guide EPS $1,65–1,80. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 09/12 (làn chốt 05:37): ✅ ĐÃ RA SỐ (BusinessWire/Reuters 09/12) — EPS điều chỉnh $0,45 vượt ~$0,42 (LSEG) / $0,44 (Zacks) (GAAP $0,30), DT $2,64 tỷ vượt $2,57 tỷ; EPS điều chỉnh −41,6% YoY, biên gộp điều chỉnh −370bps. Giữ nguyên FY27: DT −2% tới −4%, EPS $1,65–1,80. Premarket $23,44 (+2,8% vs đóng $22,81, 08:11 ET, Finnhub). ⚪ Chưa có vùng duyệt → không 💎.]",
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (Zacks 08/12: EPS $0,44; DT ~$2,57 tỷ; TradingView/Finviz ghi $0,42/$2,56 tỷ). Điểm nhìn: Q1 FY27 — quý đáy theo guidance (EPS -43% YoY), biên gộp + giá bán/snack; FY27 guide EPS $1,65–1,80. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [05:37 PT 09/12 (làn chốt 05:37): ✅ ĐÃ RA SỐ (BusinessWire/Reuters 09/12) — EPS điều chỉnh $0,45 vượt ~$0,42 (LSEG) / $0,44 (Zacks) (GAAP $0,30), DT $2,64 tỷ vượt $2,57 tỷ; EPS điều chỉnh −41,6% YoY, biên gộp điều chỉnh −370bps. Giữ nguyên FY27: DT −2% tới −4%, EPS $1,65–1,80. Premarket $23,44 (+2,8% vs đóng $22,81, 08:11 ET, Finnhub). ⚪ Chưa có vùng duyệt → không 💎.] [15:40 PT 09/12 (làn 15:37): AH $21,95 (+0,6% vs đóng $21,83; đóng −4,3% vs $22,81 — đã trả lại hết đà premarket). ⚪ Chưa có vùng duyệt → không 💎.]",
    "eps_act": 0.45,
    "rev_act": "$2.64B",
    "verdict": "BEAT",
    "guidance": "Giữ nguyên FY27: DT −2% tới −4%, EPS điều chỉnh $1,65–1,80.",
-   "reaction_pct": "+2.8% premarket vs đóng $22,81 (thanh khoản mỏng, 08:11 ET, Finnhub)",
-   "price_after": 23.44,
+   "reaction_pct": "+0,6% AH vs đóng $21,83 (đóng −4,3% vs $22,81 hôm qua; thanh khoản mỏng, 15:11 PT, Yahoo 1m)",
+   "price_after": 21.95,
    "essence": "EPS điều chỉnh $0,45 vượt ~$0,42–0,44, DT $2,64 tỷ vượt $2,57 tỷ; dù EPS điều chỉnh −41,6% YoY (đúng quý đáy theo guidance), giữ nguyên hướng dẫn FY27 — Meals & Beverages +2,8%, Snacks −8,3%."
   },
   {
@@ -45,13 +45,13 @@
    "eps_est": 3.83,
    "rev_est": "$34.89B",
    "implied": null,
-   "note": "✅ ĐÃ RA SỐ 09/12 (PR Newswire/Reuters 09/12) — EPS non-GAAP $3,91 vượt $3,83; DT $35,44 tỷ vượt $34,89 tỷ; DT AI chip $22,3 tỷ (+245% YoY). Guide Q1 FY27 ~$38,7 tỷ (kỳ vọng $37,21 tỷ) + cổ tức +11%, mua lại $20 tỷ. AH $318,00 (+0,52% vs đóng $316,37, Finnhub 16:32 ET, thanh khoản mỏng). ⚠️ Số đẹp đã chạy — giá $318 trên vùng Sổ 1 $290–305 (+4,3%, vượt ngưỡng sát vùng ≤2%), volume phiên 0,96x TB20 → 2/4, KHÔNG 💎; canh retest, không đuổi.",
+   "note": "✅ ĐÃ RA SỐ 09/12 (PR Newswire/Reuters 09/12) — EPS non-GAAP $3,91 vượt $3,83; DT $35,44 tỷ vượt $34,89 tỷ; DT AI chip $22,3 tỷ (+245% YoY). Guide Q1 FY27 ~$38,7 tỷ (kỳ vọng $37,21 tỷ) + cổ tức +11%, mua lại $20 tỷ. AH $329,54 (+4,2% vs đóng $316,37, 15:38 PT, Yahoo 1m, thanh khoản mỏng). ⚠️ Số đẹp đã chạy — giá $329,54 trên vùng Sổ 1 $290–305 (+8,0%, vượt ngưỡng sát vùng ≤2%), volume cả phiên 1,14x TB20 (<1,5x) → 2/4, KHÔNG 💎; canh retest, không đuổi.",
    "eps_act": 3.91,
    "rev_act": "$35.44B",
    "verdict": "BEAT",
    "guidance": "NÂNG: Q1 FY27 DT ~$38,7 tỷ (kỳ vọng $37,21 tỷ, LSEG) +100% YoY, biên HĐ non-GAAP ~66%; DT AI chip Q1 guide $26,0 tỷ (Q4 $22,3 tỷ, +245% YoY); cổ tức quý +11% lên $0,72; mua lại thêm $20 tỷ tới 31/12/2027.",
-   "reaction_pct": "+0.52% AH vs đóng $316,37 (thanh khoản mỏng, 16:32 ET, Finnhub)",
-   "price_after": 318.0,
+   "reaction_pct": "+4,16% AH vs đóng $316,37 (thanh khoản mỏng, 15:38 PT, Yahoo 1m)",
+   "price_after": 329.54,
    "essence": "EPS non-GAAP $3,91 vượt $3,83, DT $35,44 tỷ vượt $34,89 tỷ (LSEG $34,88 tỷ); DT AI chip $22,3 tỷ +245% YoY vượt guide $21,7 tỷ, DT cả FY26 $106,5 tỷ +67%; guide Q1 FY27 $38,7 tỷ vượt kỳ vọng $37,21 tỷ."
   },
   {
