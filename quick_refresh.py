@@ -4197,15 +4197,128 @@ def _fmt_vol(v):
 
 
 def _vol_line_html(t, vd):
-    """Dòng volume hiện đại 1 mã — CÙNG khuôn câu chữ Báu Vật/Club."""
+    """Dòng volume hiện đại 1 mã — CÙNG khuôn câu chữ Báu Vật/Club +
+    THANH VOLUME TRỰC QUAN (Tom duyệt 09/12 ~10:39): mức đầy =
+    pace/2,5× (đầy thanh ở 2,5×), PHÁT SÁNG XANH khi pace ≥1,5×,
+    xám khi yên ắng; số pace dạng chữ nhỏ cạnh thanh."""
     d = vd.get(t) if vd else None
     if not d:
         return ""
     pace, today, avg = d
     ps = f"{pace:.1f}".replace(".", ",")
+    w = min(max(pace / 2.5, 0.0), 1.0) * 100
+    hot = " hot" if pace >= 1.5 else ""
     return (f'<div class="gemvol">💰 Dòng tiền: pace hôm nay {ps}× '
             f'TB20 ({_fmt_vol(today)} cp vs TB20 {_fmt_vol(avg)} cp)'
-            f'</div>')
+            f'</div>'
+            f'<div class="gemvolbar"><div class="gemvolbar-track">'
+            f'<div class="gemvolbar-fill{hot}" style="width:{w:.0f}%">'
+            f'</div></div><span class="gemvolbar-txt">pace {ps}× '
+            f'TB20</span></div>')
+
+
+# =====================================================================
+# CHIP NGÀY CHỐT QUYỀN CỔ TỨC (Tom duyệt 09/12 ~10:39): ngày ex-div
+# SẮP TỚI đã XÁC MINH từ lịch cổ tức Nasdaq (api.calendar.dividends —
+# nguồn công bố chính thức theo ngày, quét 62 ngày tới, cache theo
+# NGÀY). Mã không có ngày chốt quyền sắp tới trong lịch -> KHÔNG chip
+# (tuyệt đối không đoán/suy từ chu kỳ cũ).
+_EXDIV_CACHE_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "exdiv_cache.json")
+_EXDIV_DAYS = 62
+
+
+def _fetch_exdiv_window(tickers):
+    """Quét lịch Nasdaq 62 ngày tới, trả {ticker: (iso_date, rate)}
+    ngày chốt quyền GẦN NHẤT của mỗi mã trong tickers. Fail-soft."""
+    import datetime as _dt
+    want = set(tickers)
+    out = {}
+    today = _dt.datetime.now(PT).date()
+    hdr = {"User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                          "AppleWebKit/537.36 Chrome/120 Safari/537.36"),
+           "Accept": "application/json, text/plain, */*",
+           "Accept-Language": "en-US,en;q=0.9",
+           "Origin": "https://www.nasdaq.com",
+           "Referer": "https://www.nasdaq.com/market-activity/dividends"}
+    for k in range(_EXDIV_DAYS + 1):
+        day = today + _dt.timedelta(days=k)
+        if day.weekday() >= 5:
+            continue
+        try:
+            url = ("https://api.nasdaq.com/api/calendar/dividends"
+                   f"?date={day.isoformat()}")
+            req = Request(url, headers=hdr)
+            with urlopen(req, timeout=12) as r:
+                d = json.load(r)
+            rows = (((d.get("data") or {}).get("calendar") or {})
+                    .get("rows") or [])
+        except Exception:
+            continue
+        for row in rows:
+            sym = row.get("symbol")
+            if sym in want and sym not in out:
+                try:
+                    rate = row.get("dividend_Rate")
+                    out[sym] = (day.isoformat(),
+                                float(rate) if rate else None)
+                except Exception:
+                    pass
+        if len(out) >= len(want):
+            break
+    return out
+
+
+def _exdiv_data(tickers):
+    """{ticker: (iso_date, rate)} — cache theo ngày PT; hết ngày tự
+    quét lại. Lỗi quét -> cache cũ trong ngày (nếu có), không bịa."""
+    import datetime as _dt
+    today_s = _dt.datetime.now(PT).strftime("%Y-%m-%d")
+    try:
+        cache = json.load(open(_EXDIV_CACHE_PATH))
+    except Exception:
+        cache = {}
+    if cache.get("date") == today_s and isinstance(
+            cache.get("map"), dict):
+        return {t: tuple(v) for t, v in cache["map"].items()
+                if t in tickers}
+    m = _fetch_exdiv_window(tickers)
+    if m:
+        try:
+            json.dump({"date": today_s, "map": m},
+                      open(_EXDIV_CACHE_PATH, "w"))
+        except Exception:
+            pass
+    return m
+
+
+def _exdiv_chip_html(t, px, xd):
+    """Chip chốt quyền — CHỈ khi có ngày đã xác minh trong 62 ngày
+    tới. 'còn X ngày' tính theo ngày PT hôm nay."""
+    import datetime as _dt
+    d = xd.get(t) if xd else None
+    if not d:
+        return ""
+    try:
+        iso, rate = d
+        day = _dt.date.fromisoformat(iso)
+        left = (day - _dt.datetime.now(PT).date()).days
+        if left < 0 or left > _EXDIV_DAYS:
+            return ""
+        when = ("HÔM NAY" if left == 0 else
+                f"còn {left} ngày")
+        txt = (f"📅 Chốt quyền {when} — {day.strftime('%d/%m')}")
+        if rate:
+            _rs = f"{rate:.4f}".replace(".", ",").rstrip("0")
+            if _rs.endswith(","):
+                _rs += "00"
+            txt += f" · cổ tức ${_rs}/cp"
+            if px:
+                y = rate / float(px) * 100
+                txt += (f" · ~{y:.2f}% kỳ này".replace(".", ","))
+        return f'<div class="gemexdiv">{txt}</div>'
+    except Exception:
+        return ""
 
 
 def detect_money_flow(prices, daylows, repo_dir=None):
@@ -6407,6 +6520,11 @@ def sync_dividend_live(h):
             _volmap = _vol_data(_div_ticks)
         except Exception:
             _volmap = {}
+        # CHIP CHỐT QUYỀN: lịch Nasdaq đã xác minh, cache theo ngày.
+        try:
+            _xdmap = _exdiv_data(_div_ticks)
+        except Exception:
+            _xdmap = {}
         n_upd = 0
         parts = re.split(r'(?=<div class="alert)', seg)
         for idx, blk in enumerate(parts):
@@ -6550,18 +6668,37 @@ def sync_dividend_live(h):
             # đóng của alert (sau thanh vị trí giá nếu có).
             _vline = _vol_line_html(t, _volmap)
             if _vline:
-                while True:
-                    _vm = re.search(r'<div class="gemvol"[^>]*>', blk)
-                    if not _vm:
-                        break
-                    _ve = _levcomp_balanced_end(blk, _vm.start())
-                    if _ve is None:
-                        break
-                    blk = blk[:_vm.start()] + blk[_ve:]
+                for _vcls in ("gemvol", "gemvolbar"):
+                    while True:
+                        _vm = re.search(
+                            r'<div class="' + _vcls + r'"[^>]*>', blk)
+                        if not _vm:
+                            break
+                        _ve = _levcomp_balanced_end(blk, _vm.start())
+                        if _ve is None:
+                            break
+                        blk = blk[:_vm.start()] + blk[_ve:]
                 _ae = _levcomp_balanced_end(blk, 0)
                 if _ae is not None and _ae >= 6:
                     _li = _ae - len("</div>")
                     blk = blk[:_li] + _vline + blk[_li:]
+            # --- CHIP NGÀY CHỐT QUYỀN (chỉ khi lịch Nasdaq có ngày
+            # sắp tới đã xác minh cho mã này): gỡ chip cũ, gắn mới
+            # ngay trước thẻ đóng của alert.
+            _xchip = _exdiv_chip_html(t, px, _xdmap)
+            while True:
+                _xm = re.search(r'<div class="gemexdiv"[^>]*>', blk)
+                if not _xm:
+                    break
+                _xe = _levcomp_balanced_end(blk, _xm.start())
+                if _xe is None:
+                    break
+                blk = blk[:_xm.start()] + blk[_xe:]
+            if _xchip:
+                _ae = _levcomp_balanced_end(blk, 0)
+                if _ae is not None and _ae >= 6:
+                    _li = _ae - len("</div>")
+                    blk = blk[:_li] + _xchip + blk[_li:]
             # --- dấu ngày cũ -> giá trực tiếp
             blk = re.sub(r'\(đóng 25/11\)',
                          f'({fmt_pct_vn(pct)} hôm nay · giá trực tiếp)',
@@ -7486,6 +7623,13 @@ MODERN_CSS = """<style id="modern-css">
 /* MODERN-CSS 09/12 - thống nhất khuôn Sắp Bùng Nổ · Club 23/24 · Báu Vật cho 8 mục: Daytrade · Swing · Cá Mập · HOT · Đòn Bẩy · Bùng Nổ · Cổ Tức · Crypto */
 #sec-daytrade,#sec-swing,#sec-urgent,#sec-hot,#sec-leverage,#sec-boom,#sec-dividend,#sec-crypto{background:linear-gradient(160deg,#0d1526 0%,#1a1408 55%,#241a06 100%);border:2px solid #f5c518;border-radius:14px;padding:12px 12px 14px;box-shadow:0 0 22px rgba(245,197,24,.28)}
 #sec-daytrade .gembar-dot,#sec-swing .gembar-dot,#sec-urgent .gembar-dot,#sec-hot .gembar-dot,#sec-leverage .gembar-dot,#sec-boom .gembar-dot,#sec-dividend .gembar-dot,#sec-crypto .gembar-dot{width:17px;height:17px;background:#67e8f9;border:2.5px solid #0e7490;box-shadow:0 0 10px 3px rgba(103,232,249,.85);z-index:3}
+.gemvol{font-size:13.5px;color:#a5f3fc;margin-top:3px}
+.gemvolbar{display:flex;align-items:center;gap:8px;margin-top:2px}
+.gemvolbar-track{position:relative;flex:0 0 46%;max-width:230px;height:9px;border-radius:5px;background:#1a2233;overflow:hidden}
+.gemvolbar-fill{position:absolute;left:0;top:0;height:9px;border-radius:5px;background:#64748b}
+.gemvolbar-fill.hot{background:#4ade80;box-shadow:0 0 9px 2px rgba(74,222,128,.75)}
+.gemvolbar-txt{font-size:12.5px;color:#c6cdf0}
+.gemexdiv{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:#fde68a;background:rgba(245,158,11,.16);border:1.5px solid #f59e0b;border-radius:7px;padding:2px 8px}
 </style>"""
 
 
@@ -9050,6 +9194,11 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
     cls = ("alert levflash gemblock" if st == "IN"
            else "alert levpair gemblock")
     stamp = now_pt().strftime("%H:%M PT %d/%m")
+    # VOLUME HIỆN ĐẠI: nạp 1 lần cho cả cặp (gốc + các xe), cache 10'.
+    try:
+        _vd = _vol_data([u] + list(vehs))
+    except Exception:
+        _vd = {}
     lines = [f'<div class="{cls}">']
     # (1) khung đầu khối
     if z and z.get("entry"):
@@ -9069,9 +9218,19 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
         _bar = _pos_bar_html(z, upx, prev=_prev_close(upx, upct))
         if _bar:
             lines.append(_bar)
+        # VOLUME HIỆN ĐẠI (Tom lệnh 09/12 ~10:34): dòng + thanh volume
+        # cho mã gốc ngay dưới thanh vị trí; volume của từng xe gắn
+        # dạng chữ vào dòng xe ở dưới (cache 10 phút — không fetch
+        # lại mỗi khối).
+        _vl = _vol_line_html(u, _vd)
+        if _vl:
+            lines.append(_vl)
     else:
         lines.append(f'<div class="zchip zchip-n">{u} · ⚪ CHƯA CÓ VÙNG '
                      f'· Giá {_lt_money(upx)}</div>')
+        _vl = _vol_line_html(u, _vd)
+        if _vl:
+            lines.append(_vl)
     gold = ('<span class="baseflash" '
             'style="background:linear-gradient(180deg,#ffe066,#f5c518);'
             'color:#111;font-weight:900;padding:1px 7px;'
@@ -9094,6 +9253,11 @@ def _lev_pair_block(u, vehs, z, st, paused, upx, upct, px):
                f'{v} {_lt_money(vpx)}</span></span>')
         head = (f"{gold} ↳ {vlabel}: {sky} "
                 f'<span data-pct="{v}">({fmt_pct_vn(vpct)})</span>')
+        # VOLUME của chính xe (dạng chữ gọn trong dòng xe).
+        _vvd = _vd.get(v) if _vd else None
+        if _vvd:
+            head += (f' · 💰 pace {_vvd[0]:.1f}× TB20 '
+                     f'({_fmt_vol(_vvd[1])} cp)'.replace(".", ","))
         if v in LEV_24H:
             head += MOON24_BADGE
         warn = COMP_WARN.get(v)
