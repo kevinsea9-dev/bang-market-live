@@ -7802,6 +7802,9 @@ def normalize_unified_blocks(h, prices):
     # KHUÔN HIỆN ĐẠI (09/12): CSS thống nhất đi cùng normalize — mọi
     # mode có normalize đều có CSS (idempotent, chèn 1 lần).
     h = ensure_modern_css(h)
+    # Khử trùng sec-urgent TRƯỚC khi dựng lại (bản thô còn gần y hệt
+    # nhau; sau rebuild 2 bản có thể lệch nhau vì giờ/nội dung phụ).
+    h = _dedupe_urgent_blocks(h)
     try:
         zones, _excl = _zones_local()
     except Exception:
@@ -7935,14 +7938,21 @@ def _dedupe_urgent_blocks(h):
             if not t:
                 continue
             if t in seen:
-                prev_txt = seen[t]
+                prev_txt, prev_blk = seen[t]
+                # Khối chip vùng (data-achip + Vùng mua) của cùng 1 mã
+                # xuất hiện 2 lần trong mục = trùng sinh học, không
+                # bao giờ hợp lệ (2 lượt gắn chồng) — gỡ vô điều kiện.
+                chip_dup = (f'data-achip="{t}"' in prev_blk
+                            and f'data-achip="{t}"' in blk
+                            and "Vùng mua" in prev_blk
+                            and "Vùng mua" in blk)
                 ratio = difflib.SequenceMatcher(
                     None, prev_txt, _txt(blk)).ratio()
-                if ratio >= 0.9:
+                if chip_dup or ratio >= 0.9:
                     drop.append((st, en))
                     continue
             else:
-                seen[t] = _txt(blk)
+                seen[t] = (_txt(blk), blk)
         if not drop:
             return h
         for st, en in reversed(drop):
