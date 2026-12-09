@@ -4171,13 +4171,17 @@ _VOL_TTL = 600
 
 def _fetch_vol_full(ticker):
     try:
+        # range=3mo (sửa gốc 09/12 ~14:05): range=1mo chỉ còn 21 nến
+        # quanh cụm nghỉ lễ Tạ Ơn -> cổng len<22 giết MỌI mã, thanh
+        # volume biến mất diện rộng (Tom bắt lỗi ở mục radar: 6 mã
+        # biotech mất thanh). 3mo ~64 nến, lấy đúng 21 nến cuối.
         url = (f"https://query1.finance.yahoo.com/v8/finance/chart/"
-               f"{ticker}?interval=1d&range=1mo")
+               f"{ticker}?interval=1d&range=3mo")
         req = Request(url, headers=UA)
         with urlopen(req, timeout=10) as r:
             res = json.load(r)["chart"]["result"][0]
         vols = [v for v in res["indicators"]["quote"][0]["volume"] if v]
-        if len(vols) < 22:
+        if len(vols) < 21:
             return ticker, None
         avg = sum(vols[-21:-1]) / 20
         today = vols[-1]
@@ -7160,19 +7164,24 @@ def _sync_modern_extras(h):
                     else:
                         continue
                     orig = blk
-                    # gỡ dòng volume cũ (của chính lượt trước)
-                    for _vcls in ("gemvol", "gemvolbar"):
-                        while True:
-                            _vm = re.search(
-                                r'<div class="' + _vcls + r'"[^>]*>',
-                                blk)
-                            if not _vm:
-                                break
-                            _ve = _levcomp_balanced_end(
-                                blk, _vm.start())
-                            if _ve is None:
-                                break
-                            blk = blk[:_vm.start()] + blk[_ve:]
+                    _vl = _vol_line_html(t, _vd, gold=True)
+                    # gỡ dòng volume cũ CHỈ KHI có dòng mới thay thế
+                    # (sửa gốc 09/12 ~14:05: trước đây fetch volume hụt
+                    # 1 lượt là thanh bị gỡ hẳn khỏi khối — giữ thanh
+                    # gần nhất còn hơn để trống).
+                    if _vl:
+                        for _vcls in ("gemvol", "gemvolbar"):
+                            while True:
+                                _vm = re.search(
+                                    r'<div class="' + _vcls + r'"[^>]*>',
+                                    blk)
+                                if not _vm:
+                                    break
+                                _ve = _levcomp_balanced_end(
+                                    blk, _vm.start())
+                                if _ve is None:
+                                    break
+                                blk = blk[:_vm.start()] + blk[_ve:]
                     # thanh vị trí: chỉ khi builder chưa gắn + có
                     # vùng duyệt dạng số trong zones.json + có giá
                     if px and 'class="gembar"' not in blk:
@@ -7185,7 +7194,6 @@ def _sync_modern_extras(h):
                                 if _ae is not None and _ae >= 6:
                                     _li = _ae - len("</div>")
                                     blk = blk[:_li] + _bar + blk[_li:]
-                    _vl = _vol_line_html(t, _vd, gold=True)
                     if _vl:
                         _ae = _levcomp_balanced_end(blk, 0)
                         if _ae is not None and _ae >= 6:
