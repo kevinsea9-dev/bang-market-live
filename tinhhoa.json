@@ -12,17 +12,6 @@
    "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (TradingView/AlphaStreet/TipRanks/Zacks 08/12: EPS $3,83; DT $34,89 tỷ). Điểm nhìn: Q4 FY26 — DT AI chip $21,7 tỷ (kỳ vọng +236% YoY) + hướng dẫn FY27; công ty tự guide DT ~$34,8 tỷ, biên gộp ~73%. 🟢 CÓ VÙNG Sổ 1 $290–305 / Chốt $320→$350 / Cắt đóng <$280 (vùng chờ có điều kiện — giữ đóng ≥$290 + lấy lại $311,50). ⚠️ Cùng ngày FOMC quyết định 11:00 PT + hạn nộp 10-Q của NVDA — tâm điểm AI cả phiên."
   },
   {
-   "ticker": "ADBE",
-   "name": "Adobe Inc.",
-   "date": "2026-12-09",
-   "when": "T4 09/12 AMC",
-   "status": "PENDING",
-   "eps_est": 6.33,
-   "rev_est": "$6.83B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TipRanks/Zacks 08/12: EPS $6,33; DT $6,83 tỷ; công ty guide EPS $6,30–6,35, DT $6,80–6,85 tỷ). Điểm nhìn: Q4 FY26 — tăng trưởng ARR/RPO + tiền thu AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
    "ticker": "CHWY",
    "name": "Chewy, Inc.",
    "date": "2026-12-09",
@@ -59,6 +48,46 @@
    "essence": "EPS điều chỉnh $0,45 vượt ~$0,42–0,44, DT $2,64 tỷ vượt $2,57 tỷ; dù EPS điều chỉnh −41,6% YoY (đúng quý đáy theo guidance), giữ nguyên hướng dẫn FY27 — Meals & Beverages +2,8%, Snacks −8,3%."
   },
   {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "date": "2026-12-09",
+   "when": "T4 09/12 AMC",
+   "status": "DONE",
+   "eps_est": 6.33,
+   "rev_est": "$6.83B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 08/12 (MarketBeat/TipRanks/Zacks 08/12: EPS $6,33; DT $6,83 tỷ; công ty guide EPS $6,30–6,35, DT $6,80–6,85 tỷ). Điểm nhìn: Q4 FY26 — tăng trưởng ARR/RPO + tiền thu AI. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:12 PT 09/12 (làn nhanh 13:12): ✅ ĐÃ RA SỐ (Adobe press release + wire Markedchart 09/12, 13:05 PT) — EPS điều chỉnh $6,38 vượt $6,33; DT $6,866 tỷ vượt $6,83 tỷ; EPS +16%, DT +11% YoY. Sau giờ $192,41 (−7,54% vs đóng $208,10, 16:08 ET, Finnhub, thanh khoản mỏng) — hướng dẫn FY27 chưa có trên wire, chờ call 14:00 PT. ⚪ Chưa có vùng duyệt → không 💎.]",
+   "eps_act": 6.38,
+   "rev_act": "$6.866B",
+   "verdict": "BEAT",
+   "price_after": 192.41,
+   "reaction_pct": "-7.54% after-hours vs đóng $208.10 (thanh khoản mỏng, 16:08 ET, Finnhub)",
+   "guidance": "⏳ Chưa có trên wire lúc 13:12 PT — chờ call 14:00 PT, lượt 13:37 bổ sung.",
+   "essence": "EPS điều chỉnh $6,38 vượt $6,33, DT $6,866 tỷ vượt $6,83 tỷ (EPS +16%, DT +11% YoY) — beat cả 2 nhưng cổ phiếu rớt −7,5% sau giờ, thị trường chờ hướng dẫn FY27 của CEO mới (call 14:00 PT)."
+  },
+  {
+   "ticker": "CIEN",
+   "name": "Ciena Corporation",
+   "date": "2026-12-10",
+   "when": "T5 10/12 BMO",
+   "status": "PENDING",
+   "eps_est": 2.08,
+   "rev_est": "$1.76B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — trước giờ mở cửa T5 10/12 (ngày đã xác nhận). Điểm nhìn: đơn hàng mạng quang cho AI datacenter + backlog. 🟡 Vùng chờ Sổ 3 $255–275 (chờ dựng nền) · Chốt $313→$355 · Cắt đóng <$245."
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "date": "2026-12-10",
+   "when": "T5 10/12 AMC",
+   "status": "PENDING",
+   "eps_est": 4.93,
+   "rev_est": "$74.8B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — sau giờ đóng cửa T5 10/12 (công ty đã xác nhận). Điểm nhìn: doanh số cùng cửa hàng + tăng trưởng hội viên, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
    "ticker": "PLAY",
    "name": "Dave & Buster's Entertainment, Inc.",
    "date": "2026-12-14",
@@ -67,7 +96,7 @@
    "eps_est": -1.44,
    "rev_est": "$447.8M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 04/12 (Tapeboard 04/12: EPS -$1,46; DT $457,1 triệu). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm. [13:14 PT 07/12 (làn nhanh 13:12): PLAY báo T3 08/12 ~07:00 ET theo TradingView 01/12; ⚠️ MarketBeat vẫn ước tính 12/14 — cần đối chiếu lại ở lượt 13:37/Cú Đêm. Đã dời entry sang 08/12.] [05:37 PT 08/12 (làn chốt 05:37): ⚠️ DỜI NGÀY — PLAY KHÔNG báo cáo hôm nay: MarketBeat/Finviz 08/12 ghi kỳ báo cáo tiếp theo 14/12 AMC (ước tính, chưa có xác nhận của công ty); premarket phẳng −0,2%. Kỳ vọng cập nhật: EPS −$1,44 / DT $447,8M. Đã dời entry sang 14/12.]"
+   "note": "⏳ CHỜ KẾT QUẢ — T2 14/12 AMC (ngày ước tính theo MarketBeat/Finviz — công ty chưa xác nhận). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
   },
   {
    "ticker": "DBI",
