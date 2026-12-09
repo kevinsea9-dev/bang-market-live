@@ -418,17 +418,18 @@ def _lt_chip_html(t, px, glo, ghi, tlo, thi):
             f'· Bán bớt {tlo_s}–{thi_s}</div>')
 
 
-def _lt_signal_text(t, px, glo, ghi, tlo, thi):
+def _lt_signal_text(t, px, glo, ghi, tlo, thi, prev=None):
     """Nội dung span lta-zone (VÙNG CHI TIẾT, nằm dưới khung chớp đầu hàng):
-    thước đo 3 vùng + dòng giá + khoảng cách tới màu kế tiếp.
-    KHỚP HỆT _sig_text() trong ltalloc_update.py."""
+    THANH VỊ TRÍ HIỆN ĐẠI (Tom duyệt 09/12 12:00 — khuôn Báu Vật/Club:
+    chấm màu theo trạng thái + chấm mờ đóng qua) + dòng giá + khoảng cách
+    tới màu kế tiếp. KHỚP HỆT _sig_text() trong ltalloc_update.py."""
     glo_s, tlo_s = _lt_money(glo), _lt_money(tlo)
     plan = (f'<span class="lta-zb">🔵 Mua nhiều: dưới {glo_s}</span> · '
             f'<span class="lta-zg">🟢 Định kỳ: {glo_s}–{tlo_s}</span> · '
             f'<span class="lta-zr">🔴 Bán 20%: trên {tlo_s}</span>')
     rt = (f"Mua ~{glo_s} → bán ~{tlo_s} = "
           f"+{_lt_pct1((tlo / glo - 1) * 100)} một vòng")
-    ruler = _lt_ruler_html(px, glo, tlo, thi)
+    ruler = _lt_modern_bar_html(px, glo, ghi, tlo, thi, prev)
     if px >= tlo:
         dist = f"Rớt −{_lt_pct1((px - tlo) / px * 100)} về 🟢"
     elif px < glo:
@@ -492,10 +493,20 @@ def _strip_lta_fossils(h):
 
 
 def update_ltalloc_signals(h, prices):
+    # Khuôn hiện đại 09/12: gỡ lớp volume/nhãn góp CŨ trong mục này
+    # trước khi dựng lại (idempotent — mỗi lượt refresh dựng tươi).
+    h = _strip_div_class(h, 'ltavol')
+    _lb = _sec_bounds(h, 'sec-ltalloc')
+    if _lb:
+        _seg = re.sub(r'<div class="ltaplan">.*?</div>', '',
+                      h[_lb[0]:_lb[1]])
+        h = h[:_lb[0]] + _seg + h[_lb[1]:]
+    h = ensure_volmod_css(h)
     n = 0
     tally = {"lta-blink-r": 0, "lta-blink-b": 0, "lta-blink-g": 0}
     row_cls = {}
     chip_map = {}
+    _vd_all = {}
 
     def rep(m):
         nonlocal n
@@ -509,16 +520,25 @@ def update_ltalloc_signals(h, prices):
         tally[cls] += 1
         row_cls[t] = "lta-row-" + cls.rsplit("-", 1)[1]
         chip_map[t] = _lt_chip_html(t, px, glo, ghi, tlo, thi)
-        return (f'<span id="lta-zone-{t}" '
-                f'data-gom="{m.group(2)}-{m.group(3)}" '
-                f'data-cao="{m.group(4)}-{m.group(5)}">'
-                f'{_lt_signal_text(t, px, glo, ghi, tlo, thi)}</span>')
+        _prev = _prev_close(px, prices[t][1])
+        out = (f'<span id="lta-zone-{t}" '
+               f'data-gom="{m.group(2)}-{m.group(3)}" '
+               f'data-cao="{m.group(4)}-{m.group(5)}">'
+               f'{_lt_signal_text(t, px, glo, ghi, tlo, thi, _prev)}</span>')
+        # Thanh volume PHÁT SÁNG VÀNG (gold) ngay dưới span vùng.
+        _vl = _vol_line_html(t, _vd_all, gold=True)
+        if _vl:
+            out += f'<div class="ltavol">{_vl}</div>'
+        return out
 
     # Thay span lta-zone bằng stack-scan CÂN BẰNG (bản cũ LT_SIG_PAT.sub
     # dừng ở </span> lồng đầu tiên -> lặp dòng mỗi lượt, xem _balanced_span_end).
     _open_pat = re.compile(
         r'<span id="lta-zone-([A-Z]{2,6})"(?: class="lta-blink-[wrgb]")? '
         r'data-gom="([\d.]+)-([\d.]+)" data-cao="([\d.]+)-([\d.]+)">')
+    # Volume TB20 cho mọi hàng quỹ (+ SGOV két tiền) — 1 lượt fetch.
+    _vd_all = _vol_data([m.group(1) for m in _open_pat.finditer(h)]
+                          + ['SGOV'])
     _out, _i = [], 0
     while True:
         _m = _open_pat.search(h, _i)
@@ -540,6 +560,26 @@ def update_ltalloc_signals(h, prices):
             opat = re.compile(r'(<div class="alert lta-row[^"]*" id="lta-row-'
                               + t + r'">)')
             h = opat.sub(lambda mm: mm.group(1) + chip, h, count=1)
+    # NHÃN GÓP THÁNG (Tom duyệt 09/12 12:02): hàng quỹ thuộc kế hoạch
+    # $1.000/tháng gắn nhãn số tiền góp ngay dưới khung chớp đầu hàng.
+    for t in chip_map:
+        if t in LT_PLAN_AMOUNTS:
+            _lab = (f'<div class="ltaplan">💰 Góp tháng: '
+                    f'${LT_PLAN_AMOUNTS[t]}</div>')
+            h = h.replace(chip_map[t], chip_map[t] + _lab, 1)
+    # SGOV (két tiền — span không có data-gom/cao nên không qua rep):
+    # vẫn gắn thanh volume + nhãn góp $50 vào khối két.
+    _sm = re.search(r'<span id="lta-zone-SGOV">', h)
+    if _sm and 'SGOV' in prices:
+        _sv = _vol_line_html('SGOV', _vd_all, gold=True)
+        if _sv:
+            _send = _balanced_span_end(h, _sm.start())
+            h = (h[:_send] + f'<div class="ltavol">{_sv}</div>'
+                 + h[_send:])
+    h = h.replace('<div class="alert"><b>SGOV</b>',
+                  '<div class="alert"><b>SGOV</b>'
+                  f'<div class="ltaplan">💰 Góp tháng: '
+                  f'${LT_PLAN_AMOUNTS["SGOV"]}</div>', 1)
     # Cả hàng quỹ cũng lật màu theo cùng trạng thái (Tom chốt 30/10):
     # <div class="alert lta-row" id="lta-row-<T>"> mang class lta-row-g/b/r.
     for t, rc in row_cls.items():
@@ -4531,7 +4571,9 @@ def _exdiv_chip_html(t, px, xd):
             if px:
                 y = rate / float(px) * 100
                 txt += (f" · ~{y:.2f}% kỳ này".replace(".", ","))
-        return f'<div class="gemexdiv">{txt}</div>'
+        # Tom duyệt 09/12 12:02: còn ≤7 ngày -> chip PHÁT SÁNG VÀNG.
+        _cls = "gemexdiv hot" if left <= 7 else "gemexdiv"
+        return f'<div class="{_cls}">{txt}</div>'
     except Exception:
         return ""
 
@@ -6751,6 +6793,10 @@ def sync_dividend_live(h):
             if not px:
                 continue
             orig = blk
+            # Gỡ nhãn góp tháng + pill lợi suất của lượt trước (sẽ
+            # dựng lại tươi ở cuối vòng lặp khối này).
+            blk = re.sub(r'<div class="ltaplan">.*?</div>', '', blk)
+            blk = re.sub(r'<div class="yldpill">.*?</div>', '', blk)
             # --- GIÁ: số $ đầu tiên sau chip tên mã
             pm = re.search(r'(\$)([\d.]+,\d{2}|[\d.]+)(?=\s*(?:·|\(|</b>|—))',
                            blk[m.end():])
@@ -6878,6 +6924,35 @@ def sync_dividend_live(h):
                     if _ae is not None and _ae >= 6:
                         _li = _ae - len("</div>")
                         blk = blk[:_li] + _dbar + blk[_li:]
+            # --- THANH VỊ TRÍ DỰ PHÒNG (Tom duyệt 09/12 12:00 —
+            # khuôn hiện đại TOÀN DIỆN): khối KHÔNG có vùng zones.json
+            # dạng số (khối kế hoạch góp neo MA200 · khối thu nhập có
+            # dải divhl riêng) vẫn phải có thanh vị trí — dựng từ
+            # CHÍNH SỐ VÙNG/BÁN đang in trong khối (không bịa số mới,
+            # không bịa cắt: dùng thanh LT không-cắt _lt_modern_bar).
+            # Khối ghi rõ "không đặt vùng"/"chưa có vùng duyệt" ->
+            # không parse được số -> không thanh (đúng thiết kế).
+            if 'class="gembar"' not in blk:
+                _txt = re.sub(r'\s+', ' ',
+                              re.sub(r'<[^>]+>', ' ', blk))
+                _em = re.search(
+                    r'Vùng mua \$([\d.,]+)\s*–\s*\$?([\d.,]+)', _txt)
+                _bm = re.search(
+                    r'Bán(?: bớt)?[^$]{0,16}?\$([\d.,]+)'
+                    r'(?:\s*(?:→|–)\s*\$?([\d.,]+))?', _txt)
+                if _em and _bm:
+                    _elo, _ehi = _num(_em.group(1)), _num(_em.group(2))
+                    _tlo = _num(_bm.group(1))
+                    _thi = (_num(_bm.group(2)) if _bm.group(2)
+                            else _tlo)
+                    _fbar = _lt_modern_bar_html(
+                        px, _elo, _ehi, _tlo, _thi,
+                        prev=_prev_close(px, pct))
+                    if _fbar:
+                        _ae = _levcomp_balanced_end(blk, 0)
+                        if _ae is not None and _ae >= 6:
+                            _li = _ae - len("</div>")
+                            blk = blk[:_li] + _fbar + blk[_li:]
             # --- DÒNG VOLUME HIỆN ĐẠI (mọi khối có giá — kể cả mã
             # chưa có vùng duyệt): gỡ bản cũ, gắn bản tươi trước thẻ
             # đóng của alert (sau thanh vị trí giá nếu có).
@@ -6916,6 +6991,48 @@ def sync_dividend_live(h):
                 if _ae is not None and _ae >= 6:
                     _li = _ae - len("</div>")
                     blk = blk[:_li] + _xchip + blk[_li:]
+            # --- PILL LỢI SUẤT THEO GIÁ HIỆN TẠI (Tom duyệt 09/12
+            # 12:02): yield = cổ tức năm GẦN NHẤT ĐÃ XÁC MINH / giá
+            # hiện tại của khối. Nguồn DPS: số in sẵn trong khối
+            # ("Cổ tức $A/năm" · "$D/tháng ·" · "$D/quý") hoặc
+            # dps_map đã lưu cho khối kế hoạch góp. Không có số đã
+            # xác minh -> KHÔNG hiện pill (không bịa).
+            _dps = None
+            _ptxt = re.sub(r'\s+', ' ',
+                           re.sub(r'<[^>]+>', ' ', blk))
+            _am2 = re.search(r'Cổ tức \$([\d.,]+)/năm', _ptxt)
+            _mm2 = re.search(r'\$([\d.,]+)/tháng ·', _ptxt)
+            _qm2 = re.search(r'\$([\d.,]+)/quý', _ptxt)
+            if _am2:
+                _dps = _num(_am2.group(1))
+            elif _mm2:
+                _dps = _num(_mm2.group(1)) * 12.0
+            elif _qm2:
+                _dps = _num(_qm2.group(1)) * 4.0
+            elif t in dps_map:
+                try:
+                    _dps = float(dps_map[t])
+                except Exception:
+                    _dps = None
+            if _dps and px:
+                _ypill = (f'<div class="yldpill">🏦 Lợi suất theo '
+                          f'giá hiện tại: {_fmt(_dps / px * 100.0)}%'
+                          f'</div>')
+                _ae = _levcomp_balanced_end(blk, 0)
+                if _ae is not None and _ae >= 6:
+                    _li = _ae - len("</div>")
+                    blk = blk[:_li] + _ypill + blk[_li:]
+            # --- NHÃN GÓP THÁNG (Tom duyệt 09/12 12:02): khối kế
+            # hoạch góp của 7 ETF $1.000/tháng gắn nhãn số tiền góp
+            # ngay đầu khối (sau dòng tên mã). Số lấy đúng
+            # LT_PLAN_AMOUNTS đã lưu, không tự chế.
+            if t in LT_PLAN_AMOUNTS and '💵 Góp' in blk:
+                _lab = (f'<div class="ltaplan">💰 Góp tháng: '
+                        f'${LT_PLAN_AMOUNTS[t]}</div>')
+                _hm = re.search(r'(ai36tk">' + re.escape(t)
+                                + r'</span>.*?<br>)', blk, re.S)
+                if _hm:
+                    blk = (blk[:_hm.end()] + _lab + blk[_hm.end():])
             # --- dấu ngày cũ -> giá trực tiếp
             blk = re.sub(r'\(đóng 25/11\)',
                          f'({fmt_pct_vn(pct)} hôm nay · giá trực tiếp)',
@@ -7895,6 +8012,185 @@ def ensure_volmod_css(h):
     if i != -1:
         return h[:i] + VOLMOD_CSS + h[i:]
     return VOLMOD_CSS + h
+
+
+def _strip_div_class(h, cls):
+    """Xoá MỌI <div class="cls">...</div> theo stack-scan CÂN BẰNG
+    (an toàn với div lồng nhau). Dùng cho các lớp bọc renderer tự chèn
+    (ltavol...) — gỡ sạch bản cũ trước khi chèn bản mới mỗi lượt."""
+    pat = re.compile(r'<div class="' + re.escape(cls) + r'"[^>]*>')
+    out, i = [], 0
+    while True:
+        m = pat.search(h, i)
+        if not m:
+            out.append(h[i:])
+            break
+        out.append(h[i:m.start()])
+        depth, j = 0, m.start()
+        while True:
+            o = h.find('<div', j)
+            c = h.find('</div>', j)
+            if c == -1:
+                j = len(h)
+                break
+            if o != -1 and o < c:
+                depth += 1
+                j = o + 4
+            else:
+                depth -= 1
+                j = c + 6
+                if depth == 0:
+                    break
+        i = j
+    return ''.join(out)
+
+
+def _vn_num(s):
+    """'1.234,56' / '55,50' / '279' -> float (định dạng số VN trên bảng).
+    None nếu không parse được."""
+    if s is None:
+        return None
+    s = str(s).replace('$', '').replace(' ', '').strip()
+    if not s:
+        return None
+    try:
+        if ',' in s:
+            return float(s.replace('.', '').replace(',', '.'))
+        return float(s)
+    except Exception:
+        return None
+
+
+def _lt_modern_bar_html(px, elo, ehi, tlo, thi, prev=None):
+    """THANH VỊ TRÍ HIỆN ĐẠI cho khối KHÔNG cắt cứng (quỹ LT · cổ tức
+    dài hạn · khối kế hoạch góp) — cùng ngôn ngữ thị giác với
+    _pos_bar_html (gembar) nhưng thang neo theo chính dải của khối:
+    sàn = mép dưới vùng ×0,90 · đỉnh = mép trên dải bán ×1,02 (đúng
+    luật thước lta-ruler cũ). 4 đoạn: dưới vùng (xanh dương) · trong
+    vùng (vàng) · giữa (xanh lá) · vùng bán (đỏ). Chấm chính tô màu
+    theo trạng thái + phát sáng; chấm mờ = đóng hôm qua (khi có).
+    KHÔNG bịa số cắt — nhãn chỉ ghi Vùng/Bán của chính khối."""
+    try:
+        px, elo, ehi, tlo, thi = (float(px), float(elo), float(ehi),
+                                  float(tlo), float(thi))
+    except Exception:
+        return ""
+    if not (0 < elo <= ehi and px > 0):
+        return ""
+    if tlo < ehi:
+        tlo = ehi
+    if thi < tlo:
+        thi = tlo
+    lo = elo * 0.90
+    hi = thi * 1.02
+    if hi <= lo:
+        return ""
+    rng = hi - lo
+
+    def _p(v):
+        return min(max((v - lo) / rng * 100.0, 0.0), 100.0)
+    segs = ((lo, elo, '#2563eb'), (elo, ehi, '#eab308'),
+            (ehi, tlo, '#16a34a'), (tlo, hi, '#dc2626'))
+    seg_html = ''.join(
+        f'<div class="gembar-seg" style="left:{_p(a):.1f}%;'
+        f'width:{max(_p(b) - _p(a), 0.0):.1f}%;background:{c}"></div>'
+        for a, b, c in segs)
+    if px < elo:
+        dot_c, dot_b, dot_s = '#60a5fa', '#2563eb', 'rgba(96,165,250,.9)'
+    elif px <= ehi:
+        dot_c, dot_b, dot_s = '#fde047', '#eab308', 'rgba(253,224,71,.95)'
+    elif px < tlo:
+        dot_c, dot_b, dot_s = '#4ade80', '#16a34a', 'rgba(74,222,128,.9)'
+    else:
+        dot_c, dot_b, dot_s = '#f87171', '#dc2626', 'rgba(248,113,113,.9)'
+    ghost = ''
+    pv = None
+    if prev:
+        try:
+            pv = float(prev)
+            if lo < pv < hi:
+                ghost = (f'<div class="gembar-ghost" '
+                         f'style="left:{_p(pv):.1f}%"></div>')
+            else:
+                pv = None
+        except Exception:
+            pv = None
+    dot = (f'<div class="gembar-dot" style="left:{_p(px):.1f}%;'
+           f'background:{dot_c};border-color:{dot_b};'
+           f'box-shadow:0 0 10px 3px {dot_s}"></div>')
+    lbl = (f'<div class="gembar-lbl"><span>Vùng {_lt_money(elo)}–'
+           f'{_lt_money(ehi)}</span><span>Bán {_lt_money(tlo)}→'
+           f'{_lt_money(thi)}</span></div>')
+    if px < elo:
+        dist = (f'dưới vùng {_lt_pct1((elo - px) / px * 100)} · '
+                f'tới bán 1 +{_lt_pct1((tlo - px) / px * 100)}')
+    elif px <= ehi:
+        dist = f'trong vùng · tới bán 1 +{_lt_pct1((tlo - px) / px * 100)}'
+    elif px < tlo:
+        dist = (f'trên vùng +{_lt_pct1((px - ehi) / px * 100)} · '
+                f'tới bán 1 +{_lt_pct1((tlo - px) / px * 100)}')
+    else:
+        dist = 'đã tới vùng bán'
+    if pv:
+        dist += f' · ○ đóng qua {fmt_price_vn(pv)}'
+    return (f'<div class="gembar"><div class="gembar-track">{seg_html}'
+            f'{ghost}{dot}</div>{lbl}</div>'
+            f'<div class="gemdist">{dist}</div>')
+
+
+# Kế hoạch góp ETF $1.000/tháng (Tom chốt 26/11 · nhắc lại 09/12 12:02):
+# số tiền ĐÃ LƯU trong khối kế hoạch viền vàng đầu sec-ltalloc/sec-dividend
+# — renderer chỉ đọc lại đúng số này, không tự chế.
+LT_PLAN_AMOUNTS = {"VOO": 400, "VXUS": 150, "SCHD": 150, "QQQM": 100,
+                   "AVUV": 100, "BND": 50, "SGOV": 50}
+
+
+def modern_block_html(t, px, pct, zone=None, vd=None, note='',
+                      extra_html='', badges_html='', prev=None,
+                      lt_bands=None, cls='alert gemblock'):
+    """KHUÔN KHỐI CHUNG TOÀN WEB (Tom chốt 09/12 12:09 — shared block
+    renderer): khung vàng .gemblock + dòng giá + THANH VỊ TRÍ GIÁ
+    (chấm màu theo trạng thái + chấm mờ đóng hôm qua + chữ khoảng
+    cách) + pill Vùng/Bán/Target/Cắt + THANH VOLUME PHÁT SÁNG VÀNG
+    ≥1,5× TB20 + 1 dòng ghi chú ngắn. Mọi mục dựng khối MỚI đều gọi
+    hàm này; điểm riêng từng mục cắm qua extra_html (phụ kiện: dòng
+    xe 2x · chip ex-div · pill lợi suất · nhãn góp tháng...) — KHÔNG
+    tự vẽ HTML riêng nữa. zone = dict zones.json (có cắt cứng) ->
+    _pos_bar_html; lt_bands = (elo, ehi, tlo, thi) cho khối KHÔNG
+    cắt cứng (quỹ LT/cổ tức) -> _lt_modern_bar_html. Không có dữ
+    liệu volume -> ẩn thanh (không bịa số)."""
+    if prev is None:
+        prev = _prev_close(px, pct)
+    out = [f'<div class="{cls}">']
+    _st = _zone_state_of(zone, px) if zone and zone.get('entry') else None
+    _zcls, _ztxt = _zone_chip_text(t, px, _st, zone) if _st else (
+        'zchip-n', f'<span class="ai36tk">{t}</span> · ⚪ CHƯA CÓ VÙNG')
+    if badges_html:
+        _ztxt = _ztxt.replace(
+            '</span>', f'</span><span class="levsrc">{badges_html}</span>', 1)
+    out.append(f'<div class="zchip {_zcls}" data-achip="{t}">{_ztxt}</div>')
+    if zone and zone.get('entry'):
+        _pl = _zone_pills_z(zone, px, name_chip=_name_chip_gold(t))
+        if _pl:
+            out.append(_pl)
+        _bar = _pos_bar_html(zone, px, prev=prev)
+        if _bar:
+            out.append(_bar)
+    elif lt_bands:
+        _bar = _lt_modern_bar_html(px, lt_bands[0], lt_bands[1],
+                                   lt_bands[2], lt_bands[3], prev=prev)
+        if _bar:
+            out.append(_bar)
+    _vl = _vol_line_html(t, vd, gold=True)
+    if _vl:
+        out.append(_vl)
+    if extra_html:
+        out.append(extra_html)
+    if note:
+        out.append(f'<div class="gemnote">{note}</div>')
+    out.append(f'<br><span class="t">Giá trực tiếp • cập nhật '
+               f'{now_pt().strftime("%H:%M PT %d/%m")}</span></div>')
+    return ''.join(out)
 
 
 def _prev_close(px, pct):
