@@ -8943,6 +8943,13 @@ def normalize_unified_blocks(h, prices):
             def _fn(full, inner):
                 if any(w in full for w in _UNI_SKIP_WORDS):
                     return full
+                # 09/12 (khối RỚT sec-special): khối thông báo "RỚT KHỎI
+                # TÂM ĐIỂM — MÃ" là văn bản trạng thái, KHÔNG phải khối mã
+                # — _unified_subject đọc được MÃ trong tiêu đề rồi dựng
+                # lại thành khối mã thứ 2 (mất khối rot, trùng mã), đó là
+                # gốc vụ SKHY 09/12 (khối lai 2105 ký tự, mất thanh/note).
+                if 'RỚT KHỎI TÂM ĐIỂM' in full:
+                    return full
                 t = _unified_subject(full)
                 if not t:
                     # 1/12 (single-writer): khối không header nhưng toàn
