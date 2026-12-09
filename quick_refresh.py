@@ -7876,6 +7876,11 @@ VOLMOD_CSS = """<style id="volmod-css">
 .vbar-tx{font-size:12px;color:#c6cdf0;white-space:nowrap}
 .vbar.veh .vbar-tr{width:58px;height:7px}
 .vbar.veh .vbar-tx{font-size:11.5px}
+/* Tom duyệt 09/12 12:02: chip ex-div PHÁT SÁNG khi còn ≤7 ngày; pill lợi suất theo giá hiện tại (chỉ khi có DPS đã xác minh); nhãn tiền góp tháng cho 7 ETF kế hoạch $1.000 */
+.gemexdiv.hot{background:rgba(245,197,24,.28);border:1px solid #f5c518;color:#fef3c7;font-weight:700;box-shadow:0 0 10px 3px rgba(245,197,24,.85)}
+.yldpill{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:9px;border:1px solid rgba(245,197,24,.75);background:rgba(245,197,24,.14);color:#fde68a;font-size:.86em;font-weight:700}
+.ltaplan{display:inline-block;margin:3px 0;padding:1px 8px;border-radius:9px;border:1px solid #f5c518;background:rgba(245,197,24,.18);color:#fde68a;font-size:.88em;font-weight:800}
+.ltavol{margin-top:2px}
 </style>"""
 
 
