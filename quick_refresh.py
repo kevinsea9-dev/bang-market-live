@@ -4117,6 +4117,97 @@ def fetch_vol_ratio(ticker):
         return ticker, None
 
 
+# =====================================================================
+# VOLUME HIỆN ĐẠI (Tom lệnh 09/12 ~10:34-10:36 — Đòn Bẩy + Cổ Tức
+# "còn thiếu hết"): dòng "💰 Dòng tiền: pace hôm nay X× TB20 (Y cp vs
+# TB20 Z cp)" như khuôn Báu Vật/Club cho MỌI khối sec-leverage +
+# sec-dividend. Dữ liệu: Yahoo chart 1mo (cùng nguồn fetch_vol_ratio)
+# lấy cả volume hôm nay + TB20; cache file vol_cache.json 10 phút để
+# pipeline 5 phút không fetch lại ~150 mã mỗi lượt.
+_VOL_CACHE_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "vol_cache.json")
+_VOL_TTL = 600
+
+
+def _fetch_vol_full(ticker):
+    try:
+        url = (f"https://query1.finance.yahoo.com/v8/finance/chart/"
+               f"{ticker}?interval=1d&range=1mo")
+        req = Request(url, headers=UA)
+        with urlopen(req, timeout=10) as r:
+            res = json.load(r)["chart"]["result"][0]
+        vols = [v for v in res["indicators"]["quote"][0]["volume"] if v]
+        if len(vols) < 22:
+            return ticker, None
+        avg = sum(vols[-21:-1]) / 20
+        today = vols[-1]
+        n = now_pt()
+        el = (n.hour * 60 + n.minute - 390) / 390
+        el = max(0.1, min(el, 1.0))
+        pace = (today / el) / avg if avg else 0
+        return ticker, (round(pace, 2), int(today), int(avg))
+    except Exception:
+        return ticker, None
+
+
+def _vol_data(tickers):
+    """{ticker: (pace, vol_hôm_nay, TB20)} — cache 10 phút, fetch song
+    song phần thiếu/hết hạn. Fail-soft: mã không có dữ liệu thì vắng
+    khỏi dict (khối đó không gắn dòng — không bịa số)."""
+    import time as _time
+    want = [t for t in dict.fromkeys(tickers) if t]
+    if not want:
+        return {}
+    try:
+        cache = json.load(open(_VOL_CACHE_PATH))
+    except Exception:
+        cache = {}
+    now_e = _time.time()
+    out = {}
+    need = []
+    for t in want:
+        c = cache.get(t)
+        if c and now_e - c[3] < _VOL_TTL:
+            out[t] = (c[0], c[1], c[2])
+        else:
+            need.append(t)
+    if need:
+        with ThreadPoolExecutor(max_workers=12) as ex:
+            for t, d in ex.map(_fetch_vol_full, need):
+                if d:
+                    cache[t] = [d[0], d[1], d[2], now_e]
+                    out[t] = d
+        try:
+            json.dump(cache, open(_VOL_CACHE_PATH, "w"))
+        except Exception:
+            pass
+    return out
+
+
+def _fmt_vol(v):
+    try:
+        v = float(v)
+    except Exception:
+        return "?"
+    if v >= 1e6:
+        return f"{v / 1e6:.2f}".replace(".", ",") + "tr"
+    if v >= 1e3:
+        return f"{v / 1e3:.0f}k"
+    return f"{v:.0f}"
+
+
+def _vol_line_html(t, vd):
+    """Dòng volume hiện đại 1 mã — CÙNG khuôn câu chữ Báu Vật/Club."""
+    d = vd.get(t) if vd else None
+    if not d:
+        return ""
+    pace, today, avg = d
+    ps = f"{pace:.1f}".replace(".", ",")
+    return (f'<div class="gemvol">💰 Dòng tiền: pace hôm nay {ps}× '
+            f'TB20 ({_fmt_vol(today)} cp vs TB20 {_fmt_vol(avg)} cp)'
+            f'</div>')
+
+
 def detect_money_flow(prices, daylows, repo_dir=None):
     """Trả về [(ticker, vol_x, bounce_%, day_%, price)] cho mã vol ≥2x TB đang có đà."""
     cands = []
@@ -6306,6 +6397,16 @@ def sync_dividend_live(h):
             return (f"{x:,.{dec}f}".replace(",", "X")
                     .replace(".", ",").replace("X", "."))
 
+        # VOLUME HIỆN ĐẠI (Tom lệnh 09/12 ~10:36 — Cổ Tức "còn thiếu
+        # hết"): nạp volume cho MỌI mã của mục (đủ 5 nhóm + khối kế
+        # hoạch góp) trước vòng lặp khối.
+        _div_ticks = [m.group(1) for m in re.finditer(
+            r'ai36tk">([A-Z0-9.]+)<', seg)
+            if m.group(1) in prices]
+        try:
+            _volmap = _vol_data(_div_ticks)
+        except Exception:
+            _volmap = {}
         n_upd = 0
         parts = re.split(r'(?=<div class="alert)', seg)
         for idx, blk in enumerate(parts):
@@ -6444,6 +6545,23 @@ def sync_dividend_live(h):
                     if _ae is not None and _ae >= 6:
                         _li = _ae - len("</div>")
                         blk = blk[:_li] + _dbar + blk[_li:]
+            # --- DÒNG VOLUME HIỆN ĐẠI (mọi khối có giá — kể cả mã
+            # chưa có vùng duyệt): gỡ bản cũ, gắn bản tươi trước thẻ
+            # đóng của alert (sau thanh vị trí giá nếu có).
+            _vline = _vol_line_html(t, _volmap)
+            if _vline:
+                while True:
+                    _vm = re.search(r'<div class="gemvol"[^>]*>', blk)
+                    if not _vm:
+                        break
+                    _ve = _levcomp_balanced_end(blk, _vm.start())
+                    if _ve is None:
+                        break
+                    blk = blk[:_vm.start()] + blk[_ve:]
+                _ae = _levcomp_balanced_end(blk, 0)
+                if _ae is not None and _ae >= 6:
+                    _li = _ae - len("</div>")
+                    blk = blk[:_li] + _vline + blk[_li:]
             # --- dấu ngày cũ -> giá trực tiếp
             blk = re.sub(r'\(đóng 25/11\)',
                          f'({fmt_pct_vn(pct)} hôm nay · giá trực tiếp)',
