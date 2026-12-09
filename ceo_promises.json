@@ -2642,6 +2642,69 @@
    "promise": "Đóng tổng cộng 50 cửa hàng Famous Footwear kém hiệu quả trước cuối năm; chuyển danh mục sang thời trang, tăng tỉ trọng sản phẩm phi thể thao hơn 300 điểm cơ bản trong quý bốn",
    "due": "2026-Q4",
    "status": "open"
+  },
+  {
+   "ticker": "SAIL",
+   "who": "Mark McClain (CEO SailPoint)",
+   "said_on": "2026-12-08",
+   "source": "SAIL Q3 FY27 call — AlphaStreet transcript 08/12",
+   "promise": "Mục tiêu FY29 (nhắc lại 08/12): ARR 2,1 tỷ đô la, ARR từ AI từ 800 triệu đô la trở lên, biên lợi nhuận hoạt động điều chỉnh 22%, dòng tiền tự do 400 triệu đô la",
+   "due": "2029",
+   "status": "open"
+  },
+  {
+   "ticker": "LULU",
+   "who": "Heidi O'Neill (CEO lululemon)",
+   "said_on": "2026-12-08",
+   "source": "LULU Q3 2026 call — WSJ/Reuters 08/12",
+   "promise": "Thoái khỏi mảng giày dép trong nửa đầu 2027 (chi phí khoảng 30–35 triệu đô la) để tập trung vào sản phẩm có quyền thắng; lấy lại vị thế trong mảng đồ tập",
+   "due": "2027-H1",
+   "status": "open"
+  },
+  {
+   "ticker": "AZO",
+   "who": "Phil Daniele (CEO AutoZone)",
+   "said_on": "2026-12-08",
+   "source": "AZO Q1 FY27 call — GlobeNewswire/Biggo 08/12",
+   "promise": "Mở khoảng 350 cửa hàng mới trong phần còn lại của FY27 (tổng khoảng 400 cửa hàng FY27, khoảng 440 cửa hàng FY28); khoảng 40 mega hub trong FY27 (khoảng 300 mega hub trong 3 năm)",
+   "due": "FY27–FY28",
+   "status": "open"
+  },
+  {
+   "ticker": "AVAV",
+   "who": "Wahid Nawabi (CEO AeroVironment)",
+   "said_on": "2026-12-08",
+   "source": "AVAV Q2 FY27 call — AlphaStreet transcript 08/12",
+   "promise": "Hướng dẫn FY27 nâng: doanh thu 2,175–2,275 tỷ đô la, EPS phi chuẩn kế toán 3,50–3,82 đô la, EBITDA điều chỉnh 315–335 triệu đô la",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "SNPS",
+   "who": "Sassine Ghazi (CEO Synopsys)",
+   "said_on": "2026-12-08",
+   "source": "SNPS Q4 FY26 call — AlphaStreet transcript 08/12",
+   "promise": "Hướng dẫn FY27: doanh thu 11,10–11,20 tỷ đô la, EPS phi chuẩn kế toán 19,04–19,12 đô la; nền tảng Synopsys Autopilot trên 100 dự án hợp tác với Intel, MediaTek, Nvidia, Renesas",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "SUNB",
+   "who": "Brendan Horgan (CEO Sunbelt Rentals)",
+   "said_on": "2026-12-08",
+   "source": "SUNB Q2 FY27 call — Motley Fool transcript 08/12",
+   "promise": "Hướng dẫn FY27 nâng: doanh thu tăng 10,5–12,5%, EBITDA điều chỉnh 5,15–5,27 tỷ đô la; pipeline dự án mega 2,8 nghìn tỷ đô la",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "CASY",
+   "who": "Darren Rebelez (CEO Casey's)",
+   "said_on": "2026-12-08",
+   "source": "CASY Q2 FY27 call — BusinessWire 08/12",
+   "promise": "Hướng dẫn FY27 nâng: EBITDA tăng 10–12% (từ 8–10%), doanh số cùng cửa hàng trong cửa hàng tăng 3–4,5%; mở khoảng 140 cửa hàng mới",
+   "due": "FY27",
+   "status": "open"
   }
  ]
 }
