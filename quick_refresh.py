@@ -2880,7 +2880,11 @@ DAY_HOT_POOL = ["ANET", "AMZN", "BABA", "MSFT", "CRM", "MELI", "NOW",
                 "UAL", "NKE", "GLD", "SLV", "TNA", "SNDK", "SKHY",
                 "MU", "NVDA", "AVGO", "COHR", "TSLA", "PLTR", "ALAB",
                 "IREN", "FRSH", "HOOD", "QCOM", "AMD", "GOOGL", "SMCI",
-                "TSM", "COIN", "MSTR", "APP", "ARM", "SPCX", "ANT", "SNOW", "OKTA", "AEO"]
+                "TSM", "COIN", "MSTR", "APP", "ARM", "SPCX", "ANT", "SNOW", "OKTA", "AEO",
+                # 09/12 (focus-daytrade-watch-open): 4 mã nóng sáng nay bị miss vì ngoài pool —
+                # AVAV +24% beat lớn 8/12 AMC · CHWY +23% beat Q3 sáng nay · SNPS +5% beat tối qua ·
+                # RKLB +3% — + INTC (FOCUS, mã FOCUS duy nhất còn thiếu trong pool).
+                "AVAV", "CHWY", "SNPS", "RKLB", "INTC"]
 # Mã GHIM CỨNG vào sec-daytrade (Tom lệnh 30/11 — sau vụ dán tay bị lượt
 # dựng lại cuốn mất 3 lần trong 1 ngày): khối của các mã này được dựng
 # TRƯỚC các nhóm BAY/EP/DAP mỗi lượt rebuild, mã nào đã có trong nhóm
@@ -2890,7 +2894,7 @@ DAY_CORE_KEEP = {"AMD", "ANET", "AMZN", "GOOGL", "AVGO", "NVDA",
                  "COHR", "QCOM"}
 DAY_BINARY = {"MELI": (11, 4), "COHR": (11, 4), "QCOM": (11, 4),
               "IREN": (11, 5), "AXON": (11, 5), "APP": (11, 4),
-              "ARM": (11, 4)}  # (tháng, ngày) earnings — tem nhị phân
+              "ARM": (11, 4), "CHWY": (12, 9)}  # (tháng, ngày) earnings — tem nhị phân
 
 
 def _day_notes(seg, zones):
