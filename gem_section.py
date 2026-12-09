@@ -130,19 +130,24 @@ def build_price_bar(px, entry, targets, cut, ghost=None, ghost_note=""):
         f'background:{c}"></div>' for a, w, c in segs)
     dots = ""
     px_pos = pos(px)
+    # CHẤM ĐỔI MÀU theo trạng thái (chuẩn Tom 09/12 ~09:52 — đỏ dưới
+    # cắt · cam dưới vùng · vàng trong vùng · xanh trên vùng; style
+    # inline thắng mọi override CSS theo mục).
+    _dbg, _dbd, _dgl = qr._dot_state_style(float(px), cut_f, lo, hi)
+    _dot = (f'<div class="gembar-dot" style="left:{px_pos:.1f}%;'
+            f'background:{_dbg};border-color:{_dbd};'
+            f'box-shadow:0 0 10px 3px {_dgl}"></div>')
     if ghost is not None:
         g_pos = pos(ghost)
         if abs(g_pos - px_pos) <= 1.5:
-            dots = (f'<div class="gembar-dot" style="left:{px_pos:.1f}%">'
-                    f'</div>')
-            ghost_note = "vừa đạt 💎"
+            dots = _dot
+            if not ghost_note:
+                ghost_note = "vừa đạt 💎"
         else:
             dots = (f'<div class="gembar-ghost" style="left:{g_pos:.1f}%">'
-                    f'</div>'
-                    f'<div class="gembar-dot" style="left:{px_pos:.1f}%">'
-                    f'</div>')
+                    f'</div>' + _dot)
     else:
-        dots = f'<div class="gembar-dot" style="left:{px_pos:.1f}%"></div>'
+        dots = _dot
     tgt_txt = (f"{qr._lt_money(t1)}→{qr._lt_money(t2)}" if t1 and t2 and t2 != t1
                else qr._lt_money(t1 or t2))
     bar = (f'<div class="gembar"><div class="gembar-track">{seg_html}'
@@ -153,18 +158,29 @@ def build_price_bar(px, entry, targets, cut, ghost=None, ghost_note=""):
     dist = ""
     try:
         d_cut = (float(px) - cut_f) / cut_f * 100
+        # Giá ngoài thang phải ghi RÕ (chuẩn 09/12 ~09:52): dưới cắt /
+        # qua chốt 2 — không để chấm ghim mép im lặng.
+        _head = (f'dưới cắt {fmt_pct1(-d_cut)}' if float(px) < cut_f
+                 else f'cách cắt {fmt_pct1(d_cut)}')
+        _tail = ""
+        if t2 and float(px) > t2:
+            _tail = f' · qua chốt 2 {fmt_pct1((float(px) - t2) / t2 * 100)}'
         if t1:
             d_t1 = (t1 - float(px)) / float(px) * 100
             if d_t1 >= 0:
-                dist = (f'<div class="gemdist">cách cắt {fmt_pct1(d_cut)} · '
-                        f'tới chốt 1 {fmt_pct1(d_t1)}'
+                dist = (f'<div class="gemdist">{_head} · '
+                        f'tới chốt 1 {fmt_pct1(d_t1)}{_tail}'
                         + (f' · {ghost_note}' if ghost_note else '')
                         + '</div>')
             else:
-                dist = (f'<div class="gemdist">cách cắt {fmt_pct1(d_cut)} · '
-                        f'đã qua chốt 1 {fmt_pct1(-d_t1)}'
+                dist = (f'<div class="gemdist">{_head} · '
+                        f'đã qua chốt 1 {fmt_pct1(-d_t1)}{_tail}'
                         + (f' · {ghost_note}' if ghost_note else '')
                         + '</div>')
+        else:
+            dist = (f'<div class="gemdist">{_head}{_tail}'
+                    + (f' · {ghost_note}' if ghost_note else '')
+                    + '</div>')
     except Exception:
         dist = ""
     return bar, dist
@@ -231,27 +247,15 @@ def build_gem_block(t, entry, prices, zones, now, zone_state=None):
         ghost = None
     bar, dist = build_price_bar(px_f, z["entry"], z.get("targets"),
                                 z.get("cut"), ghost=ghost)
-    # --- dòng xe 2x đầy đủ (chuẩn) + thanh mini của xe ---
+    # --- dòng xe 2x đầy đủ (chuẩn) — CHỈ DẠNG CHỮ, không thanh riêng
+    # cho xe (luật Tom 09/12 ~09:54: 1 khối = đúng 1 thanh chấm của mã
+    # gốc; thanh mini của xe bị gỡ, giữ dòng cảnh báo xe). ---
     veh = qr._unified_veh(t, prices, zones)
     veh_extra = ""
     v = qr.COMP_MAP.get(t)
     if v and v in prices and prices[v][0]:
-        try:
-            r = float(prices[v][0]) / px_f
-            vz = {"entry": [elo * r, ehi * r],
-                  "targets": [x * r for x in (z.get("targets") or [])],
-                  "cut": z["cut"] * r if z.get("cut") else None}
-            vbar, vdist = build_price_bar(
-                float(prices[v][0]), vz["entry"], vz.get("targets"),
-                vz.get("cut"))
-            if vbar:
-                veh_extra = (f'<div class="gemvehbar">{vbar}{vdist}'
-                             f'<div class="gemvehwarn">{VEH_WARN} · '
-                             f'số dịch chỉ tham chiếu</div></div>')
-            else:
-                veh_extra = (f'<div class="gemvehwarn">{VEH_WARN}</div>')
-        except Exception:
-            veh_extra = ""
+        veh_extra = (f'<div class="gemvehwarn">{VEH_WARN} · '
+                     f'số dịch chỉ tham chiếu</div>')
     elif veh:
         # _unified_veh đã trả noveh "Không có xe 2x" — đủ, không thêm.
         veh_extra = ""

@@ -187,12 +187,16 @@ def _zone_line(sup, res, price):
               ' 90 ngày – 1 năm)</span>')
 
 
-def _bar_html(pair, price):
+def _bar_html(pair, price, prev=None):
     """KHUÔN HIỆN ĐẠI (09/12): thanh vị trí giá + dòng khoảng cách —
     CÙNG class/thang với _pos_bar_html của quick_refresh (thang
     cắt→chốt 2; đoạn đỏ cắt→vùng · vàng vùng · xanh vùng→chốt), chỉ
     khác hàm format giá (coin nhỏ cần nhiều số lẻ — dùng fmt_price
-    của mục này). Cắt = mép dưới kệ gom (như dòng 🎯 đã khai)."""
+    của mục này). Cắt = mép dưới kệ gom (như dòng 🎯 đã khai).
+    Chuẩn 09/12 ~09:52: chấm ĐỔI MÀU theo trạng thái + chấm mờ ○ giá
+    24h trước (prev, suy từ % 24h của CoinGecko — mốc "đóng qua"
+    tương đương cho crypto 24/7) + gemdist luôn ghi rõ dưới cắt /
+    qua chốt 2 khi giá ngoài thang."""
     try:
         sup, res = pair
         if not sup or not res or not price:
@@ -221,7 +225,30 @@ def _bar_html(pair, price):
     seg_html = "".join(
         f'<div class="gembar-seg" style="left:{a:.1f}%;width:{w:.1f}%;'
         f'background:{c}"></div>' for a, w, c in segs)
-    dot = f'<div class="gembar-dot" style="left:{pos(px_f):.1f}%"></div>'
+    _pxp = pos(px_f)
+    ghost_html = ""
+    ghost_note = ""
+    try:
+        if prev is not None and float(prev) > 0:
+            _gp = pos(float(prev))
+            if abs(_gp - _pxp) > 1.5:
+                ghost_html = (f'<div class="gembar-ghost" '
+                              f'style="left:{_gp:.1f}%"></div>')
+                ghost_note = f' · ○ 24h trước {fmt_price(float(prev))}'
+    except Exception:  # noqa: BLE001
+        ghost_html, ghost_note = "", ""
+    if px_f < cut_f:
+        _bg, _bd, _gl = "#f87171", "#dc2626", "rgba(248,113,113,.9)"
+    elif px_f < lo:
+        _bg, _bd, _gl = "#fb923c", "#ea580c", "rgba(251,146,60,.9)"
+    elif px_f <= hi:
+        _bg, _bd, _gl = "#fde047", "#eab308", "rgba(253,224,71,.95)"
+    else:
+        _bg, _bd, _gl = "#4ade80", "#16a34a", "rgba(74,222,128,.9)"
+    dot = (f'<div class="gembar-dot" style="left:{_pxp:.1f}%;'
+           f'background:{_bg};border-color:{_bd};'
+           f'box-shadow:0 0 10px 3px {_gl}"></div>')
+    dot = ghost_html + dot
     bar = (f'<div class="gembar"><div class="gembar-track">{seg_html}'
            f'{dot}</div>'
            f'<div class="gembar-lbl"><span>Cắt {fmt_price(cut_f)}</span>'
@@ -234,14 +261,21 @@ def _bar_html(pair, price):
 
         def _s(x):
             return f"{x:+.1f}".replace(".", ",") + "%"
+        _head = (f'dưới cắt {_s(-d_cut)}' if px_f < cut_f
+                 else f'cách cắt {_s(d_cut)}')
+        _tail = (f' · qua chốt 2 {_s((px_f - t2) / t2 * 100)}'
+                 if px_f > t2 else "")
         if d_t1 >= 0:
-            dist = (f'<div class="gemdist">cách cắt {_s(d_cut)} · '
-                    f'tới chốt 1 {_s(d_t1)}</div>')
+            dist = (f'<div class="gemdist">{_head} · '
+                    f'tới chốt 1 {_s(d_t1)}{_tail}{ghost_note}</div>')
         else:
-            dist = (f'<div class="gemdist">cách cắt {_s(d_cut)} · '
-                    f'đã qua chốt 1 {_s(-d_t1)}</div>')
+            dist = (f'<div class="gemdist">{_head} · '
+                    f'đã qua chốt 1 {_s(-d_t1)}{_tail}{ghost_note}</div>')
     except Exception:  # noqa: BLE001
         dist = ""
+    if not dist:
+        dist = (f'<div class="gemdist">giá {fmt_price(px_f)}'
+                f'{ghost_note}</div>')
     return bar + dist
 
 
@@ -296,7 +330,13 @@ def coin_block(c, tag=""):
     ]
     if pair:
         lines.append(_zone_line(pair[0], pair[1], c["current_price"]))
-        _bar = _bar_html(pair, c["current_price"])
+        _prev = None
+        try:
+            if chg is not None and float(chg) > -99.9:
+                _prev = c["current_price"] / (1.0 + float(chg) / 100.0)
+        except Exception:  # noqa: BLE001
+            _prev = None
+        _bar = _bar_html(pair, c["current_price"], prev=_prev)
         if _bar:
             lines.append(_bar)
     if tag:
