@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "COST",
-   "name": "Costco Wholesale Corporation",
-   "date": "2026-12-10",
-   "when": "T5 10/12 AMC",
-   "status": "PENDING",
-   "eps_est": 4.93,
-   "rev_est": "$74.8B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — sau giờ đóng cửa T5 10/12 (công ty đã xác nhận). Điểm nhìn: doanh số cùng cửa hàng + tăng trưởng hội viên, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
    "ticker": "CIEN",
    "name": "Ciena Corporation",
    "date": "2026-12-10",
@@ -28,6 +17,46 @@
    "reaction_pct": "-6,5% premarket vs đóng $264,25 (05:37 PT 10/12, Yahoo 1m, thanh khoản mỏng)",
    "price_after": 247.07,
    "essence": "EPS điều chỉnh $1,89 hụt kỳ vọng $2,08 (phí tồn kho lỗi thời lớn hơn dự kiến ép biên gộp), DT $1,80 tỷ (+33% YoY) vượt $1,76 tỷ; nâng guidance FY27 + buyback $5 tỷ nhưng giá premarket rơi dưới vùng chờ, sát cắt $245."
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "date": "2026-12-10",
+   "when": "T5 10/12 AMC",
+   "status": "DONE",
+   "eps_est": 4.93,
+   "rev_est": "$74.8B",
+   "implied": null,
+   "note": "✅ ĐÃ RA SỐ AMC 10/12 (GlobeNewswire/Reuters 10/12) — EPS $5,66 vượt ~$4,95, DT $75,77 tỷ vượt ~$74,92 tỷ; $0,73/cp một lần nên EPS lõi ~$4,93 ngang kỳ vọng. AH $1.069,72 (+0,32%, thanh khoản mỏng). ⚪ Chưa có vùng duyệt → không 💎.",
+   "eps_act": 5.66,
+   "rev_act": "$75.77B",
+   "verdict": "BEAT",
+   "guidance": "Không công bố guidance trong bản tin Q1 FY27; call 14:00 PT 10/12.",
+   "reaction_pct": "+0,32% AH vs đóng $1.066,32 (thanh khoản mỏng, 13:30 PT 10/12, Finnhub)",
+   "price_after": 1069.72,
+   "essence": "EPS $5,66 vượt kỳ vọng ~$4,93–4,95 và DT $75,77 tỷ vượt ~$74,8–74,92 tỷ, nhưng $0,73/cp là lợi ích một lần (thuế + hoàn thuế quan IEEPA) — trừ ra EPS lõi ~$4,93, chỉ ngang kỳ vọng; doanh số cùng cửa hàng +11,0% (+7,7% trừ xăng/FX), bán ròng +12,7%."
+  },
+  {
+   "ticker": "JOUT",
+   "name": "Johnson Outdoors Inc.",
+   "date": "2026-12-11",
+   "when": "T6 11/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.79,
+   "rev_est": "$125.05M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 10/12 (MarketBeat/Seeking Alpha 10/12: EPS −$0,79; DT $125,05M). Mã nhỏ duy nhất đáng kể ngày mai, không mã lớn/mã có vùng nào báo 11/12. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.89,
+   "rev_est": "$21.32B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước 10/12 (MarketBeat/Zacks 10/12: EPS non-GAAP $1,89; DT $21,32 tỷ, +~33% YoY). Điểm nhìn: cloud AI/OCI + chi tiêu vốn, guide Q2 DT +30–34%. ⚠️ Vùng cũ Sổ 2 $103–110 ĐÃ CHẾT 4/12 (thủng cắt $99) — chờ dựng nền/vẽ lại, không lên mâm."
   },
   {
    "ticker": "PLAY",
