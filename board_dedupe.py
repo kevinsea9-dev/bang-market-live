@@ -117,6 +117,91 @@ def _section_spans(html):
     return out
 
 
+def _balanced_div_end(seg, start):
+    """Vị trí cuối span <div> cân bằng bắt đầu tại start; None nếu lệch."""
+    depth = 0
+    for t in TAG_RE.finditer(seg, start):
+        depth += -1 if t.group(0).startswith('</') else 1
+        if depth == 0:
+            return t.end()
+    return None
+
+
+def _collapse_duplicate_sections(html, report):
+    """Luật E/F (10/12 — Tom báo mục trùng 2-3 lần): cổng ở điểm ghi
+    canon, mọi writer đều qua đây nên trùng không tái sinh được nữa.
+
+    E. Section sec-top bị nhân bản (16 bản 03:20->06:23 PT 10/12 do
+       _splice_top_strip mất marker mở): giữ bản CUỐI (mới nhất —
+       bản mới luôn chèn ngay trước sec-bauvat), gỡ các bản trước +
+       marker TOP-AUTO lẻ. Chỉ áp cho sec-top (đã chứng minh thứ tự
+       cũ->mới); section khác trùng id thì KHÔNG đoán, để nguyên +
+       ghi skipped.
+    F. Khối id="sharkOfDay" trùng (placeholder ngoài urgentBox +
+       bản thật trong box): giữ bản CUỐI, gỡ bản trước.
+    Chỉ gỡ span cân bằng div; lệch -> bỏ qua, không cắt tràn."""
+    # --- E: sec-top trùng ---
+    starts = [m.start() for m in re.finditer(
+        r'<div class="sec" id="sec-top"[^>]*>', html)]
+    if len(starts) > 1:
+        spans = []
+        ok = True
+        for st in starts:
+            en = _balanced_div_end(html, st)
+            if en is None:
+                ok = False
+                break
+            spans.append((st, en))
+        if ok:
+            for st, en in reversed(spans[:-1]):
+                # nuốt luôn marker TOP-AUTO mở ngay trước + đóng ngay sau
+                s2 = st
+                pre = html[max(0, st - 30):st]
+                if pre.rstrip().endswith("<!-- TOP-AUTO -->"):
+                    s2 = st - (len(pre) - pre.rfind("<!-- TOP-AUTO -->"))
+                e2 = en
+                post = html[en:en + 40]
+                mpost = re.match(r'\s*<!-- /TOP-AUTO -->', post)
+                if mpost:
+                    e2 = en + mpost.end()
+                html = html[:s2] + html[e2:]
+                report["removed"].append({
+                    "section": "top", "rule": "E-trung-section-top",
+                    "ticker": None,
+                    "snippet": "gỡ 1 bản sec-top cũ, giữ bản mới nhất"})
+            html = html.replace("<!-- /TOP-AUTO -->\n<!-- TOP-AUTO -->",
+                                "<!-- TOP-AUTO -->", 1) \
+                if html.count('id="sec-top"') == 1 else html
+    # --- F: sharkOfDay trùng ---
+    starts = [m.start() for m in re.finditer(
+        r'<div class="sharkday" id="sharkOfDay"[^>]*>', html)]
+    if len(starts) > 1:
+        spans = []
+        ok = True
+        for st in starts:
+            en = _balanced_div_end(html, st)
+            if en is None:
+                ok = False
+                break
+            spans.append((st, en))
+        if ok:
+            for st, en in reversed(spans[:-1]):
+                html = html[:st] + html[en:]
+                report["removed"].append({
+                    "section": "urgent", "rule": "F-trung-sharkday",
+                    "ticker": None,
+                    "snippet": "gỡ khối CÁ MẬP CỦA NGÀY cũ/placeholder"})
+    # Section khác trùng id: không đoán thứ tự — ghi nhận, để nguyên.
+    ids = Counter(re.findall(r'<div class="sec" id="(sec-[a-z0-9-]+)"',
+                             html))
+    for sid, n in ids.items():
+        if n > 1 and sid != "sec-top":
+            report["skipped"].append({
+                "section": sid, "reason": f"section-trung-id-x{n}",
+                "snippet": ""})
+    return html
+
+
 def dedupe_sections(html):
     """(html_mới, báo_cáo). Không raise với input str hợp lệ; lỗi nội bộ
     được bắt ở lớp gọi (board_io fail-open)."""
@@ -127,6 +212,9 @@ def dedupe_sections(html):
         report["skipped"].append({"section": None, "reason": "html-rong",
                                   "snippet": ""})
         return html, report
+    html = _collapse_duplicate_sections(html, report)
+    if report["removed"]:
+        report["changed"] = True
 
     delete_spans = []  # (start, end) tuyệt đối trong html
 

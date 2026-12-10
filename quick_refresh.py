@@ -1466,7 +1466,41 @@ def shark_of_day(h, repo_dir):
         # (1 ở dòng Cá Mập Của Ngày, 1 ở alert gốc ngay dưới).
         why = re.sub(r"^🦈+\s*", "", why.split(" — ")[0]).strip()
         cands.append((score, t, tier_w, trust, age_h, why))
-    box = _remove_balanced_div(box, '<div class="sharkday" id="sharkOfDay"')
+    # 10/12: gỡ MỌI khối sharkday cũ (không chỉ khối đầu trong
+    # urgentBox) — bản placeholder "chưa có tín hiệu" nằm NGOÀI
+    # urgentBox (trước nó, trong sec-urgent) từng sống sót cạnh bản
+    # thật -> mục Cá Mập hiện 2 khối "CÁ MẬP CỦA NGÀY". Gỡ cả trong
+    # box lẫn phần sec-urgent trước urgentBox, rồi mới chèn 1 bản.
+    while '<div class="sharkday" id="sharkOfDay"' in box:
+        _b2 = _remove_balanced_div(
+            box, '<div class="sharkday" id="sharkOfDay"')
+        if _b2 == box:
+            break
+        box = _b2
+    _pre = h[:j]
+    _sm = re.search(r'<div class="sec" id="sec-urgent"[^>]*>', _pre)
+    if _sm:
+        _head, _tail = _pre[:_sm.start()], _pre[_sm.start():]
+        while '<div class="sharkday" id="sharkOfDay"' in _tail:
+            _t2 = _remove_balanced_div(
+                _tail, '<div class="sharkday" id="sharkOfDay"')
+            if _t2 == _tail:
+                break
+            _tail = _t2
+        # placeholder alert "chưa có tín hiệu cá mập" ngoài box cũng
+        # là bản trùng khi đã có alert thật — gỡ luôn ở đây.
+        _tail = _tail.replace(
+            '<div class="alert" style="opacity:.75">🦈 Chưa có tín '
+            'hiệu cá mập hôm nay — radar đang quét, có là báo '
+            'ngay.</div>', "")
+        h = _head + _tail + box + h[k:]
+        # j/k đã lệch sau khi cắt _pre — tính lại vị trí urgentBox.
+        i = h.find('id="urgentBox"')
+        j = h.find(">", i) + 1
+        k = h.find('<div class="sec"', j)
+        if k == -1:
+            k = len(h)
+        box = h[j:k]
     if not cands:
         h = ensure_shark_css(h[:j] + box + h[k:])
         return h, "cá mập của ngày: chưa có alert"
@@ -4000,6 +4034,10 @@ def shark_focus_update(h, prices, pm=False):
     except Exception:
         excluded_focus = set()
     rows = []
+    try:
+        _focus_vd = _vol_data([t for t, _tier, _ev in SHARK_FOCUS])
+    except Exception:
+        _focus_vd = {}
     for t, tier, ev in SHARK_FOCUS:
         if t in excluded_focus:
             continue
@@ -4038,11 +4076,19 @@ def shark_focus_update(h, prices, pm=False):
                 zinfo += f" · Chốt ${tg[0]:,.0f}"
         if ct:
             zinfo += f" · Cắt <${ct:,.0f}"
+        # 10/12: thanh volume hiện đại inline cho hàng FOCUS (cùng
+        # khuôn vbar toàn bảng, sáng vàng >=1,5 lần ngày thường;
+        # thiếu dữ liệu -> không thanh, không bịa số).
+        try:
+            _fv = _vol_line_html(t, _focus_vd, gold=True)
+        except Exception:
+            _fv = ""
         rows.append(
             '<div style="border-top:1px solid rgba(212,175,55,.45);'
             'padding:7px 0;word-break:break-word">'
             f"{tier} <b>{t}</b> {pxs} · {st}<br>"
-            f'<span style="opacity:.92">{zinfo}</span><br>'
+            f'<span style="opacity:.92">{zinfo}</span>'
+            f'{_fv}<br>'
             f'<span style="opacity:.78;font-size:.92em">🧾 {ev}</span></div>')
     inner = (f'<div style="font-weight:700;font-size:1.06em">👑 FOCUS — CÁ MẬP ĐANG GOM KHỦNG (âm thầm trong hoảng loạn)</div>'
              f'<div class="note">Xếp theo độ khủng của bằng chứng dòng tiền lớn • giá + trạng thái vùng sống mỗi 5 phút • '
@@ -4537,12 +4583,37 @@ def _build_top_strip(rows, bench, prices, zones):
 
 
 def _splice_top_strip(h, strip):
-    """Thay dải TOP cũ (theo marker) hoặc chèn mới ngay trước
-    sec-bauvat (đầu các mục chính, dưới khối topfocus)."""
-    s = h.find("<!-- TOP-AUTO -->")
-    e = h.find("<!-- /TOP-AUTO -->")
-    if s != -1 and e != -1 and e > s:
-        return h[:s] + strip + h[e + len("<!-- /TOP-AUTO -->"):]
+    """Thay dải TOP cũ hoặc chèn mới ngay trước sec-bauvat.
+
+    VÁ GỐC 10/12 (Tom báo mục trùng 2-3 lần): bản đầu tiên mất marker
+    MỞ <!-- TOP-AUTO --> (chỉ còn marker ĐÓNG nằm TRƯỚC marker mở của
+    bản kế tiếp) nên điều kiện e > s luôn sai -> mỗi lượt refresh lại
+    CHÈN THÊM 1 dải sec-top mới trước sec-bauvat, tích lũy 16 bản
+    (03:20 -> 06:23 PT 10/12). Nay: gỡ MỌI vùng TOP-AUTO + MỌI section
+    sec-top mồ côi (cân bằng div) + marker lẻ, rồi chèn đúng 1 bản.
+    Idempotent: chạy lại trên bản đã sạch vẫn ra đúng 1 dải."""
+    # 1) Gỡ mọi cặp marker TOP-AUTO ... /TOP-AUTO (kể cả nhiều cặp).
+    while True:
+        s = h.find("<!-- TOP-AUTO -->")
+        if s == -1:
+            break
+        e = h.find("<!-- /TOP-AUTO -->", s)
+        if e == -1:
+            h = h[:s] + h[s + len("<!-- TOP-AUTO -->"):]
+            break
+        h = h[:s] + h[e + len("<!-- /TOP-AUTO -->"):]
+    # 2) Gỡ mọi section sec-top còn sót (bản mồ côi mất marker mở) —
+    #    chỉ gỡ khi span cân bằng div, không bao giờ cắt tràn.
+    while True:
+        m = re.search(r'<div class="sec" id="sec-top"[^>]*>', h)
+        if not m:
+            break
+        en = _levcomp_balanced_end(h, m.start())
+        if en is None:
+            break
+        h = h[:m.start()] + h[en:]
+    # 3) Marker đóng lẻ còn sót.
+    h = h.replace("<!-- /TOP-AUTO -->", "")
     anchor = h.find('<div class="sec" id="sec-bauvat">')
     if anchor == -1:
         anchor = h.find('<div class="sec" id="sec-special">')
@@ -7088,8 +7159,15 @@ def sync_dividend_live(h):
 
 
 _MODERN_EXTRA_SECTIONS = ("sec-daytrade", "sec-swing", "sec-special",
-                          "sec-hot", "sec-boom",
+                          "sec-hot", "sec-boom", "sec-urgent",
                           "sec-crypto", "sec-bauvat", "sec-longterm")
+# 10/12 (Tom báo mục Cá Mập không có volume hiện đại): sec-urgent
+# trước đây KHÔNG nằm trong danh sách này nên khối alert cá mập
+# không bao giờ được gắn thanh gemvolbar như các mục khác. Nay gắn
+# ở builder (_sync_modern_extras chạy cuối pipeline mỗi lượt) —
+# refresh 5 phút tự giữ thanh, không xóa. Alert nhiều mã (gap
+# summary) bị bỏ qua nhờ luật đúng-1-mã; thiếu dữ liệu volume thì
+# _vol_line_html trả '' (không bịa số).
 
 
 def _sync_modern_extras(h):
@@ -7126,6 +7204,7 @@ def _sync_modern_extras(h):
                 seg = h[s:e]
                 _tick_re = (r'ai36tk">([A-Z0-9.]+)<'
                             r'|data-achip="([A-Z0-9.]+)"'
+                            r'|data-ticker="([A-Z0-9.]+)"'
                             r'|class="cn-tk">(?:👑 )?([A-Z0-9.\-]+)<'
                             r'|180deg,#ffe066,#f5c518\)[^>]*>'
                             r'([A-Z0-9.]+)</span>')
@@ -7151,6 +7230,7 @@ def _sync_modern_extras(h):
                     _ts = set()
                     for _pat in (r'ai36tk">([A-Z0-9.]+)<',
                                  r'data-achip="([A-Z0-9.]+)"',
+                                 r'data-ticker="([A-Z0-9.]+)"',
                                  r'class="cn-tk">(?:👑 )?'
                                  r'([A-Z0-9.\-]+)<',
                                  r'180deg,#ffe066,#f5c518\)[^>]*>'
@@ -9054,11 +9134,33 @@ def _dedupe_urgent_blocks(h):
         def _txt(b):
             return " ".join(re.sub(r"<[^>]+>", " ", b).split())
         seen = {}
+        seen_event = {}
         drop = []
         for st, en in spans:
             blk = seg[st:en]
             if "SHARKRANK" in blk or "MỤC NÀY COI CÁ MẬP" in blk:
                 continue
+            # 10/12: cùng mã + cùng headline sự kiện 🦈 (bỏ số) xuất
+            # hiện 2 lần — bản alert thường (mới, trên) + bản gemblock
+            # (cũ, dưới) của cùng gap premarket (SYM/XPEV ×2). Luật cũ
+            # đòi cả hai có gembar nên lọt. Giữ bản ĐẦU (mới nhất),
+            # gỡ bản sau. Alert khác sự kiện của cùng mã: headline
+            # khác -> giữ cả (không dedup theo mã đơn thuần).
+            _tk = _alert_ticker(blk)
+            _hb = None
+            for _bm in re.finditer(r"<b>(.*?)</b>", blk, re.S):
+                if "🦈" in _bm.group(1):
+                    _hb = _bm.group(1)
+                    break
+            if _tk and _hb:
+                _sig = re.sub(r"<[^>]+>", " ", _hb).replace(_tk, " ")
+                _sig = re.sub(r"\$?\d[\d.,]*%?", " ", _sig)
+                _sig = " ".join(_sig.split()).lower()
+                _key = (_tk, _sig)
+                if _key in seen_event:
+                    drop.append((st, en))
+                    continue
+                seen_event[_key] = (st, en)
             if "gembar" not in blk:
                 continue
             t = _unified_subject(blk)
