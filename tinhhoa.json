@@ -9,14 +9,14 @@
    "eps_est": 2.08,
    "rev_est": "$1.76B",
    "implied": null,
-   "note": "✅ ĐÃ RA SỐ BMO 10/12 — EPS điều chỉnh $1,89 hụt $2,08, DT $1,80 tỷ vượt $1,76 tỷ; nâng FY27 DT $8,60 tỷ + buyback $5 tỷ. 🟡 Vùng chờ Sổ 3 $255–275 · Chốt $313→$355 · Cắt đóng <$245 — premarket $247,07 dưới vùng, sát cắt.",
+   "note": "✅ ĐÃ RA SỐ BMO 10/12 — EPS điều chỉnh $1,89 hụt $2,08, DT $1,80 tỷ vượt $1,76 tỷ; nâng FY27 DT $8,60 tỷ + buyback $5 tỷ. 🔴 Đóng 10/12 $233,57 dưới cắt $245 — vùng chờ Sổ 3 $255–275 vô hiệu, chờ dựng nền/vẽ lại; AH $231,14 (15:37 PT, thanh khoản mỏng).",
    "eps_act": 1.89,
    "rev_act": "$1.80B",
    "verdict": "MIXED",
    "guidance": "NÂNG FY27 DT $8,60 tỷ ±$200tr (+33% điểm giữa); Q1 FY27 DT $1,85 tỷ ±$50tr; mua lại cổ phiếu mới $5 tỷ.",
-   "reaction_pct": "-6,5% premarket vs đóng $264,25 (05:37 PT 10/12, Yahoo 1m, thanh khoản mỏng)",
-   "price_after": 247.07,
-   "essence": "EPS điều chỉnh $1,89 hụt kỳ vọng $2,08 (phí tồn kho lỗi thời lớn hơn dự kiến ép biên gộp), DT $1,80 tỷ (+33% YoY) vượt $1,76 tỷ; nâng guidance FY27 + buyback $5 tỷ nhưng giá premarket rơi dưới vùng chờ, sát cắt $245."
+   "reaction_pct": "-12,5% AH vs đóng hôm qua $264,25 (đóng 10/12 $233,57, −11,6%; AH 15:37 PT 10/12, Yahoo 1m, thanh khoản mỏng)",
+   "price_after": 231.14,
+   "essence": "EPS điều chỉnh $1,89 hụt kỳ vọng $2,08 (phí tồn kho lỗi thời lớn hơn dự kiến ép biên gộp), DT $1,80 tỷ (+33% YoY) vượt $1,76 tỷ; nâng guidance FY27 + buyback $5 tỷ nhưng đóng 10/12 $233,57 (−11,6%) thủng cắt $245, AH $231,14 — vùng chờ vô hiệu."
   },
   {
    "ticker": "COST",
