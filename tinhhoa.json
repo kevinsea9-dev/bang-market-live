@@ -1,6 +1,39 @@
 {
  "entries": [
   {
+   "ticker": "CIEN",
+   "name": "Ciena Corporation",
+   "date": "2026-12-10",
+   "when": "T5 10/12 BMO",
+   "status": "PENDING",
+   "eps_est": 2.08,
+   "rev_est": "$1.76B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — trước giờ mở cửa T5 10/12 (ngày đã xác nhận). Điểm nhìn: đơn hàng mạng quang cho AI datacenter + backlog. 🟡 Vùng chờ Sổ 3 $255–275 (chờ dựng nền) · Chốt $313→$355 · Cắt đóng <$245."
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "date": "2026-12-10",
+   "when": "T5 10/12 AMC",
+   "status": "PENDING",
+   "eps_est": 4.93,
+   "rev_est": "$74.8B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — sau giờ đóng cửa T5 10/12 (công ty đã xác nhận). Điểm nhìn: doanh số cùng cửa hàng + tăng trưởng hội viên, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "PLAY",
+   "name": "Dave & Buster's Entertainment, Inc.",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "PENDING",
+   "eps_est": -1.44,
+   "rev_est": "$447.8M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — T2 14/12 AMC (ngày ước tính theo MarketBeat/Finviz — công ty chưa xác nhận). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
    "ticker": "CHWY",
    "name": "Chewy, Inc.",
    "date": "2026-12-09",
@@ -79,39 +112,6 @@
    "essence": "EPS điều chỉnh $6,38 vượt $6,33, DT $6,866 tỷ vượt $6,83 tỷ (EPS +16%, DT +11% YoY) — beat cả 2 nhưng cổ phiếu rớt −5,7% sau giờ vì guide DT FY27 $27,90–28,10 tỷ dưới kỳ vọng $29,05 tỷ; EPS FY27 $28,00–28,20 lại trên kỳ vọng $27,51; ARR cuối kỳ chỉ +~3%.",
    "audio": "earnings-adbe-2026-12-09.mp3",
    "audio_en": "earnings-adbe-2026-12-09-en.mp3"
-  },
-  {
-   "ticker": "COST",
-   "name": "Costco Wholesale Corporation",
-   "date": "2026-12-10",
-   "when": "T5 10/12 AMC",
-   "status": "PENDING",
-   "eps_est": 4.93,
-   "rev_est": "$74.8B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — sau giờ đóng cửa T5 10/12 (công ty đã xác nhận). Điểm nhìn: doanh số cùng cửa hàng + tăng trưởng hội viên, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
-   "ticker": "CIEN",
-   "name": "Ciena Corporation",
-   "date": "2026-12-10",
-   "when": "T5 10/12 BMO",
-   "status": "PENDING",
-   "eps_est": 2.08,
-   "rev_est": "$1.76B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — trước giờ mở cửa T5 10/12 (ngày đã xác nhận). Điểm nhìn: đơn hàng mạng quang cho AI datacenter + backlog. 🟡 Vùng chờ Sổ 3 $255–275 (chờ dựng nền) · Chốt $313→$355 · Cắt đóng <$245."
-  },
-  {
-   "ticker": "PLAY",
-   "name": "Dave & Buster's Entertainment, Inc.",
-   "date": "2026-12-14",
-   "when": "T2 14/12 AMC",
-   "status": "PENDING",
-   "eps_est": -1.44,
-   "rev_est": "$447.8M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — T2 14/12 AMC (ngày ước tính theo MarketBeat/Finviz — công ty chưa xác nhận). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
   },
   {
    "ticker": "DBI",
