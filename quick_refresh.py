@@ -6631,10 +6631,12 @@ def ensure_sec_deflines(h):
                 "thời điểm mã sắp chạy) và 🔥 ĐÒN BẨY (kệ xe 2x "
                 "để tra cứu)."),
             "sec-boom": (
-                "💥 MỤC NÀY COI <b>THỜI ĐIỂM</b>: mã SẮP CHẠY "
-                "trong vài ngày tới — sự kiện có ngày rõ hoặc cá "
-                "mập đang gom mạnh. Khác ⭐ ĐẶC BIỆT (mã đẹp nhất "
-                "của ngày) và 🔥 ĐÒN BẨY (kệ xe 2x để tra cứu)."),
+                "💥 MỤC NÀY COI <b>MÃ X2–X10 SẮP BÙNG NỔ</b>: radar "
+                "quét <b>SECTOR</b> trước → mở xuống mã đang "
+                "<b>NÉN</b> nền → chấm 100 điểm → canh <b>ĐIỂM "
+                "KÍCH HOẠT</b>, nạp theo nấc 1/3–1/3–1/3. 🚀 Nhóm "
+                "RADAR X2–X10 là nhóm chính; nhóm phụ pick sự kiện "
+                "+ dòng tiền gom nằm ở cuối mục."),
             # 1/12 (single-writer — chuẩn phong cách sec-boom, Tom duyệt
             # 15:11): mọi mục chính đều có dòng giải thích ngay dưới h2.
             "sec-topfocus": (
@@ -7086,7 +7088,7 @@ def sync_dividend_live(h):
 
 
 _MODERN_EXTRA_SECTIONS = ("sec-daytrade", "sec-swing", "sec-special",
-                          "sec-hot", "sec-preboom", "sec-boom",
+                          "sec-hot", "sec-boom",
                           "sec-crypto", "sec-bauvat", "sec-longterm")
 
 
@@ -10238,10 +10240,27 @@ def _source_membership(h):
     mem = {}
     for sid, badge in _LEV_SRC_SECTIONS:
         try:
-            b = _sec_bounds(h, sid)
-            if not b:
-                continue
-            seg = h[b[0]:b[1]]
+            if sid == "sec-preboom":
+                # GỘP MỤC 09/12: mục sec-preboom không còn — nhóm
+                # RADAR X2–X10 nằm trong vùng BOOMRADAR-AUTO của
+                # sec-boom; quét đúng vùng đó cho huy hiệu 🚀.
+                _i = h.find("<!-- BOOMRADAR-AUTO -->")
+                _j = h.find("<!-- /BOOMRADAR-AUTO -->")
+                if _i < 0 or _j < _i:
+                    continue
+                seg = h[_i:_j]
+            else:
+                b = _sec_bounds(h, sid)
+                if not b:
+                    continue
+                seg = h[b[0]:b[1]]
+                if sid == "sec-boom":
+                    # Trừ vùng radar khỏi phần pick (💥) — radar đã
+                    # tính ở nhánh 🚀 phía trên, tránh gắn 2 huy hiệu.
+                    _i = seg.find("<!-- BOOMRADAR-AUTO -->")
+                    _j = seg.find("<!-- /BOOMRADAR-AUTO -->")
+                    if 0 <= _i < _j:
+                        seg = seg[:_i] + seg[_j:]
             ticks = set(re.findall(
                 r'data-achip="([A-Z0-9.\-]{1,7})"', seg))
             ticks |= set(re.findall(

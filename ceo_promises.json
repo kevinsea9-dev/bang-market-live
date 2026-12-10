@@ -2705,6 +2705,78 @@
    "promise": "Hướng dẫn FY27 nâng: EBITDA tăng 10–12% (từ 8–10%), doanh số cùng cửa hàng trong cửa hàng tăng 3–4,5%; mở khoảng 140 cửa hàng mới",
    "due": "FY27",
    "status": "open"
+  },
+  {
+   "ticker": "CHWY",
+   "said_on": "2026-12-09",
+   "source": "CHWY Q3 FY26 call — Benzinga/traderknows 09/12",
+   "promise": "Tăng trưởng vượt thị trường thú cưng chung trong 2027 trở đi nhờ làn sóng khám phá sản phẩm bằng trí tuệ nhân tạo và các sáng kiến tăng trưởng mới",
+   "due": "2027",
+   "status": "open"
+  },
+  {
+   "ticker": "CPB",
+   "said_on": "2026-12-09",
+   "source": "CPB Q1 FY27 call — Ticker Report/StockAnalysis 09/12",
+   "promise": "Mảng Snacks cải thiện dần trong FY27, doanh thu hữu cơ Q2 FY27 giảm 1–2%",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "CPB",
+   "said_on": "2026-12-09",
+   "source": "CPB Q1 FY27 call — Ticker Report 09/12",
+   "promise": "Tiết kiệm năng suất vượt 100 triệu đô la trong FY27; giảm 100 triệu đô la vốn lưu động; chi tiêu đầu tư 300 triệu đô la",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "AVGO",
+   "said_on": "2026-12-09",
+   "source": "AVGO Q4 FY26 call — TheStreet/Crypto Briefing 09/12",
+   "promise": "Doanh thu chip AI FY27 đạt 125 tỷ đô la (từ mục tiêu 115 tỷ đô la)",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "AVGO",
+   "said_on": "2026-12-09",
+   "source": "AVGO Q4 FY26 call — Crypto Briefing 09/12",
+   "promise": "Bắt đầu giao hàng số lượng lớn chip AI tùy chỉnh cho bốn phòng thí nghiệm AI hàng đầu trong FY27",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "AVGO",
+   "said_on": "2026-12-09",
+   "source": "AVGO Q4 FY26 call — PR Newswire 09/12",
+   "promise": "Doanh thu chip AI Q1 FY27 đạt 26 tỷ đô la",
+   "due": "2027-Q1",
+   "status": "open"
+  },
+  {
+   "ticker": "ADBE",
+   "said_on": "2026-12-09",
+   "source": "ADBE Q4 FY26 call — StockAnalysis 09/12",
+   "promise": "Doanh thu sản phẩm AI-first vượt 850 triệu đô la trong FY27 (FY26 trên 450 triệu đô la)",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "ADBE",
+   "said_on": "2026-12-09",
+   "source": "ADBE Q4 FY26 call — StockAnalysis/Cestrian 09/12",
+   "promise": "Tăng trưởng ARR cuối kỳ khoảng 3% trong FY27; mảng Creativity gần như đi ngang",
+   "due": "FY27",
+   "status": "open"
+  },
+  {
+   "ticker": "ADBE",
+   "said_on": "2026-12-09",
+   "source": "ADBE Q4 FY26 call — Cestrian 09/12",
+   "promise": "Dòng tiền hoạt động khoảng 11 tỷ đô la trong FY27",
+   "due": "FY27",
+   "status": "open"
   }
  ]
 }
