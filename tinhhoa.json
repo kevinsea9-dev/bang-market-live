@@ -1,6 +1,50 @@
 {
  "entries": [
   {
+   "ticker": "JOUT",
+   "name": "Johnson Outdoors Inc.",
+   "date": "2026-12-11",
+   "when": "T6 11/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.79,
+   "rev_est": "$125.05M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 10/12 (MarketBeat/Seeking Alpha 10/12: EPS −$0,79; DT $125,05M). Mã nhỏ duy nhất đáng kể ngày mai, không mã lớn/mã có vùng nào báo 11/12. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "PFX",
+   "name": "PhenixFIN Corporation",
+   "date": "2026-12-11",
+   "when": "T6 11/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.6,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — AMC 11/12, EPS kỳ vọng ~$0,60 (lịch earnings 11/12). Không có mã lớn báo cáo AMC hôm nay; JOUT là mã BMO duy nhất đáng chú ý."
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.89,
+   "rev_est": "$21.32B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước 10/12 (MarketBeat/Zacks 10/12: EPS non-GAAP $1,89; DT $21,32 tỷ, +~33% YoY). Điểm nhìn: cloud AI/OCI + chi tiêu vốn, guide Q2 DT +30–34%. ⚠️ Vùng cũ Sổ 2 $103–110 ĐÃ CHẾT 4/12 (thủng cắt $99) — chờ dựng nền/vẽ lại, không lên mâm."
+  },
+  {
+   "ticker": "PLAY",
+   "name": "Dave & Buster's Entertainment, Inc.",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "PENDING",
+   "eps_est": -1.44,
+   "rev_est": "$447.8M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — T2 14/12 AMC (ngày ước tính theo MarketBeat/Finviz — công ty chưa xác nhận). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
    "ticker": "CIEN",
    "name": "Ciena Corporation",
    "date": "2026-12-10",
@@ -39,39 +83,6 @@
    "essence": "EPS $5,66 vượt kỳ vọng ~$4,93–4,95 và DT $75,77 tỷ vượt ~$74,8–74,92 tỷ, nhưng $0,73/cp là lợi ích một lần (thuế + hoàn thuế quan IEEPA) — trừ ra EPS lõi ~$4,93, chỉ ngang kỳ vọng; doanh số cùng cửa hàng +11,0% (+7,7% trừ xăng/FX), bán ròng +12,7%.",
    "audio": "earnings-cost-2026-12-10.mp3",
    "audio_en": "earnings-cost-2026-12-10-en.mp3"
-  },
-  {
-   "ticker": "JOUT",
-   "name": "Johnson Outdoors Inc.",
-   "date": "2026-12-11",
-   "when": "T6 11/12 BMO",
-   "status": "PENDING",
-   "eps_est": -0.79,
-   "rev_est": "$125.05M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 10/12 (MarketBeat/Seeking Alpha 10/12: EPS −$0,79; DT $125,05M). Mã nhỏ duy nhất đáng kể ngày mai, không mã lớn/mã có vùng nào báo 11/12. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
-   "ticker": "ORCL",
-   "name": "Oracle Corporation",
-   "date": "2026-12-14",
-   "when": "T2 14/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.89,
-   "rev_est": "$21.32B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước 10/12 (MarketBeat/Zacks 10/12: EPS non-GAAP $1,89; DT $21,32 tỷ, +~33% YoY). Điểm nhìn: cloud AI/OCI + chi tiêu vốn, guide Q2 DT +30–34%. ⚠️ Vùng cũ Sổ 2 $103–110 ĐÃ CHẾT 4/12 (thủng cắt $99) — chờ dựng nền/vẽ lại, không lên mâm."
-  },
-  {
-   "ticker": "PLAY",
-   "name": "Dave & Buster's Entertainment, Inc.",
-   "date": "2026-12-14",
-   "when": "T2 14/12 AMC",
-   "status": "PENDING",
-   "eps_est": -1.44,
-   "rev_est": "$447.8M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — T2 14/12 AMC (ngày ước tính theo MarketBeat/Finviz — công ty chưa xác nhận). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
   },
   {
    "ticker": "CHWY",
