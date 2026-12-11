@@ -26,13 +26,13 @@
    "eps_est": -0.79,
    "rev_est": "$125.05M",
    "implied": null,
-   "note": "✅ ĐÃ RA SỐ BMO 11/12 (GlobeNewswire/TipRanks 11/12) — EPS -$1,24 hụt -$0,79, DT $103,87M hụt $125,05M; premarket $39,00 (-7,3%, thanh khoản mỏng). ⚪ Chưa có vùng duyệt → không 💎.",
+   "note": "✅ ĐÃ RA SỐ BMO 11/12 (GlobeNewswire/TipRanks 11/12) — EPS -$1,24 hụt -$0,79, DT $103,87M hụt $125,05M; đóng cửa $30,38 (-27,8%, thanh khoản mỏng). ⚪ Chưa có vùng duyệt → không 💎.",
    "eps_act": -1.24,
    "rev_act": "$103.87M",
    "verdict": "MISS",
    "guidance": "Không công bố guidance FY27 trong bản tin 11/12; call 11:00 ET 11/12.",
-   "reaction_pct": "-7,3% premarket vs đóng 10/12 $42,07 (thanh khoản mỏng, 07:11 ET 11/12, Finnhub)",
-   "price_after": 39.0,
+   "reaction_pct": "-27,8% đóng cửa 11/12 vs $42,07 hôm trước (thanh khoản mỏng, Finnhub/Stockwatch 11/12)",
+   "price_after": 30.38,
    "essence": "Q4 FY26 EPS -$1,24 hụt kỳ vọng -$0,79, DT $103,87M hụt $125,05M (-23,5% YoY); cả FY26 DT $629,0M +6%, lãi ròng $8,3M ($0,79/cp) đảo ngược lỗ FY25, biên gộp 39,3%."
   },
   {
@@ -56,6 +56,28 @@
    "rev_est": "$447.8M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — T2 14/12 AMC (ngày ước tính theo MarketBeat/Finviz — công ty chưa xác nhận). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+  },
+  {
+   "ticker": "ABVX",
+   "name": "Abivax S.A.",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "PENDING",
+   "eps_est": -0.92,
+   "rev_est": "$0.92M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 11/12 (MarketBeat 07/12: EPS -$0,92, DT $0,92M; Zacks lệch -$1,27/$1,60M). Điểm nhìn: biotech viêm loét đại tràng, DT không đáng kể — tin thuốc/tiền mặt là chính. ⚪ Chưa có vùng duyệt — chỉ theo dõi, không lên mâm."
+  },
+  {
+   "ticker": "KMTS",
+   "name": "Kestra Medical Technologies, Ltd.",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "PENDING",
+   "eps_est": -0.61,
+   "rev_est": "$32.09M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 11/12 (Zacks/Finviz 11/12: EPS -$0,61, DT $32,09M, +42% YoY). Điểm nhìn: thiết bị tim mạch, kiểm chứng guidance cả năm $141M. ⚪ Chưa có vùng duyệt — chỉ theo dõi, không lên mâm."
   },
   {
    "ticker": "CIEN",
