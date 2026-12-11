@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "JOUT",
-   "name": "Johnson Outdoors Inc.",
-   "date": "2026-12-11",
-   "when": "T6 11/12 BMO",
-   "status": "PENDING",
-   "eps_est": -0.79,
-   "rev_est": "$125.05M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 10/12 (MarketBeat/Seeking Alpha 10/12: EPS −$0,79; DT $125,05M). Mã nhỏ duy nhất đáng kể ngày mai, không mã lớn/mã có vùng nào báo 11/12. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
-  },
-  {
    "ticker": "PFX",
    "name": "PhenixFIN Corporation",
    "date": "2026-12-11",
@@ -21,6 +10,24 @@
    "rev_est": null,
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — AMC 11/12, EPS kỳ vọng ~$0,60 (lịch earnings 11/12). Không có mã lớn báo cáo AMC hôm nay; JOUT là mã BMO duy nhất đáng chú ý."
+  },
+  {
+   "ticker": "JOUT",
+   "name": "Johnson Outdoors Inc.",
+   "date": "2026-12-11",
+   "when": "T6 11/12 BMO",
+   "status": "DONE",
+   "eps_est": -0.79,
+   "rev_est": "$125.05M",
+   "implied": null,
+   "note": "✅ ĐÃ RA SỐ BMO 11/12 (GlobeNewswire/TipRanks 11/12) — EPS -$1,24 hụt -$0,79, DT $103,87M hụt $125,05M; premarket $39,00 (-7,3%, thanh khoản mỏng). ⚪ Chưa có vùng duyệt → không 💎.",
+   "eps_act": -1.24,
+   "rev_act": "$103.87M",
+   "verdict": "MISS",
+   "guidance": "Không công bố guidance FY27 trong bản tin 11/12; call 11:00 ET 11/12.",
+   "reaction_pct": "-7,3% premarket vs đóng 10/12 $42,07 (thanh khoản mỏng, 07:11 ET 11/12, Finnhub)",
+   "price_after": 39.0,
+   "essence": "Q4 FY26 EPS -$1,24 hụt kỳ vọng -$0,79, DT $103,87M hụt $125,05M (-23,5% YoY); cả FY26 DT $629,0M +6%, lãi ròng $8,3M ($0,79/cp) đảo ngược lỗ FY25, biên gộp 39,3%."
   },
   {
    "ticker": "ORCL",
