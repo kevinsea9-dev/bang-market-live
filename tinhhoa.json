@@ -16,7 +16,9 @@
    "guidance": "NÂNG FY27 DT $8,60 tỷ ±$200tr (+33% điểm giữa); Q1 FY27 DT $1,85 tỷ ±$50tr; mua lại cổ phiếu mới $5 tỷ.",
    "reaction_pct": "-12,5% AH vs đóng hôm qua $264,25 (đóng 10/12 $233,57, −11,6%; AH 15:37 PT 10/12, Yahoo 1m, thanh khoản mỏng)",
    "price_after": 231.14,
-   "essence": "EPS điều chỉnh $1,89 hụt kỳ vọng $2,08 (phí tồn kho lỗi thời lớn hơn dự kiến ép biên gộp), DT $1,80 tỷ (+33% YoY) vượt $1,76 tỷ; nâng guidance FY27 + buyback $5 tỷ nhưng đóng 10/12 $233,57 (−11,6%) thủng cắt $245, AH $231,14 — vùng chờ vô hiệu."
+   "essence": "EPS điều chỉnh $1,89 hụt kỳ vọng $2,08 (phí tồn kho lỗi thời lớn hơn dự kiến ép biên gộp), DT $1,80 tỷ (+33% YoY) vượt $1,76 tỷ; nâng guidance FY27 + buyback $5 tỷ nhưng đóng 10/12 $233,57 (−11,6%) thủng cắt $245, AH $231,14 — vùng chờ vô hiệu.",
+   "audio": "earnings-cien-2026-12-10.mp3",
+   "audio_en": "earnings-cien-2026-12-10-en.mp3"
   },
   {
    "ticker": "COST",
@@ -34,7 +36,9 @@
    "guidance": "Không công bố guidance trong bản tin Q1 FY27; call 14:00 PT 10/12.",
    "reaction_pct": "+0,32% AH vs đóng $1.066,32 (thanh khoản mỏng, 13:30 PT 10/12, Finnhub)",
    "price_after": 1069.72,
-   "essence": "EPS $5,66 vượt kỳ vọng ~$4,93–4,95 và DT $75,77 tỷ vượt ~$74,8–74,92 tỷ, nhưng $0,73/cp là lợi ích một lần (thuế + hoàn thuế quan IEEPA) — trừ ra EPS lõi ~$4,93, chỉ ngang kỳ vọng; doanh số cùng cửa hàng +11,0% (+7,7% trừ xăng/FX), bán ròng +12,7%."
+   "essence": "EPS $5,66 vượt kỳ vọng ~$4,93–4,95 và DT $75,77 tỷ vượt ~$74,8–74,92 tỷ, nhưng $0,73/cp là lợi ích một lần (thuế + hoàn thuế quan IEEPA) — trừ ra EPS lõi ~$4,93, chỉ ngang kỳ vọng; doanh số cùng cửa hàng +11,0% (+7,7% trừ xăng/FX), bán ròng +12,7%.",
+   "audio": "earnings-cost-2026-12-10.mp3",
+   "audio_en": "earnings-cost-2026-12-10-en.mp3"
   },
   {
    "ticker": "JOUT",
@@ -391,11 +395,11 @@
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-12-09.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-09 — 4 mã, ~11 phút"
+  "file": "playlist-earnings-2026-12-10.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-10 — 2 mã, ~4 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-12-09-en.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-09 (EN) — 4 mã, ~12 phút"
+  "file": "playlist-earnings-2026-12-10-en.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-10 (EN) — 2 mã, ~5 phút"
  }
 }
