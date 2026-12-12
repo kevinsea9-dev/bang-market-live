@@ -2445,6 +2445,11 @@ def update_alert_chips(h, prices):
                             and zones[tok].get("entry"):
                         t = tok
                         break
+            if t is not None and t in excluded \
+                    and sec not in ("sec-news", "sec-tinhhoa"):
+                # Khối giao dịch của mã excluded: gỡ hẳn, không giữ
+                # nguyên để normalize dựng lại (vụ APP/NET 11/12).
+                return ""
             if t is None or t in excluded \
                     or not zones.get(t, {}).get("entry"):
                 return mm.group(0)
@@ -2522,7 +2527,8 @@ def update_alert_chips(h, prices):
 SYNC_SECS = ("sec-daytrade", "sec-swing", "sec-longterm", "sec-so2",
              "sec-so3", "sec-leverage", "sec-special", "sec-topfocus",
              "sec-plan", "sec-hot", "sec-radar", "sec-bauvat",
-             "sec-steelnet",
+             "sec-steelnet", "sec-top", "sec-boom", "sec-ai36",
+             "sec-dividend", "sec-urgent", "sec-ltalloc",
              "sec-etf", "sec-etf16", "sec-dram")
 # 06/11: sec-ahshark BỊ LOẠI khỏi SYNC_SECS — pass sync dùng giá phiên
 # chính (tính % vs đóng hôm trước) đã ghi đè khối AH status của afterhours
@@ -3340,7 +3346,17 @@ def ensure_zone_rows(h, prices, state_path):
             continue
         if not z.get("entry"):
             continue
-        st = (state.get(t) or {}).get("state")
+        # Trạng thái suy từ GIÁ HIỆN TẠI + zones.json, không tin
+        # zone_state.json (có thể cũ — vụ UNH IN mà Sổ 1 thiếu khối).
+        _px0 = prices[t][0]
+        if z.get("cut") and _px0 < float(z["cut"]):
+            st = "BROKEN"
+        elif float(z["entry"][0]) <= _px0 <= float(z["entry"][1]):
+            st = "IN"
+        elif _px0 < float(z["entry"][0]):
+            st = "BELOW"
+        else:
+            st = "ABOVE"
         # 11/11 (vá gốc vụ SNDK/ANET/AVGO mất dòng Sổ vĩnh viễn): trước đây
         # chỉ IN/BROKEN mới được tạo lại dòng. Mã ABOVE/BELOW bị xóa dòng
         # trong các cửa sổ _excluded ô nhiễm (auto_cleanup xóa <tr><td><b>
@@ -3362,7 +3378,12 @@ def ensure_zone_rows(h, prices, state_path):
         nxt = h.find('<div class="sec"', s0 + 10)
         s1 = nxt if nxt != -1 else len(h)
         seg = h[s0:s1]
-        if re.search(r"<b>" + re.escape(t) + r"</b></td>", seg):
+        # Nhận diện cả khối hiện đại (data-achip/ai36tk), không chỉ
+        # hàng bảng — Sổ 1 đã chuyển sang khối hiện đại từ 09/12.
+        if re.search(r'data-(?:achip|ticker)="' + re.escape(t) + r'"'
+                     r'|<b>' + re.escape(t) + r'</b>'
+                     r'|ai36tk"[^>]*>(?:👑 )?' + re.escape(t) + r'<',
+                     seg):
             continue
         px, pc = prices[t]
         lo, hi = z["entry"]
@@ -3394,7 +3415,29 @@ def ensure_zone_rows(h, prices, state_path):
             h = h[:s0] + seg2 + h[s1:]
             created.append(t)
         else:
-            print(f"  ! lưới thép: không tìm thấy bảng trong {sec} cho {t}", file=sys.stderr)
+            # Mục nhà không còn bảng (khối hiện đại): chèn khối alert
+            # đầy đủ sau </h2>/secsummary thay vì bỏ qua (vụ UNH).
+            try:
+                _blk = render_unified_block(t, prices, ZONES)
+            except Exception:
+                _blk = ""
+            if not _blk:
+                _cls, _txt = _zone_chip_text(
+                    t, px, _zone_state_of(z, px), z, bare=False)
+                _blk = (f'<div class="alert gemblock">'
+                        f'<div class="zchip {_cls}" data-achip="{t}">'
+                        f'{_txt}</div></div>')
+            _anchor = seg.find('class="secsummary"')
+            if _anchor >= 0:
+                _e = seg.find("</div>", _anchor)
+                _pos = _e + 6 if _e >= 0 else seg.find("</h2>") + 5
+            else:
+                _pos = seg.find("</h2>") + 5
+            if _pos <= 4:
+                _pos = len(seg)
+            seg2 = seg[:_pos] + _blk + seg[_pos:]
+            h = h[:s0] + seg2 + h[s1:]
+            created.append(t)
     if created:
         print(f"lưới thép: tự tạo dòng bảng cho {', '.join(created)}", flush=True)
     return h
@@ -5754,14 +5797,13 @@ def _compact_chip_dedup(h, excluded):
             if key is None:
                 return full
             if key[0] in excluded:
-                # Gỡ riêng khung chip của mã đã loại; phần tin kể chuyện
-                # đi kèm (nếu còn đáng kể) thì giữ lại, không xóa oan.
-                stripped = re.sub(
-                    r'<div class="zchip[^"]*" data-achip="' + key[0]
-                    + r'">.*?</div>', '', full, flags=re.S)
-                txt = re.sub(r"\s+", " ",
-                             re.sub(r"<[^>]+>", " ", stripped)).strip()
-                return stripped if len(txt) >= 30 else ""
+                # Gỡ HẲN khối giao dịch của mã đã loại. Giữ phần thân
+                # sau khi gỡ chip là vòng tái sinh: normalize_unified
+                # dựng lại chip/vùng từ thân còn sót (vụ APP/NET 11/12).
+                # Nhắc tên trong tin/earnings không đi qua đường này.
+                if sec_id in ("sec-news", "sec-tinhhoa"):
+                    return full
+                return ""
             # FIX 02/11: cùng 1 chip xuất hiện 2 lần trong CÙNG 1 mục = trùng
             # hiển thị (cap toàn bảng 2 bản là cho 2 mục khác nhau).
             if key in seen_here:
@@ -6877,9 +6919,14 @@ def sync_dividend_live(h):
             # dựng lại tươi ở cuối vòng lặp khối này).
             blk = re.sub(r'<div class="ltaplan">.*?</div>', '', blk)
             blk = re.sub(r'<div class="yldpill">.*?</div>', '', blk)
-            # --- GIÁ: số $ đầu tiên sau chip tên mã
-            pm = re.search(r'(\$)([\d.]+,\d{2}|[\d.]+)(?=\s*(?:·|\(|</b>|—))',
-                           blk[m.end():])
+            # --- GIÁ: số $ đầu tiên sau chip tên mã, CHỈ trong đoạn
+            # tiêu đề (trước <br>/divhl) và chấp nhận 1 chữ thập phân
+            # ($162,3 — vụ XOM 11/12: regex cũ đòi 2 số thập phân nên
+            # trượt xuống dải vùng và ghi đè target thành giá).
+            _head = re.split(r'<br|class="divhl"', blk[m.end():],
+                             maxsplit=1)[0]
+            pm = re.search(r'(\$)([\d.]+,\d{1,2}|[\d.]+)'
+                           r'(?=\s*(?:·|\(|</b>|—))', _head)
             old_px = None
             if pm:
                 try:
@@ -9033,6 +9080,11 @@ def normalize_unified_blocks(h, prices):
                 if 'RỚT KHỎI TÂM ĐIỂM' in full:
                     return full
                 t = _unified_subject(full)
+                if t and t in _excl:
+                    # Khối giao dịch mã excluded: gỡ hẳn, tuyệt đối
+                    # không dựng lại thành khối thống nhất (APP/NET).
+                    n[0] += 1
+                    return ""
                 if not t:
                     # 1/12 (single-writer): khối không header nhưng toàn
                     # khối chỉ nhắc ĐÚNG 1 mã có vùng duyệt (vd headline
@@ -9042,7 +9094,8 @@ def normalize_unified_blocks(h, prices):
                     for _bm in re.finditer(
                             r"<b>([A-Z]{2,6})</b>", full):
                         _tk = _bm.group(1)
-                        if _tk in zones and _tk not in _cands:
+                        if _tk in zones and _tk not in _excl \
+                                and _tk not in _cands:
                             _cands.append(_tk)
                     if len(_cands) == 1:
                         _rb = _unified_rebuild(
@@ -10339,6 +10392,10 @@ def _source_membership(h):
     7 mục nguồn (Báu Vật · Bùng Nổ · Sắp Bùng Nổ · HOT · Daytrade ·
     Swing · Long Term) -> {ticker: [huy hiệu nguồn theo thứ tự]}.
     Nhận diện mã qua data-achip / data-ticker / chip cn-tk."""
+    try:
+        _zones_m, _excl_m = _zones_local()
+    except Exception:
+        _excl_m = set()
     mem = {}
     for sid, badge in _LEV_SRC_SECTIONS:
         try:
@@ -10373,6 +10430,8 @@ def _source_membership(h):
                 r'<span class="ai36tk">(?:👑 )?([A-Z0-9.\-]{1,7})'
                 r'</span>', seg))
             for t in ticks:
+                if t in _excl_m:
+                    continue
                 lst = mem.setdefault(t, [])
                 if badge not in lst:
                     lst.append(badge)
@@ -10701,7 +10760,8 @@ def update_leverage_pairs(h, prices):
         # biết đã quét qua): mã nguồn không có xe qua đối chiếu
         # LEV_MAP (không nằm trong groups).
         _noveh = sorted(t for t in _mem
-                        if t not in groups and t != "LNT")
+                        if t not in groups and t != "LNT"
+                        and t not in _excl)
         _sum_html = ""
         if _noveh:
             _sum_html = (
