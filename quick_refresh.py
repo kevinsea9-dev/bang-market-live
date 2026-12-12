@@ -11536,8 +11536,36 @@ def main():
     print(f"đảo chiều: {', '.join(f'{t} +{b:.1f}%' for t, _, b, _, _, _ in revs) or 'chưa có'}",
           flush=True)
     if revs or caps:
-        print(f"🎯 BOTTOM SIGNAL: {[t for t, *_ in revs] + [t for t, *_ in caps]} — báo chat Tom ngay",
-              flush=True)
+        # 🔕 ÍT CHUÔNG — CHẮC TAY (Tom chốt 12/12/2026, hiệu lực T2 14/12):
+        # trong 🔴, 🎯 BOTTOM SIGNAL (chuông chat) chỉ còn mã CHẤT LƯỢNG có
+        # vùng duyệt đang trong/sát vùng (capitulation/reversal đủ chuẩn
+        # loại 2). Mã ngoài vùng/chưa có vùng: vẫn lên bảng, in BOARD-ONLY,
+        # KHÔNG gắn cờ báo chat. Ngoài 🔴 giữ nguyên.
+        _chat, _board = [], []
+        try:
+            import bell_gate as _bg
+            _red = _bg.regime(a.repo_dir) == "RED"
+            _zones_bg = _bg.load_zones(a.repo_dir) if _red else {}
+        except Exception:
+            _red, _zones_bg = False, {}
+        for _t, *_rest in revs:
+            _px = _rest[3] if len(_rest) > 3 else None
+            if not _red or (_px and _bg.quality_in_zone(_t, _px, _zones_bg)):
+                _chat.append(_t)
+            else:
+                _board.append(_t)
+        for _t, *_rest in caps:
+            _px = _rest[3] if len(_rest) > 3 else None
+            if not _red or (_px and _bg.quality_in_zone(_t, _px, _zones_bg)):
+                _chat.append(_t)
+            else:
+                _board.append(_t)
+        if _board:
+            print(f"🎯 BOTTOM BOARD-ONLY (🔴 ít chuông — KHÔNG nhắn chat): {_board}",
+                  flush=True)
+        if _chat:
+            print(f"🎯 BOTTOM SIGNAL: {_chat} — báo chat Tom ngay",
+                  flush=True)
 
     # 😨 VIX FEAR GAUGE — thước đo nỗi sợ market
     h = ensure_gate_css(h)  # CSS chớp nháy cổng săn (idempotent)
