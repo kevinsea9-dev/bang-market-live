@@ -1797,6 +1797,22 @@ def prune_old_alerts(h):
             _gv_e = len(h)
         _gv_seg = h[_gv_s:_gv_e]
         h = h[:_gv_s] + '@@SEC-BAUVAT-KEEP@@' + h[_gv_e:]
+
+    # VÁ 12/12 (🎰 sec-loto mục riêng — ngày trong khối là ngày sự kiện
+    # TƯƠNG LAI FDA/earnings + giá đóng 11/12, không phải hạn alert —
+    # miễn trừ quét theo ngày như sec-boom. Tách SAU sec-bauvat (sec-loto
+    # nằm ngay sau bauvat; tách trước thì đoạn bauvat nuốt placeholder),
+    # gắn lại TRƯỚC bauvat — ngược thứ tự tách.)
+    _lt_seg = ''
+    _lt_s = h.find('<div class="sec" id="sec-loto">')
+    if _lt_s != -1:
+        _lt_e = h.find('<div class="sec" id=', _lt_s + 10)
+        if _lt_e == -1:
+            _lt_e = h.find('<div class="footer"', _lt_s + 10)
+        if _lt_e == -1:
+            _lt_e = len(h)
+        _lt_seg = h[_lt_s:_lt_e]
+        h = h[:_lt_s] + '@@SEC-LOTO-KEEP@@' + h[_lt_e:]
     _rd_seg = ''
     _rd_s = h.find('<div class="sec" id="sec-radar">')
     if _rd_s != -1:
@@ -2009,6 +2025,8 @@ def prune_old_alerts(h):
         h = h.replace('@@WHALE-AUTO-KEEP@@', _wh_seg, 1)
     if _rd_seg:
         h = h.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
+    if _lt_seg:
+        h = h.replace('@@SEC-LOTO-KEEP@@', _lt_seg, 1)
     if _gv_seg:
         h = h.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
     if _dv_seg:

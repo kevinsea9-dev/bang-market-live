@@ -192,9 +192,9 @@ def build_section(data):
            # bằng vùng marker BOOMRADAR-AUTO của bản cũ; radar chỉ ghi
            # trong marker, boom_build không bao giờ đụng vào.
            '<!-- BOOMRADAR-SLOT -->',
-           # Vùng 🎰 LOTO X2–X10 (Tom duyệt 12/12/2026) — _apply_boom
-           # giữ nguyên vùng marker LOTO-AUTO của bản cũ, như BOOMRADAR.
-           '<!-- LOTO-SLOT -->',
+           # 🎰 LOTO X2–X10 đã ra MỤC RIÊNG sec-loto (12/12/2026, Tom
+           # không thấy khi chôn trong sec-boom) — boom_build KHÔNG còn
+           # chèn LOTO vào đây nữa; loto_build.py sở hữu sec-loto.
            ('<div style="background:rgba(249,115,22,.20);color:#ffedd5;'
             'font-weight:900;padding:4px 9px;border-radius:6px;'
             'margin:10px 0 4px">💥 NHÓM PHỤ — PICK CANH NỔ: '
@@ -311,13 +311,8 @@ def _apply_boom(h, sec):
         if _m:
             _region = _m.group(0)
     sec = sec.replace('<!-- BOOMRADAR-SLOT -->', _region, 1)
-    _loto = '<!-- LOTO-AUTO --><!-- /LOTO-AUTO -->'
-    if s != -1:
-        _lm = re.search(r'<!-- LOTO-AUTO -->.*?<!-- /LOTO-AUTO -->',
-                        _old, re.S)
-        if _lm:
-            _loto = _lm.group(0)
-    sec = sec.replace('<!-- LOTO-SLOT -->', _loto, 1)
+    # LOTO-AUTO cũ trong sec-boom (nếu còn) bị bỏ cùng mục cũ khi thay
+    # nguyên sec-boom — bản chính thức nằm ở sec-loto (loto_build.py).
     if s != -1:  # thay mục cũ
         e = h.find('<div class="sec" id=', s + 10)
         if e == -1:

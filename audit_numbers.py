@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIVE_BASE = "https://kevinsea9-dev.github.io/bang-market-live"
 TARGET_SECS = ("sec-topfocus", "sec-top", "sec-bauvat", "sec-special",
-               "sec-boom", "sec-ai36", "sec-news", "sec-dividend",
+               "sec-loto", "sec-boom", "sec-ai36", "sec-news", "sec-dividend",
                "sec-club", "sec-urgent", "sec-ahshark", "sec-tinhhoa",
                "sec-steelnet", "sec-chinam", "sec-hot", "sec-crypto",
                "sec-plan", "sec-daytrade", "sec-leverage", "sec-so2",
@@ -335,7 +335,7 @@ def audit(html, prices, zones):
 
 
 HEAVY_SECS = ("sec-topfocus", "sec-top", "sec-bauvat", "sec-special",
-              "sec-boom", "sec-ai36", "sec-dividend", "sec-urgent",
+              "sec-loto", "sec-boom", "sec-ai36", "sec-dividend", "sec-urgent",
               "sec-steelnet", "sec-hot", "sec-plan", "sec-daytrade",
               "sec-leverage", "sec-so2", "sec-longterm", "sec-etf",
               "sec-ltalloc", "sec-lt9", "sec-etf16", "sec-so3",

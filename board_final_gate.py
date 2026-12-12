@@ -1187,7 +1187,7 @@ class FinalGate:
                 return full
             return rebuild(full, tm.group(1))
         for sid, _st, _en in section_spans(html):
-            if sid in ("sec-news", "sec-crypto", "sec-club", "sec-boom"):
+            if sid in ("sec-news", "sec-crypto", "sec-club", "sec-boom", "sec-loto"):
                 continue
             html = self._map_alerts(html, sid, alert_fn)
         # Leverage pair vehicle bars live inside levveh, keyed by the
@@ -1240,7 +1240,7 @@ class FinalGate:
             if t in self.prices and t not in self.excluded:
                 px, pc = self.prices[t]
                 z = self.zones.get(t)
-                if sid == "sec-boom":
+                if sid in ("sec-boom", "sec-loto"):
                     blk = re.sub(
                         r'(<span class="cn-tk">' + re.escape(t) +
                         r'</span>[^<]*· Giá <b>)\$[\d.,]+(</b>)',

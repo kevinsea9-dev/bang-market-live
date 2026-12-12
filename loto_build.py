@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """🎰 LOTO X2–X10 — TRÚNG LỚN (Tom duyệt 12/12/2026).
-Rổ vé số 5 mã Sổ 3 trong sec-boom, vùng marker LOTO-AUTO (boom_build
-giữ nguyên khi dựng lại mục). Khối khuôn hiện đại Club/Báu Vật.
+Rổ vé số 5 mã Sổ 3 trong MỤC RIÊNG sec-loto (12/12/2026 Tom báo
+không thấy khi nằm sâu trong sec-boom -> đưa ra mục riêng + nút nav
+🎰 LOTO ngay sau 📰 NEWS hàng đầu). Vùng marker LOTO-AUTO trong
+sec-loto; boom_build KHÔNG còn chèn LOTO vào sec-boom. Khối khuôn
+hiện đại Club/Báu Vật.
 Số liệu: báo cáo loto-x2x10-2026-12-12.md (đóng 11/12/2026) + zones.json.
 Giá/vùng được board_final_gate đồng bộ mỗi lượt ghi khi mã có trong
 prices.json. Không verdict mua/bán, không cam kết trúng.
@@ -179,26 +182,72 @@ def render():
             + blocks + '</div><!-- /LOTO-AUTO -->')
 
 
+NAV_LINK = ('<a href="muc.html?s=sec-loto" class="tnav">'
+            '🎰 LOTO</a>')
+
+
+def render_section():
+    return ('<div class="sec" id="sec-loto">\n'
+            '<h2>🎰 LOTO X2–X10 — TRÚNG LỚN</h2>\n'
+            + render() + '\n</div>')
+
+
+def _balanced_end(html, start):
+    depth = 0
+    for m in re.finditer(r'<div\b[^>]*>|</div>', html[start:]):
+        depth += -1 if m.group(0).startswith('</') else 1
+        if depth == 0:
+            return start + m.end()
+    return None
+
+
 def apply(html):
-    region = render()
-    if "<!-- LOTO-AUTO -->" in html:
-        return re.sub(r"<!-- LOTO-AUTO -->.*?<!-- /LOTO-AUTO -->",
-                      lambda m: region, html, count=1, flags=re.S)
-    anchor = "<!-- /BOOMRADAR-AUTO -->"
-    assert anchor in html, "không thấy BOOMRADAR-AUTO"
-    return html.replace(anchor, anchor + "\n" + region, 1)
+    """Đưa LOTO ra mục riêng sec-loto + nút nav đầu hàng. Idempotent:
+    gỡ sec-loto cũ, gỡ vùng LOTO-AUTO cũ trong sec-boom, gỡ nút nav
+    LOTO cũ rồi chèn lại đúng 1 bản mỗi thứ."""
+    # 1. Gỡ mục sec-loto cũ (span cân bằng div).
+    while True:
+        i = html.find('<div class="sec" id="sec-loto">')
+        if i == -1:
+            break
+        e = _balanced_end(html, i)
+        assert e is not None, "sec-loto cũ lệch div"
+        if html[e:e + 1] == "\n":
+            e += 1
+        html = html[:i] + html[e:]
+    # 2. Gỡ vùng LOTO-AUTO cũ còn nằm trong sec-boom (không trùng lặp).
+    html = re.sub(r"<!-- LOTO-AUTO -->.*?<!-- /LOTO-AUTO -->", "",
+                  html, flags=re.S)
+    # 3. Nút nav 🎰 LOTO ngay sau 📰 NEWS (hàng đầu, thấy ngay),
+    #    mở trang riêng muc.html?s=sec-loto — không anchor trong trang.
+    html = re.sub(r'\s*<a href="muc\.html\?s=sec-loto"[^>]*>[^<]*</a>',
+                  '', html)
+    m = re.search(r'<a href="#" class="tnav" id="newsToggle".*?</a>',
+                  html, re.S)
+    assert m, "không thấy nút NEWS trên topnav"
+    html = html[:m.end()] + "\n  " + NAV_LINK + html[m.end():]
+    # 4. Chèn sec-loto trước sec-special (ngay sau sec-bauvat) —
+    #    tránh span sec-special->sec-boom mà lượt dựng sáng thay nguyên
+    #    khối, và tránh span sec-bauvat của gem_section.
+    sec = render_section()
+    for anchor in ('<div class="sec" id="sec-special">',
+                   '<div class="sec" id="sec-boom">',
+                   '<div class="footer"'):
+        i = html.find(anchor)
+        if i != -1:
+            return html[:i] + sec + "\n" + html[i:]
+    raise AssertionError("không thấy điểm chèn sec-loto")
 
 
 def main():
     for attempt in range(3):
         html, base = board_io.read_canon_guarded()
         new = apply(html)
-        try:
-            v = board_io.write_canon(new, base)
+        ok, v = board_io.write_canon(new, base)
+        if ok:
             print(f"LOTO OK version={v}")
             return 0
-        except Exception as e:
-            print(f"LOTO retry {attempt+1}: {e}")
+        print(f"LOTO retry {attempt+1}: {v}")
     print("LOTO FAIL ghi bảng không được sau 3 lần")
     return 1
 

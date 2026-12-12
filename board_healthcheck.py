@@ -417,6 +417,7 @@ def main():
     try:
         for _sid, _marker, _label in (
                 ("sec-swing", "Vùng mua", "SWING"),
+                ("sec-loto", "VÉ SỐ X2", "🎰 LOTO"),
                 ("sec-boom", "levcomp", "SẮP BÙNG NỔ")):
             _si = h.find(f'id="{_sid}"')
             if _si == -1:
@@ -674,6 +675,22 @@ def main():
             _gv_e = len(h)
         _gv_seg = h[_gv_s:_gv_e]
         h = h[:_gv_s] + '@@SEC-BAUVAT-KEEP@@' + h[_gv_e:]
+
+    # VÁ 12/12 (🎰 sec-loto mục riêng — ngày trong khối là ngày sự kiện
+    # TƯƠNG LAI FDA/earnings + giá đóng 11/12, không phải hạn alert —
+    # miễn trừ quét theo ngày như sec-boom. Tách SAU sec-bauvat (sec-loto
+    # nằm ngay sau bauvat; tách trước thì đoạn bauvat nuốt placeholder),
+    # gắn lại TRƯỚC bauvat — ngược thứ tự tách.)
+    _lt_seg = ''
+    _lt_s = h.find('<div class="sec" id="sec-loto">')
+    if _lt_s != -1:
+        _lt_e = h.find('<div class="sec" id=', _lt_s + 10)
+        if _lt_e == -1:
+            _lt_e = h.find('<div class="footer"', _lt_s + 10)
+        if _lt_e == -1:
+            _lt_e = len(h)
+        _lt_seg = h[_lt_s:_lt_e]
+        h = h[:_lt_s] + '@@SEC-LOTO-KEEP@@' + h[_lt_e:]
     _rd_s = h.find('<div class="sec" id="sec-radar">')
     _rd_seg = ''
     if _rd_s != -1:
@@ -698,6 +715,8 @@ def main():
     # đoạn bị nuốt mới gắn được. Không bao giờ gắn ai36 trước boom nữa.
     if _rd_seg:
         h2 = h2.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
+    if _lt_seg:
+        h2 = h2.replace('@@SEC-LOTO-KEEP@@', _lt_seg, 1)
     if _gv_seg:
         h2 = h2.replace('@@SEC-BAUVAT-KEEP@@', _gv_seg, 1)
     if _dv_seg:
