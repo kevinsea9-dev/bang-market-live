@@ -46,6 +46,32 @@ def _key(text):
 
 ARTICLE = "\n".join([
     _p("Gửi anh, và gửi mọi người đang đọc bảng này cùng nhau."),
+    _p("Nhìn lại một năm qua, thiệt tình là một năm quá nhiều biến động. "
+       "Chiến tranh chưa yên, thiên tai dồn dập, tin xấu nối tin xấu. "
+       "Lạm phát tăng cao, "
+       "giá cả mọi thứ đều tăng — tiền chợ, tiền xăng, tiền nhà, "
+       "cái gì cũng mắc hơn, trong khi tiền kiếm được thì khó hơn. "
+       "Ngoài đời đã chật vật, bước vào market lại thêm sóng gió: "
+       "lãi suất cao, tin tức giật cục, giá lên xuống không cho ai "
+       "kịp thở."),
+    _p("Trong một năm như vậy, thua không phải lỗi riêng của ai. "
+       "Người giỏi cũng đau, người cẩn thận cũng mất. Tiền khó kiếm "
+       "mà dễ mất — đó là bức tranh chung của năm nay, không phải "
+       "một mình mình kém. Hiểu vậy để bớt tự trách, rồi mới tỉnh táo "
+       "nghĩ tiếp: giờ phải làm gì để giữ vốn và đi tiếp cho vững."),
+    _p("Market trong một năm qua cũng y như vậy: sóng gió nối sóng gió. "
+       "Có đợt lên ào ào làm ai cũng tưởng mùa xuân tới, rồi quay đầu "
+       "xuống không phanh. Có đợt đỏ dài ngày, vừa hồi một chút đã bị "
+       "tin chiến tranh, số lạm phát, hay một cơn thiên tai ở đâu đó "
+       "kéo sập lại. Lên xuống thất thường như vậy, người trong market "
+       "mệt không chỉ vì mất tiền, mà vì không biết ngày mai tin gì tới."),
+    _p("Vậy mình làm gì trong market, theo hướng chỉ nam nào? "
+       "Câu trả lời của mình sau một năm sóng gió chỉ gọn trong mấy chữ: "
+       "<b>giữ vốn trước, ít chuông chắc tay, chỉ ra tay khi giá về vùng "
+       "đã vẽ và có mốc cắt cứng, ba sổ tách bạch, nến đóng là phán "
+       "quyết, chuẩn bị sẵn cả hai chiều lên và xuống — và nhớ rằng "
+       "đứng ngoài cũng là một vị thế.</b> Phần dưới đây là cách mình "
+       "đi theo hướng đó, chia sẻ thiệt lòng với mọi người."),
     _p("Năm nay thua nặng thiệt. Nói thẳng vậy cho nhẹ lòng, "
        "chứ giấu trong bụng chỉ thêm mệt. Có những tuần mở tài khoản ra "
        "là thấy đỏ, đóng lại vẫn thấy đỏ trong đầu. Tiền mất đã đau, "
@@ -182,11 +208,18 @@ def ensure_chinam(html):
             html = html[:anchor] + SECTION + "\n\n" + html[anchor:]
     # 2) Nút nav: gỡ mọi nút chinam cũ, gắn 1 nút ngay sau LOTO
     #    (chưa có LOTO thì sau NEWS). Luôn mở trang riêng muc.html.
-    html = re.sub(r'\s*<a href="muc\.html\?s=sec-chinam"[^>]*>.*?</a>',
-                  "", html)
-    loto = re.search(r'<a href="muc\.html\?s=sec-loto"[^>]*>.*?</a>', html)
-    if loto:
-        html = html[:loto.end()] + "\n  " + NAV + html[loto.end():]
+    needle = '<a href="muc.html?s=sec-chinam"'
+    while needle in html:
+        i = html.find(needle)
+        j = html.find("</a>", i)
+        if j == -1:
+            break
+        html = html[:i].rstrip() + html[j + 4:]
+    loto = html.find('<a href="muc.html?s=sec-loto"')
+    if loto != -1:
+        j = html.find("</a>", loto)
+        if j != -1:
+            html = html[:j + 4] + "\n  " + NAV + html[j + 4:]
     return html
 
 
