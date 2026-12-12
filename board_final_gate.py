@@ -1257,6 +1257,32 @@ class FinalGate:
             r'<b>([A-Z0-9.\-]+)</b>( · Sổ \d · [^<·]+ · )'
             r'\$[\d.,]+ \([−+\-]?\s*[\d.,]+% hôm nay, \d{1,2}:\d{2} PT\)',
             prose_rep, html)
+        # Prose head still carrying yesterday's premarket snapshot next
+        # to the current chip (HOOD swing / CIFR topfocus 12/12):
+        # refresh to the quote book instead of leaving a second,
+        # conflicting visible price.
+        def premarket_rep(m):
+            t = m.group(1)
+            if t not in self.prices or t in self.excluded:
+                return m.group(0)
+            px, pc = self.prices[t]
+            self.report["price_components"] += 1
+            return (f"<b>{t}</b>{m.group(2)}{money(px)} "
+                    f"({pct1_vn(pc)} hôm nay, {now_s})")
+        html = re.sub(
+            r'<b>([A-Z0-9.\-]+)</b>( · [^<·]+ · )'
+            r'\$[\d.,]+ \([−+\-]?\s*[\d.,]+% premarket[^)]*\)',
+            premarket_rep, html)
+        html = re.sub(
+            r'(?<![A-Z0-9.\-])([A-Z0-9.\-]+)( · )'
+            r'\$[\d.,]+ \([−+\-]?\s*[\d.,]+% premarket[^)]*\)',
+            lambda m: (m.group(0) if m.group(1) not in self.prices
+                       or m.group(1) in self.excluded else
+                       f"{m.group(1)}{m.group(2)}"
+                       f"{money(self.prices[m.group(1)][0])} "
+                       f"({pct1_vn(self.prices[m.group(1)][1])} "
+                       f"hôm nay, {now_s})"),
+            html)
 
         def rank_rep(m):
             t = m.group(2)

@@ -209,7 +209,9 @@ def audit(html, prices, zones):
                     and "giá" not in _pre60.lower()
                     and "giá" not in low_mid):
                 continue  # giá đóng cửa ghi ngày — không phải giá hiện tại
-            if "premarket" in _pre60.lower() or "premarket" in low_mid:
+            if "premarket" in _ctx:
+                _exception(t, val,
+                           "giá premarket có nhãn thời điểm")
                 continue  # giá premarket có nhãn ("Premarket nóng: ...")
                 # là snapshot buổi sáng, không phải giá hiện tại — so với
                 # giá đóng sẽ lệch >1% vào phiên biến động mạnh (vụ 16/11:
