@@ -28,11 +28,14 @@ from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIVE_BASE = "https://kevinsea9-dev.github.io/bang-market-live"
-TARGET_SECS = ("sec-daytrade", "sec-swing", "sec-longterm", "sec-so2",
-               "sec-so3", "sec-leverage", "sec-special", "sec-topfocus",
-               "sec-plan", "sec-hot", "sec-tinhhoa", "sec-watch",
-               "sec-steelnet", "sec-etf", "sec-etf16", "sec-ltalloc",
-               "sec-lt9", "sec-news", "sec-urgent", "sec-ahshark")
+TARGET_SECS = ("sec-topfocus", "sec-top", "sec-bauvat", "sec-special",
+               "sec-boom", "sec-ai36", "sec-news", "sec-dividend",
+               "sec-club", "sec-urgent", "sec-ahshark", "sec-tinhhoa",
+               "sec-steelnet", "sec-chinam", "sec-hot", "sec-crypto",
+               "sec-plan", "sec-daytrade", "sec-leverage", "sec-so2",
+               "sec-longterm", "sec-etf", "sec-ltalloc", "sec-lt9",
+               "sec-etf16", "sec-so3", "sec-radar", "sec-swing",
+               "sec-dram")
 ZONE_WORDS = ("vùng", "vào", "chốt", "cắt", "target", "trong vùng",
               "trên vùng", "dưới vùng", "mép")
 
@@ -127,7 +130,16 @@ def audit(html, prices, zones):
         txt = re.sub(r"<[^>]+>", " ", seg)
         txt = txt.replace("&lt;", "<").replace("&gt;", ">")
         txt = re.sub(r"\s+", " ", txt)
-        checked, bad, zbad = {}, [], {}
+        checked, bad, zbad, exceptions = {}, [], {}, []
+
+        def _exception(t, val, reason):
+            live = float(prices[t][0]) if t in prices else 0
+            diff = abs(val - live) / live * 100 if live else 0
+            if diff > 1.0:
+                exceptions.append({"t": t, "printed": val,
+                                   "live": live,
+                                   "diff_pct": round(diff, 2),
+                                   "reason": reason})
         for m in pat.finditer(txt):
             t, mid, nums = m.group(1), m.group(2), m.group(3)
             if t not in prices:
@@ -144,6 +156,43 @@ def audit(html, prices, zones):
             if val is None or val <= 0:
                 continue
             low_mid = mid.lower()
+            _pre120 = txt[max(0, m.start() - 120):m.start()]
+            _post80 = txt[m.end():m.end() + 80]
+            _ctx = (_pre120 + " " + mid + " " + _post80).lower()
+            # --- Classified non-current / non-equity values ---
+            # These are recorded as exceptions (not silently hidden) when
+            # they differ >1% from the equity quote book.
+            if "góp tháng" in _ctx or "góp/tháng" in _ctx:
+                _exception(t, val, "số tiền góp tháng, không phải giá")
+                continue
+            if sid == "sec-crypto":
+                _exception(t, val,
+                           "giá crypto, trùng ký hiệu cổ phiếu")
+                continue
+            if sid == "sec-club" and t in ("ES", "NQ") and val > 1000:
+                _exception(t, val, "hợp đồng tương lai, trùng ký hiệu")
+                continue
+            if sid == "sec-ahshark" or (sid == "sec-club" and (
+                    "giá đêm" in _ctx or "after-hours" in _ctx
+                    or re.search(r"@\s*\d{1,2}:\d{2}\s*pt", _ctx)
+                    or re.search(r"\(\d{1,2}:\d{2}\s*pt\)", _ctx)
+                    or "🌙" in _pre120[-40:])):
+                _exception(t, val,
+                           "giá đêm/after-hours có nhãn thời điểm")
+                continue
+            if re.match(r"\s*(billion|million|tỷ|triệu)\b",
+                        _post80, re.I):
+                _exception(t, val, "số tiền trong tin, không phải giá")
+                continue
+            if (re.search(r"\bpt\s+(?:[A-Z]{2,6}\s+)?$",
+                          _pre120 + mid, re.I)
+                    or ("giá mục tiêu" in _pre120.lower()
+                        and sid == "sec-news")
+                    or (re.search(r"\btarget\b[^$]{0,40}$",
+                                  _pre120.lower())
+                        and sid == "sec-news")):
+                _exception(t, val, "giá mục tiêu analyst trong tin")
+                continue
             if any(w in low_mid for w in
                    ("đóng", "ma20", "ma50", "ma200", "kệ", "đáy",
                     "đỉnh", "hỗ trợ", "kháng cự", "đồng thuận",
@@ -160,6 +209,14 @@ def audit(html, prices, zones):
                     and "giá" not in _pre60.lower()
                     and "giá" not in low_mid):
                 continue  # giá đóng cửa ghi ngày — không phải giá hiện tại
+            if "premarket" in _pre60.lower() or "premarket" in low_mid:
+                continue  # giá premarket có nhãn ("Premarket nóng: ...")
+                # là snapshot buổi sáng, không phải giá hiện tại — so với
+                # giá đóng sẽ lệch >1% vào phiên biến động mạnh (vụ 16/11:
+                # sec-plan SMMT/SOXL lệch 1,25–3,55% do số premarket 03:40 PT)
+                # 02/12: nhãn "Premarket" nằm GIỮA mã và giá ("MDB · 🔴 XẢ
+                # SAU BEAT · Premarket $302,12") nên guard _pre60 không bắt
+                # được — kiểm cả mid (báo oan MDB/OKTA/MRVL 7–11% ở topfocus).
             if "eps" in low_mid:
                 continue  # EPS thật/kỳ vọng ("BEAT EPS $0.81") — không
                 # phải giá (vụ 05/11: tinhhoa 4 mã "lệch 94–99%")
@@ -168,6 +225,10 @@ def audit(html, prices, zones):
                 continue  # giá mục tiêu analyst ("VST được nâng PT lên
                 # $180") — không phải giá hiện tại (vụ 09/11: VST
                 # lệch 42% giả, giá thật trên chip $126,24 đúng)
+            if re.search(r"\bpt\s*$", low_mid):
+                continue  # "PT $359" trần ("TSLA lên Hold, PT $359") —
+                # mục tiêu analyst, không phải giá hiện tại (vụ 02/12:
+                # báo oan TSLA lệch 15,45% ở sec-so3)
             if mid.rstrip().endswith("~"):
                 continue  # số ước lượng "~$35" (tham chiếu Sổ) — không
                 # phải giá hiện tại (vụ 05/11: IREN ~$35 vs live $20.93)
@@ -185,11 +246,14 @@ def audit(html, prices, zones):
             tail = txt[m.end():m.end() + 6]
             if tail.lstrip().lower().startswith("tỷ"):
                 continue  # doanh thu $X tỷ — không phải giá
-            if re.match(r"\s*·\s*(?:DT\s*)?\$[\d.,]+[BM]\b",
+            if re.match(r"\s*·\s*(?:DT\s*)?\$[\d.,]+\s*(?:[BM]\b|tỷ|tr\b)",
                         txt[m.end():m.end() + 20]):
                 continue  # EPS kỳ vọng trong list earnings
                 # (TICKER ($x · $yB/$yM) hoặc ($x · DT $yB)) — số trước là
                 # EPS, không phải giá (vụ 05/11: sec-plan 13 mã lệch 96–99%)
+                # 16/11: board viết "$4,61 tỷ" / "$911,35tr" (tiếng Việt),
+                # không phải "$4.61B" — guard cũ [BM] không bắt được nên
+                # 7 mã EPS lọt qua, báo oan lệch 98–99% lặp 4 lượt.
             if re.match(r"\s*[–\-]\s*\$?[\d.,]+", txt[m.end():m.end() + 14]) \
                     and "giá" not in m.group(2).lower()[-8:]:
                 continue  # đầu một KHOẢNG ($145.5–147.5 = kệ/vùng dịch
@@ -209,9 +273,15 @@ def audit(html, prices, zones):
             # của nhãn trạng thái (lỗi phân loại bản đầu: chip "TRÊN VÙNG ·
             # Giá $260" bị tính là số vùng).
             tail = re.sub(r"[\s·•|]+$", "", mid.lower())[-16:]
-            zone_tail = re.search(
-                r"(vùng|vào|chốt|cắt|target|trong|trên|dưới|mép|sát|tới|"
-                r"còn trên|theo vùng)\s*<?$", tail)
+            # ``Sổ 1 · 🟢 TRONG VÙNG · $290,78 (−0,8% hôm nay…)`` is a
+            # current price after a state label, not a zone level.
+            if re.search(r"(trong|trên|dưới) vùng\s*·\s*$",
+                         mid.lower()):
+                zone_tail = None
+            else:
+                zone_tail = re.search(
+                    r"(vùng|vào|chốt|cắt|target|trong|trên|dưới|mép|sát|"
+                    r"tới|còn trên|theo vùng)\s*<?$", tail)
             if zone_tail and zn:
                 # ghi số kiểu vùng nhưng KHÔNG khớp zones.json -> vùng cũ
                 zbad.setdefault(t, []).append(val)
@@ -257,21 +327,24 @@ def audit(html, prices, zones):
             "checked": len(checked),
             "bad": bad,
             "zone_bad": {t: v for t, v in zbad.items()},
+            "exceptions": exceptions,
         }
     return report
 
 
-HEAVY_SECS = ("sec-daytrade", "sec-swing", "sec-longterm", "sec-so2",
-              "sec-so3", "sec-leverage", "sec-special", "sec-topfocus",
-              "sec-plan", "sec-hot", "sec-watch", "sec-steelnet",
-              "sec-etf", "sec-etf16", "sec-ltalloc", "sec-lt9",
-              "sec-dram")
+HEAVY_SECS = ("sec-topfocus", "sec-top", "sec-bauvat", "sec-special",
+              "sec-boom", "sec-ai36", "sec-dividend", "sec-urgent",
+              "sec-steelnet", "sec-hot", "sec-plan", "sec-daytrade",
+              "sec-leverage", "sec-so2", "sec-longterm", "sec-etf",
+              "sec-ltalloc", "sec-lt9", "sec-etf16", "sec-so3",
+              "sec-radar", "sec-swing", "sec-dram")
 
 
 def heavy(report):
     """Mục LỆCH NẶNG: ≥3 mã lệch >1% hoặc 1 mã lệch >5% hoặc vùng sai.
-    (sec-news/sec-urgent/sec-ahshark chỉ tham khảo: headline chứa PT/số
-    tin, alert có timestamp riêng — không tính nặng.)"""
+    Ngoại lệ đã phân loại (tin/PT/AH/Club đêm/crypto/tiền góp) nằm ở
+    ``exceptions`` và không tính nặng; giá giao dịch hiện tại trong
+    sec-urgent vẫn tính nặng như mọi mục giao dịch."""
     out = []
     for sid, r in report.items():
         if sid not in HEAVY_SECS:
@@ -314,8 +387,10 @@ def main():
         with open(a.out, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, indent=1)
     tot_bad = sum(len(r["bad"]) for r in rep.values())
+    tot_exc = sum(len(r.get("exceptions", [])) for r in rep.values())
     if a.quiet:
         print(f"AUDIT {doc['ts']}: lệch>1%={tot_bad} mã-mục"
+              f" · ngoại lệ đã phân loại={tot_exc}"
               f" · mục nặng: {', '.join(hv) or 'không'}")
     else:
         print(f"=== AUDIT SỐ LIỆU — {doc['ts']} ===")
@@ -325,14 +400,16 @@ def main():
             if not r:
                 continue
             line = (f"{sid}: kiểm {r['checked']} mã · "
-                    f"lệch>1%: {len(r['bad'])}")
+                    f"lệch>1%: {len(r['bad'])} · ngoại lệ: "
+                    f"{len(r.get('exceptions', []))}")
             if r["zone_bad"]:
                 line += f" · VÙNG SAI: {r['zone_bad']}"
             print(line)
             for b in r["bad"][:8]:
                 print(f"   {b['t']}: in ${b['printed']} vs live "
                       f"${b['live']} ({b['diff_pct']}%)")
-        print(f"TỔNG lệch>1%: {tot_bad} · MỤC NẶNG: {hv or 'không'}")
+        print(f"TỔNG lệch>1%: {tot_bad} · ngoại lệ đã phân loại: "
+              f"{tot_exc} · MỤC NẶNG: {hv or 'không'}")
     return 1 if hv else 0
 
 
