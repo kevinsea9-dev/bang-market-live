@@ -487,6 +487,88 @@ class FinalGate:
         self.report["dayplan_cleaned"] = True
         return html[:m.start()] + m.group(0) + inner + "</div>" + html[end:]
 
+    def clean_sec_plan(self, html):
+        """sec-plan must not carry yesterday's DAY-HOT blocks under
+        tomorrow's heading (healthcheck/writer restored 36 old blocks
+        under 'Thứ Hai 14/12' on 12/12).  A real next-session plan has
+        no DAY-HOT-AUTO marker; when that marker is present the section
+        is reset to the clean placeholder."""
+        def fn(seg):
+            if "DAY-HOT-AUTO" not in seg:
+                return seg
+            hm = re.search(r'<h2>.*?</h2>', seg, flags=re.S)
+            head = hm.group(0) if hm else "<h2>🎯 KẾ HOẠCH</h2>"
+            dm = re.search(r'(Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu)'
+                           r'[,\s]+(\d{1,2}/\d{1,2})', head)
+            when = (f"{dm.group(1)} {dm.group(2)}" if dm
+                    else "phiên kế tiếp")
+            self.report["dayplan_cleaned"] = True
+            return (f'<div class="sec" id="sec-plan">\n{head}\n'
+                    f'<div class="alert">⚔️ Kế hoạch tác chiến {when} '
+                    'đang chuẩn bị — lên bảng tối nay sau phán quyết '
+                    'đóng cửa.</div>\n</div>\n')
+        return replace_section(html, "sec-plan", fn)
+
+    def sync_live_section(self, html):
+        """sec-live static zone lines + live chips (frozen HTML that no
+        renderer regenerated: NVDA/DRAM old zones, banned closing)."""
+        def fn(seg):
+            # Live chips: <div class="lt">T</div><div class="lp">x</div>
+            # <div class="lc up">▲ y%</div>
+            def chip_rep(m):
+                t = m.group(2)
+                if t not in self.prices:
+                    return m.group(0)
+                px, pc = self.prices[t]
+                cls = "up" if pc >= 0 else "down"
+                arrow = "▲" if pc >= 0 else "▼"
+                self.report["price_components"] += 1
+                return (f'{m.group(1)}{t}{m.group(3)}'
+                        f'<div class="lp">{px:,.2f}</div>'
+                        f'<div class="lc {cls}">{arrow} '
+                        f'{abs(pc):.2f}%</div>')
+            seg = re.sub(
+                r'(<div class="lt">)([A-Z0-9.\-]+)'
+                r'((?:\s*<span[^>]*>.*?</span>)?</div>)'
+                r'<div class="lp">[\d.,]+</div>'
+                r'<div class="lc (?:up|down)">[▲▼]\s*[\d.,]+%</div>',
+                chip_rep, seg)
+            # Zone lines keyed by baseflash ticker.
+            def line_rep(m):
+                t = m.group(2)
+                z = self.zones.get(t)
+                if not z or not z.get("entry") or t in self.excluded:
+                    return m.group(0)
+                lo, hi = [float(x) for x in z["entry"][:2]]
+                tg = targets_of(z)
+                frame = f"Vùng mua {money(lo)}–{money(hi)}"
+                if tg:
+                    frame += (f" · Bán {money(tg[0])} · Target " +
+                              (f"{money(tg[0])}→{money(tg[1])}"
+                               if len(tg) >= 2 else money(tg[0])))
+                if z.get("cut"):
+                    frame += f" · Cắt &lt;{money(z['cut'])}"
+                label = ""
+                note = (z.get("note") or "").upper()
+                if zone_paused(z) or "VÙNG CHẾT" in note \
+                        or "TAM VO HIEU" in note:
+                    label = ("⏸️ VÙNG TẠM TREO — số vùng cũ tham chiếu "
+                             "(chưa hiệu lực) · ")
+                self.report["zone_components"] += 1
+                return m.group(1) + t + m.group(3) + label + frame \
+                    + m.group(4)
+            seg = re.sub(
+                r'(<span class="baseflash"[^>]*>)([A-Z0-9.\-]+)'
+                r'(</span> · )(?:⏸️[^<]*?· )?Vùng mua \$[\d.,]+'
+                r'[–\-]\$?[\d.,]+[^<]*(</div>)',
+                line_rep, seg)
+            seg = seg.replace(
+                "Chỉ tham khảo — quyết định là của Tom.",
+                "Vùng giá chỉ là tham chiếu kỹ thuật, không phải "
+                "lệnh mua/bán.")
+            return seg
+        return replace_section(html, "sec-live", fn)
+
     # ---------- structured sync ----------
     def sync_data_px(self, html):
         def px_rep(m):
@@ -1497,6 +1579,8 @@ class FinalGate:
     def apply(self, html):
         html = self.remove_excluded(html)
         html = self.clean_dayplan(html)
+        html = self.clean_sec_plan(html)
+        html = self.sync_live_section(html)
         html = self.ensure_home(html)
         html = self.sync_data_px(html)
         html = self.sync_chips(html)
