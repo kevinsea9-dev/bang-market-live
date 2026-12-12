@@ -39,6 +39,17 @@ except Exception:
         from board_dedupe import dedupe_sections
     except Exception:
         dedupe_sections = None  # cổng khử trùng tắt -> fail-open
+try:
+    from board_final_gate import apply_final_gate
+except Exception:
+    try:
+        import sys as _sys2
+        _sys2.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from board_final_gate import apply_final_gate
+    except Exception:
+        apply_final_gate = None
+FINAL_GATE_LOG = os.path.expanduser(
+    "~/workspace/market-board/final_gate.log")
 CANON = os.path.expanduser(
     "~/workspace/goals/watchlist-l-t-s-ng-h-ng-ng-y/files/"
     "bang-market-live.html")
@@ -184,6 +195,31 @@ def write_canon(html, base_version, timeout=120):
                                           "reason": f"FAIL-OPEN {e}",
                                           "snippet": ""}]},
                             base_version)
+            except Exception:
+                pass
+    # CHỐT CUỐI (12/12/2026): mọi writer qua cổng này đều được đồng bộ
+    # giá in/vùng in theo prices.json+zones.json, gỡ khối excluded,
+    # bổ sung khối nhà cho mã trong vùng và dọn dayPlan cũ — ngay trước
+    # stamp/ghi, sau mọi pass của writer. Fail-open có log rõ ràng để
+    # một lỗi cổng không đóng băng toàn bộ bảng; healthcheck/audit sẽ
+    # bắt phần còn lệch ở lượt kiểm kế tiếp.
+    if apply_final_gate is not None:
+        try:
+            html_g, gate_rep = apply_final_gate(html)
+            ok_g, why_g = validate_html(html_g)
+            if not ok_g:
+                raise RuntimeError(f"post-final-gate validate: {why_g}")
+            if html_g != html:
+                print(f"  board_final_gate: {gate_rep}", flush=True)
+            html = html_g
+        except Exception as e:
+            print(f"  board_final_gate FAIL-OPEN (ghi nguyên bản): {e}",
+                  flush=True)
+            try:
+                import datetime as _dt
+                with open(FINAL_GATE_LOG, "a", encoding="utf-8") as _f:
+                    _f.write(f"{_dt.datetime.now(_dt.timezone.utc)} "
+                             f"FAIL-OPEN {e}\n")
             except Exception:
                 pass
     deadline = time.time() + timeout

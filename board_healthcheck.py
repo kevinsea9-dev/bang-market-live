@@ -100,6 +100,18 @@ def main():
     issues, fixed = [], []
     h = open(CANON).read()
     today = now_pt().strftime("%d/%m")
+    # 0. CHỐT CUỐI (12/12/2026): healthcheck ghi trực tiếp (không qua
+    # board_io) nên phải tự áp cùng final gate trước mọi kiểm tra/ghi:
+    # gỡ khối excluded, đồng bộ giá/vùng in, bổ sung khối nhà mã trong
+    # vùng, dọn dayPlan cũ. Gate lỗi thì ghi issue rõ ràng, không chết.
+    try:
+        from board_final_gate import apply_final_gate as _afg
+        _h_gate, _gate_rep = _afg(h)
+        if _h_gate != h:
+            h = _h_gate
+            fixed.append(f"FINAL-GATE: {_gate_rep}")
+    except Exception as _e_gate:
+        issues.append(f"final gate lỗi: {_e_gate} — NGUY HIỂM, xem tay")
 
     # 0. Chặn tái diễn LIVE STRIP giả (Tom bắt lỗi lệch Yahoo 3/11 ~19:42):
     # script fetch qua proxy allorigins chỉ lấy regularMarketPrice (đóng
@@ -794,6 +806,17 @@ def main():
         h_no_tinhhoa = re.sub(r'<div class="sec" id="sec-tinhhoa">.*?(?=<div class="sec" id=)', '', h, flags=re.S)
         back = []
         for t in excluded:
+            # Structured trading presentations, not only <b>T</b>:
+            # achip/fchip/ticker blocks, radar near-miss chips and the
+            # leverage no-vehicle summary all count as "quay lại".
+            if (re.search(r'data-(?:achip|fchip|ticker)="'
+                          + re.escape(t) + r'"', h_no_tinhhoa)
+                    or re.search(r'class="pb-near-chip"><b>'
+                                 + re.escape(t) + r'</b>', h_no_tinhhoa)
+                    or re.search(r'class="levnovehsum">[^<]*\b'
+                                 + re.escape(t) + r'\b', h_no_tinhhoa)):
+                back.append(t)
+                continue
             for m in re.finditer(r'<b>' + re.escape(t) + r'</b>', h_no_tinhhoa):
                 if 'LOẠI KHỎI MÂM' in h_no_tinhhoa[max(0, m.start() - 200):m.end() + 200]:
                     continue
@@ -830,17 +853,49 @@ def main():
     # <span class="ai36tk">F</span> — Ford · $11,88 (khối divg-ltco, có đủ
     # dải Vùng mua/Bán/Cắt) → NGUY HIỂM giả. Chấp nhận thêm dạng ai36tk.
     try:
-        _zs = json.load(open(os.path.join(REPO, "zone_state.json")))
-        _missing = [t for t, s in _zs.items()
-                    if s.get("state") == "IN"
-                    and not re.search(rf'<tr[^>]*><td>[^<>]*<b>{re.escape(t)}</b></td>', h)
-                    and not re.search(rf'🦈[^<>]*<b>{re.escape(t)}</b>', h)
-                    and not re.search(rf'data-achip="{re.escape(t)}"', h)
-                    and not re.search(rf'<span class="ai36tk">{re.escape(t)}</span>', h)]
+        # Derive IN from current price + zones.json (zone_state.json can
+        # be stale) and require the block in the ticker's HOME book
+        # section — a chip elsewhere does not satisfy the home book
+        # (vụ UNH trong vùng mà Sổ 1 thiếu khối, 11/12).
+        _zones_all = json.load(open(os.path.join(REPO, "zones.json")))
+        _excl = set(_zones_all.get("_excluded", []))
+        _pj_home = json.load(open(os.path.join(REPO, "prices.json")))
+        _q_home = _pj_home.get("q") or {}
+        _book_sec = {"Sổ 1": "sec-longterm", "Sổ 2": "sec-so2",
+                     "Sổ 3": "sec-so3"}
+        _sec_marks = [(m.group(1), m.start()) for m in re.finditer(
+            r'<div class="sec" id="([^"]+)"', h)]
+        _secs = {}
+        for _i, (_sid, _st) in enumerate(_sec_marks):
+            _en = (_sec_marks[_i + 1][1] if _i + 1 < len(_sec_marks)
+                   else len(h))
+            _secs[_sid] = h[_st:_en]
+        _missing = []
+        for t, z in _zones_all.items():
+            if t.startswith("_") or t in _excl or not isinstance(z, dict):
+                continue
+            if not z.get("entry") or t not in _q_home:
+                continue
+            _px = float(_q_home[t][0])
+            if not (float(z["entry"][0]) <= _px
+                    <= float(z["entry"][1])):
+                continue
+            if z.get("cut") and _px < float(z["cut"]):
+                continue
+            _sid = _book_sec.get(z.get("book", ""))
+            if not _sid:
+                continue
+            _seg = _secs.get(_sid, "")
+            if not re.search(
+                    r'data-(?:achip|ticker)="' + re.escape(t) + r'"'
+                    r'|<b>' + re.escape(t) + r'</b>'
+                    r'|ai36tk"[^>]*>(?:👑 )?' + re.escape(t) + r'<',
+                    _seg):
+                _missing.append(t)
         if _missing:
-            issues.append(f"IN zone mà thiếu dòng bảng: {sorted(_missing)} — NGUY HIỂM")
+            issues.append(f"IN zone mà thiếu khối ở mục nhà: {sorted(_missing)} — NGUY HIỂM")
     except Exception as _e:
-        issues.append(f"không đọc được zone_state.json: {_e}")
+        issues.append(f"không kiểm được khối nhà mã IN: {_e}")
 
     # 6. HTML hợp lệ
     # 04/11 ~09:00 PT: đếm thô trên toàn file gây NGUY HIỂM GIẢ — chuỗi
