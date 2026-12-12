@@ -56,7 +56,7 @@ import time
 from collections import Counter
 
 EXCLUDED_SECTIONS = {"news", "urgent", "ahshark", "dividend", "bauvat",
-                     "loto"}  # 🎰 sec-loto marker-owned (loto_build.py)
+                     "loto", "chinam"}  # 🎰 sec-loto + 📖 sec-chinam marker-owned
 
 SECTION_RE = re.compile(r'<div[^>]*\bid="sec-([a-z0-9-]+)"')
 ALERT_OPEN_RE = re.compile(r'<div class="alert"[^>]*>')

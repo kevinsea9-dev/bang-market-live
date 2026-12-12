@@ -1688,6 +1688,14 @@ class FinalGate:
         # A second excluded sweep in case a sync pass rebuilt a block
         # from a surviving fragment.
         html = self.remove_excluded(html)
+        # 📖 CHỈ NAM (Tom 12/12): bài chia sẻ marker-owned, gắn lại
+        # nguyên vẹn ở chốt cuối + nút nav sau LOTO. Fail-open.
+        try:
+            from chinam_build import ensure_chinam
+            html = ensure_chinam(html)
+            self.report["chinam"] = True
+        except Exception:
+            pass
         return html, self.report
 
 
