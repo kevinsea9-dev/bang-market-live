@@ -387,6 +387,20 @@ fetchAsia();setInterval(fetchAsia,60000);
 </script>"""
 
 
+HEAD_TIDY_CSS = """<style id="head-tidy">
+/* Đầu bảng gọn đẹp (Tom 12/12): bớt khoảng trắng thừa, cỡ chữ hài hòa,
+   không tràn/cắt trên điện thoại. Chỉ khu vực đầu bảng. */
+.stickyhead{padding:3px 6px 5px;margin:-6px -6px 8px}
+.bn-title{font-size:19px!important;padding:4px 4px 3px!important}
+.bn-row{padding:2px 2px 0}
+#breakingBar{margin:3px 0 0}
+.mktstrip{gap:3px;margin:4px 0}
+.mkt-cell{padding:3px 1px;border-radius:7px}
+.mkt-cell .mkt-px{font-size:12.5px}
+#asiaStrip.asialine{margin:0 0 4px!important}
+.topnav{gap:3px;padding-top:1px}
+</style>"""
+
 class FinalGate:
     def __init__(self, prices=None, zones=None, excluded=None, now=None):
         if prices is None:
@@ -425,6 +439,9 @@ class FinalGate:
         # Structured alert/cn blocks.  Advance past kept blocks so nested
         # alerts are not treated as separate top-level blocks.
         out, i = [], 0
+        if 'id="head-tidy"' not in html and '</head>' in html:
+            html = html.replace('</head>', HEAD_TIDY_CSS + '</head>', 1)
+            self.report["asia_compacted"] = True
         pat = re.compile(r'<div class="alert[^"]*"[^>]*>')
         while True:
             m = pat.search(html, i)
