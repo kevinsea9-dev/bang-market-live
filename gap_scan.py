@@ -5,13 +5,23 @@ Hai lượt:
   --mode open      (~06:32 PT): quét gap mở cửa + đà đầu phiên -> alert 🔔 MỞ CỬA
 Ngưỡng: |gap| >= 2%. Chỉ chạy trong khung giờ của mode, ngoài khung thoát im lặng.
 Alert prepend vào 🚨 TÍN HIỆU VÙNG (merge, không overwrite), dedup theo ngày+mã+mode.
+🔕 ÍT CHUÔNG (Tom chốt 12/12/2026): trong 🔴 gap CHỈ lên bảng, KHÔNG chuông
+chat (audit tuần 7–11/12: gap đúng 23,6%, bình quân −1,40% tới đóng).
 """
 import argparse, json, os, re, sys, datetime
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-PT = datetime.timezone(datetime.timedelta(hours=-7))
+# 2026-11-02 FIX: PT từng hardcode UTC-7 (PDT) nên mùa đông (PST, UTC-8, DST
+# kết thúc 1/11) đồng hồ script chạy nhanh hơn giờ PT thật 1 tiếng và lượt
+# premarket 06:00 PT luôn bị loại là "ngoài khung". Dùng ZoneInfo để tự
+# đổi PDT/PST theo mùa.
+try:
+    from zoneinfo import ZoneInfo
+    PT = ZoneInfo("America/Los_Angeles")
+except Exception:
+    PT = datetime.timezone(datetime.timedelta(hours=-8))
 GAP_MIN = 2.0
 
 
@@ -35,21 +45,39 @@ def discover_tickers(h):
              "DLTR", "ABBV", "TMDX", "GLW", "SYM", "CIEN",
              "USAR", "MP", "LAC", "UUUU", "SMCI", "LULU", "CRML",
              "UAL", "F", "NIO", "RIVN", "ACHR"]
+    # 30/11/2026 (lệnh Tom 10:51 PT): đồng bộ vũ trụ WATCH-ONLY watch_extra.json
+    # (~120 mã giám sát mở rộng) để gap scan cũng canh gap các mã này.
+    try:
+        _we = json.load(open(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "watch_extra.json")))
+        _we_t = _we.get("tickers", []) if isinstance(_we, dict) else _we
+        extra += [x for x in _we_t if isinstance(x, str) and x]
+    except Exception:
+        pass
     return sorted(set(found) | set(extra))
 
 
 def fetch_candles(ticker):
+    # 27/11/2026 (vá gốc vụ gap GIẢ 26/11 lặp lại 27/11): range=1d NEO VÀO PHIÊN
+    # HOÀN TẤT gần nhất — sáng premarket sau ngày lễ nó trả nến THỨ TƯ 25/11,
+    # script tưởng là premarket hôm nay → 8 gap GIẢ ≥9% (SNDK -24,4%...)
+    # lên bảng. Dùng cửa sổ period như fetch_pm_prices/drift_watch: chỉ nến
+    # từ 4 ngày trước tới nay, rồi lọc theo NGÀY trong scan().
+    _now = datetime.datetime.now(datetime.timezone.utc)
+    p1 = int((_now - datetime.timedelta(days=4)).timestamp())
+    p2 = int((_now + datetime.timedelta(minutes=3)).timestamp())
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
-           "?interval=5m&range=1d&includePrePost=true")
+           f"?interval=5m&period1={p1}&period2={p2}&includePrePost=true")
     try:
         req = Request(url, headers=UA)
-        with urlopen(req, timeout=12) as r:
+        with urlopen(req, timeout=15) as r:
             d = json.load(r)["chart"]["result"][0]
         meta = d["meta"]
         # prev = đóng cửa phiên trước: lấy từ nến NGÀY gần nhất.
         # meta chartPreviousClose của Yahoo có lúc STALE (sáng 19/10 trả về giá thứ Năm
         # trong khi nến ngày đã có giá thứ Sáu → gap sai cả dấu). Chỉ dùng meta làm fallback.
         prev = 0.0
+        prev_date = ""
         try:
             dreq = Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
                            "?interval=1d&range=5d", headers=UA)
@@ -68,10 +96,9 @@ def fetch_candles(ticker):
                     t_, datetime.timezone.utc).astimezone(PT).strftime("%Y-%m-%d")
                 if ds < today_s:
                     prev = float(c_)
+                    prev_date = ds
         except Exception:
             pass
-        if not prev:
-            prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or 0)
         ts = d["timestamp"]
         q = d["indicators"]["quote"][0]
         out = []
@@ -81,10 +108,51 @@ def fetch_candles(ticker):
                 continue
             lt = datetime.datetime.fromtimestamp(t, datetime.timezone.utc).astimezone(PT)
             out.append((lt, float(o), float(c)))
+        # 27/11/2026: nến ngày Yahoo THIẾU sau split (SNDK: hết 19/11,
+        # closes[-1]=$94,39 tiền-split trong khi đóng thật 25/11 ~$73,48).
+        # Dự phòng: đóng phiên thường gần nhất từ chính nến 5m. Nếu ngày của
+        # prev-ngày KHÁC ngày của prev-5m → nến ngày stale, dùng prev-5m.
+        today_s = datetime.datetime.now(PT).strftime("%Y-%m-%d")
+        prev_1m = 0.0
+        prev_1m_date = ""
+        for lt, o, c in out:
+            ds = lt.strftime("%Y-%m-%d")
+            if ds < today_s and (lt.hour > 6 or (lt.hour == 6 and lt.minute >= 30)) \
+                    and lt.hour < 13:
+                prev_1m = c
+                prev_1m_date = ds
+        if prev_1m and prev_date and prev_1m_date and prev_date != prev_1m_date:
+            prev = prev_1m
+        elif not prev and prev_1m:
+            prev = prev_1m
+        if not prev:
+            prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or 0)
         return ticker, prev, out
     except Exception as e:
         print(f"  ! {ticker}: {e}", file=sys.stderr)
         return ticker, 0, []
+
+
+def split_adjust(prev, ref_px):
+    """05/11/2026: SOXX/ITA tách 3:1 — Yahoo chưa điều chỉnh nến ngày cũ
+    (prev 450.41 pre-split vs giá mở post-split ~143) nên gap -68% GIẢ lên
+    cả bảng live + journal. Yahoo chart cũng không trả events split (null)
+    và adjclose cũng chưa điều chỉnh, nên chỉ còn cách nhận diện bằng tỉ lệ:
+    gap thô vượt ±40% VÀ tỉ lệ prev/giá khớp một tỉ lệ tách thường gặp
+    (2/3/4/5/6/10/20, hoặc tách gộp 1/2..1/20) trong ±8% → chia prev theo
+    tỉ lệ đó. Gap thật -68% trong 1 đêm ở mã thanh khoản gần như không xảy
+    ra; tỉ lệ khớp số nguyên là dấu hiệu tách, không phải crash."""
+    if not prev or not ref_px or ref_px <= 0:
+        return prev
+    g = (ref_px - prev) / prev
+    if abs(g) <= 0.40:
+        return prev
+    ratio = prev / ref_px
+    cands = [2, 3, 4, 5, 6, 10, 20, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 10, 1 / 20]
+    for r in cands:
+        if abs(ratio - r) / r < 0.08:
+            return prev / r
+    return prev
 
 
 def gap_pct(px, prev):
@@ -99,22 +167,27 @@ def scan(tickers, mode):
     for t, prev, candles in data:
         if not prev or not candles:
             continue
+        today_s = datetime.datetime.now(PT).strftime("%Y-%m-%d")
         if mode == "premarket":
             pm = [(lt, o, c) for lt, o, c in candles
-                  if lt.hour < 6 or (lt.hour == 6 and lt.minute < 30)]
+                  if lt.strftime("%Y-%m-%d") == today_s
+                  and (lt.hour < 6 or (lt.hour == 6 and lt.minute < 30))]
             if not pm:
                 continue
             last_close = pm[-1][2]
+            prev = split_adjust(prev, last_close)
             g = gap_pct(last_close, prev)
             if abs(g) >= GAP_MIN:
                 rows.append({"t": t, "gap": g, "px": last_close, "prev": prev})
         else:  # open
             reg = [(lt, o, c) for lt, o, c in candles
-                   if lt.hour > 6 or (lt.hour == 6 and lt.minute >= 30)]
+                   if lt.strftime("%Y-%m-%d") == today_s
+                   and (lt.hour > 6 or (lt.hour == 6 and lt.minute >= 30))]
             if not reg:
                 continue
             open_px = reg[0][1]
             cur = reg[-1][2]
+            prev = split_adjust(prev, open_px)
             g = gap_pct(open_px, prev)
             if abs(g) >= GAP_MIN:
                 mom = gap_pct(cur, open_px)
@@ -171,6 +244,20 @@ def main():
     n = now_pt()
     if n.weekday() > 4:
         return 0
+    # 26/11/2026: Thanksgiving — thị trường NGHỈ, Yahoo không có nến 5m hôm nay
+    # nên scan tính gap từ nến cũ → 8 gap GIẢ ≥9% (SNDK -24,4%...) lên cả bảng
+    # live, phải gỡ tay. Từ nay: ngày lễ thị trường Mỹ thì thoát im lặng,
+    # không fetch, không chèn. Danh sách đồng bộ với check 8c trong
+    # board_healthcheck.py — cập nhật khi có lịch mới.
+    _HOL = {datetime.date(2026, 11, 26), datetime.date(2026, 12, 25),
+            datetime.date(2027, 1, 1), datetime.date(2027, 1, 18),
+            datetime.date(2027, 2, 15), datetime.date(2027, 3, 26),
+            datetime.date(2027, 5, 31), datetime.date(2027, 6, 18),
+            datetime.date(2027, 7, 5), datetime.date(2027, 9, 6),
+            datetime.date(2027, 11, 25), datetime.date(2027, 12, 24)}
+    if n.date() in _HOL:
+        print("ngày lễ thị trường Mỹ — không giao dịch, thoát im lặng")
+        return 0
     hm = n.hour * 60 + n.minute
     if a.mode == "premarket" and not (3 * 60 + 30 <= hm < 6 * 60 + 30):
         print("ngoài khung premarket — thoát im lặng")
@@ -180,10 +267,10 @@ def main():
         return 0
 
     h = open(a.html, encoding="utf-8").read()
-    # PIN gate: Tom 16/10 09:52 chốt GIỮ mật khẩu như cũ — bảng phải còn gate mới được push
-    # (đồng bộ với validate() trong quick_refresh.py; marker PIN-GATE-OFF là của đợt tắt nhầm sáng 16/10)
-    if "PIN-GATE-START" not in h or "BOARD_PIN" not in h:
-        print("PIN gate mất trên bảng — không push", file=sys.stderr)
+    # PIN gate: Tom 19/11 lệnh GỠ HẲN cổng mật khẩu (nhắc lại 1/12) — bảng còn sót mã gate là không được push
+    # (đồng bộ với validate() trong quick_refresh.py; marker PIN-GATE-OFF = dấu mốc đã gỡ)
+    if "BOARD_PIN" in h:
+        print("PIN gate còn sót trên bảng — không push", file=sys.stderr)
         return 2
     tickers = discover_tickers(h)
     print(f"gap scan {a.mode}: {len(tickers)} mã...", flush=True)
@@ -208,7 +295,26 @@ def main():
 
     # 🦈 Tom lệnh 16/10: gap premarket ≥4% là tín hiệu cá mập — đưa thẳng vào urgentBox ngay,
     # không chờ cron 5 phút. Mỗi mã 1 alert, có data-ticker để daily reset dọn được.
-    big = [r for r in fresh if abs(r["gap"]) >= 4.0][:6]
+    # 05/11 (audit 27 mục): CHẶN mã CHƯA CÓ VÙNG DUYỆT trong zones.json
+    # (vd CRWV — zones.json chưa có entry) — alert cá mập không số vùng sẽ
+    # tái xuất mỗi lượt gap và vi phạm chuẩn khối (mọi alert phải có
+    # Vùng/Chốt/Cắt). Mã chưa có vùng: chỉ ghi log, KHÔNG chèn urgentBox,
+    # cho tới khi zones.json có entry cho mã đó.
+    try:
+        _zones = json.load(open(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "zones.json"),
+            encoding="utf-8"))
+    except Exception:
+        _zones = {}
+    big_all = [r for r in fresh if abs(r["gap"]) >= 4.0][:6]
+    big = []
+    for r in big_all:
+        if isinstance(_zones.get(r["t"]), dict):
+            big.append(r)
+        else:
+            print(f"  ⛔ skip shark alert {r['t']}: chưa có vùng duyệt "
+                  "trong zones.json — chặn tái xuất sec-urgent",
+                  flush=True)
     if big:
         sharks = []
         for r in big:
@@ -244,12 +350,12 @@ def main():
     except Exception as e:
         print(f"  ! stamp_version: {e}", file=sys.stderr)
     # ghi an toàn: file tạm + rename (không open 'w' trực tiếp — bài học 19/10)
-    assert "PIN-GATE-START" in h, "PIN gate mất trước khi ghi!"
+    assert "BOARD_PIN" not in h, "PIN gate còn sót trước khi ghi!"
     for _p in {os.path.abspath(a.html),
                os.path.join(a.repo_dir, "index.html")}:
         _tmp = _p + ".tmpgap"
         open(_tmp, "w", encoding="utf-8").write(h)
-        assert "PIN-GATE-START" in open(_tmp, encoding="utf-8").read()
+        assert "BOARD_PIN" not in open(_tmp, encoding="utf-8").read()
         os.replace(_tmp, _p)
     # git push (không add .github)
     cwd = os.getcwd()
@@ -266,7 +372,18 @@ def main():
             break
     os.chdir(cwd)
     gaps = ", ".join(f"{r['t']} {fmt_pct(r['gap'])}" for r in fresh[:8])
-    print(f"gap {a.mode}: {gaps} | git: {res}", flush=True)
+    _red = False
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import bell_gate
+        _red = bell_gate.regime(a.repo_dir) == "RED"
+    except Exception:
+        pass
+    if _red:
+        print(f"gap {a.mode} BOARD-ONLY (🔴 ít chuông — KHÔNG nhắn chat): {gaps} | git: {res}",
+              flush=True)
+    else:
+        print(f"gap {a.mode}: {gaps} | git: {res}", flush=True)
     # 📓 ghi signal vào journal để học (Tom lệnh 15/10: script phải học)
     try:
         jp = os.path.join(a.repo_dir, "signal_journal.jsonl")

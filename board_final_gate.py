@@ -397,7 +397,6 @@ HEAD_TIDY_CSS = """<style id="head-tidy">
 .mktstrip{gap:3px;margin:4px 0}
 .mkt-cell{padding:3px 1px;border-radius:7px}
 .mkt-cell .mkt-px{font-size:12.5px}
-#asiaStrip.asialine{margin:0 0 4px!important}
 .topnav{gap:3px;padding-top:1px}
 </style>"""
 
@@ -1636,30 +1635,37 @@ class FinalGate:
             self.report["home_created"].append(t)
         return html
 
-    def compact_asia_strip(self, html):
-        """8-cell Asia/futures strip -> one compact % line (Tom 12/12).
-        Idempotent; also rewrites the painter JS to the compact form."""
-        if 'data-asia="' in html and 'id="asiaStrip"' in html:
+    def remove_asia_strip(self, html):
+        """Remove the Asia/futures strip entirely (Tom 12/12: hide it,
+        even the compact line). Idempotent; strips the 8-cell form, the
+        compact 🌏 Á line, the trailing asiaWhen div and the painter JS.
+        asia_watch may keep running in the background; nothing renders."""
+        while 'id="asiaStrip"' in html:
             idx = html.find('id="asiaStrip"')
             start = html.rfind('<div', 0, idx)
             end = balanced_end(html, start, "div") if start >= 0 else None
-            if end:
-                tail = html[end:end + 400]
-                m = re.match(r'\s*<div id="asiaWhen"[^>]*>.*?</div>',
-                             tail, flags=re.S)
-                if m:
-                    end += m.end()
-                html = html[:start] + ASIA_LINE_HTML + html[end:]
-                self.report["asia_compacted"] = True
+            if not end:
+                break
+            tail = html[end:end + 400]
+            m = re.match(r'\s*<div id="asiaWhen"[^>]*>.*?</div>',
+                         tail, flags=re.S)
+            if m:
+                end += m.end()
+            html = html[:start] + html[end:]
+            self.report["asia_removed"] = True
         pat = re.compile(
             r'<script>\s*/\* 🌏 Á CHÂU \+ FUTURES.*?'
             r'setInterval\(fetchAsia,60000\);\s*\}\)\(\);\s*</script>',
             re.S)
-        m = pat.search(html)
-        if m and 'data-asiapx' in m.group(0):
-            html = html[:m.start()] + ASIA_LINE_JS + html[m.end():]
-            self.report["asia_compacted"] = True
+        html, n = pat.subn("", html)
+        if n:
+            self.report["asia_removed"] = True
+        # Leftover CSS rule for the removed strip.
+        html = html.replace("#asiaStrip.asialine{margin:0 0 4px!important}\n", "")
         return html
+
+    # Back-compat alias: older callers/tests used the compact name.
+    compact_asia_strip = remove_asia_strip
 
     def apply(self, html):
         html = self.remove_excluded(html)
@@ -1677,7 +1683,7 @@ class FinalGate:
         html = self.sync_zone_frames(html)
         html = self.sync_bars(html)
         html = self.sync_prose_current(html)
-        html = self.compact_asia_strip(html)
+        html = self.remove_asia_strip(html)
         html = self.sync_client_js(html)
         # A second excluded sweep in case a sync pass rebuilt a block
         # from a surviving fragment.
