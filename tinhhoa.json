@@ -15,7 +15,9 @@
    "verdict": "MIXED",
    "reaction_pct": "+6,6% đóng cửa 11/12 vs $39,02 hôm trước (thanh khoản mỏng, Yahoo/Finnhub 11/12)",
    "price_after": 41.6,
-   "essence": "Q4 FY26 EPS $0,11 hụt kỳ vọng $0,60 nhưng DT $6,03M vượt $5,80M (+3,95%); NAV $86,04/cp (từ $80,24), EPS cả FY26 $4,39, nâng mua lại cổ phiếu $35M→$45M (GlobeNewswire/Zacks 11/12)."
+   "essence": "Q4 FY26 EPS $0,11 hụt kỳ vọng $0,60 nhưng DT $6,03M vượt $5,80M (+3,95%); NAV $86,04/cp (từ $80,24), EPS cả FY26 $4,39, nâng mua lại cổ phiếu $35M→$45M (GlobeNewswire/Zacks 11/12).",
+   "audio": "earnings-pfx-2026-12-11.mp3",
+   "audio_en": "earnings-pfx-2026-12-11-en.mp3"
   },
   {
    "ticker": "JOUT",
@@ -33,7 +35,9 @@
    "guidance": "Không công bố guidance FY27 trong bản tin 11/12; call 11:00 ET 11/12.",
    "reaction_pct": "-27,8% đóng cửa 11/12 vs $42,07 hôm trước (thanh khoản mỏng, Finnhub/Stockwatch 11/12)",
    "price_after": 30.38,
-   "essence": "Q4 FY26 EPS -$1,24 hụt kỳ vọng -$0,79, DT $103,87M hụt $125,05M (-23,5% YoY); cả FY26 DT $629,0M +6%, lãi ròng $8,3M ($0,79/cp) đảo ngược lỗ FY25, biên gộp 39,3%."
+   "essence": "Q4 FY26 EPS -$1,24 hụt kỳ vọng -$0,79, DT $103,87M hụt $125,05M (-23,5% YoY); cả FY26 DT $629,0M +6%, lãi ròng $8,3M ($0,79/cp) đảo ngược lỗ FY25, biên gộp 39,3%.",
+   "audio": "earnings-jout-2026-12-11.mp3",
+   "audio_en": "earnings-jout-2026-12-11-en.mp3"
   },
   {
    "ticker": "ORCL",
@@ -441,11 +445,11 @@
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-12-10.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-10 — 2 mã, ~4 phút"
+  "file": "playlist-earnings-2026-12-11.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-11 — 2 mã, ~4 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-12-10-en.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 2026-12-10 (EN) — 2 mã, ~5 phút"
+  "file": "playlist-earnings-2026-12-11-en.mp3",
+  "label": "🎵 EARNINGS PLAYLIST (EN) 2026-12-11 — 2 tickers, ~5 min"
  }
 }
