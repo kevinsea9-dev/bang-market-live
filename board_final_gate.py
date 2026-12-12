@@ -345,6 +345,48 @@ def pos_bar_html(z, px, pct=None):
     return bar + f'<div class="gemdist">{head} · {mid}{tail}{ghost_note}</div>'
 
 
+# --- Asia/futures strip: ONE compact line (Tom 12/12/2026: 8 cells were
+# cramped, numbers cut off on phone; keep the info, drop the long levels).
+ASIA_LINE_HTML = (
+    '<div id="asiaStrip" class="asialine" style="font-size:14.5px;'
+    'line-height:1.55;padding:6px 9px;margin:4px 0;background:'
+    'rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.35);'
+    'border-radius:10px;white-space:normal;overflow-wrap:break-word">'
+    '🌏 Á: <span data-asiapct="N225">Nikkei —</span> · '
+    '<span data-asiapct="KS11">Kospi —</span> · '
+    '<span data-asiapct="HSENG">HSI —</span> · '
+    '<span data-asiapct="SHANGHAI">Shanghai —</span> · '
+    '<span data-asiapct="TAIEX">Taiex —</span> · '
+    '<span data-asiapct="ASX">ASX —</span>'
+    ' &nbsp;|&nbsp; 🇺🇸 <span data-asiapct="ESF">ES —</span> · '
+    '<span data-asiapct="NQF">NQ —</span>'
+    '<span id="asiaWhen" style="font-size:11px;color:#8fa3c8">'
+    ' · tự cập nhật khi Á mở cửa</span></div>')
+ASIA_LINE_JS = """<script>
+/* 🌏 Á CHÂU + FUTURES — 1 dòng gọn % từ asia.json; trang tự fetch mỗi 60s. */
+(function(){
+var strip=document.getElementById('asiaStrip');if(!strip)return;
+var MAP={'N225':'^N225','KS11':'^KS11','HSENG':'^HSI','SHANGHAI':'000001.SS','TAIEX':'^TWII','ASX':'^AXJO','ESF':'ES=F','NQF':'NQ=F'};
+var NAME={'N225':'Nikkei','KS11':'Kospi','HSENG':'HSI','SHANGHAI':'Shanghai','TAIEX':'Taiex','ASX':'ASX','ESF':'ES','NQF':'NQ'};
+function paint(j){
+  if(!j||!j.q)return;
+  strip.querySelectorAll('[data-asiapct]').forEach(function(el){
+    var k=el.getAttribute('data-asiapct');var d=j.q[MAP[k]];if(!d)return;
+    var pct=d[1];if(pct===undefined||pct===null)return;
+    var s=Math.abs(pct).toFixed(1).replace('.',',');
+    el.textContent=NAME[k]+' '+(pct<0?'\u2212':pct>0?'+':'')+s+'%';
+    el.style.color=pct>0?'#4ade80':pct<0?'#f87171':'';
+    el.style.fontWeight='800';
+  });
+  var w=document.getElementById('asiaWhen');
+  if(w&&j.ts)w.textContent=' · số lúc '+j.ts;
+}
+function fetchAsia(){fetch('asia.json?cb='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(paint).catch(function(){});}
+fetchAsia();setInterval(fetchAsia,60000);
+})();
+</script>"""
+
+
 class FinalGate:
     def __init__(self, prices=None, zones=None, excluded=None, now=None):
         if prices is None:
@@ -374,7 +416,8 @@ class FinalGate:
         self.now = now or datetime.now(PT)
         self.report = {"excluded_removed": [], "home_created": [],
                        "price_components": 0, "zone_components": 0,
-                       "dayplan_cleaned": False, "client_js_fixed": 0}
+                       "dayplan_cleaned": False, "client_js_fixed": 0,
+                       "asia_compacted": False}
 
     # ---------- excluded / dayPlan ----------
     def remove_excluded(self, html):
@@ -1576,6 +1619,31 @@ class FinalGate:
             self.report["home_created"].append(t)
         return html
 
+    def compact_asia_strip(self, html):
+        """8-cell Asia/futures strip -> one compact % line (Tom 12/12).
+        Idempotent; also rewrites the painter JS to the compact form."""
+        if 'data-asia="' in html and 'id="asiaStrip"' in html:
+            idx = html.find('id="asiaStrip"')
+            start = html.rfind('<div', 0, idx)
+            end = balanced_end(html, start, "div") if start >= 0 else None
+            if end:
+                tail = html[end:end + 400]
+                m = re.match(r'\s*<div id="asiaWhen"[^>]*>.*?</div>',
+                             tail, flags=re.S)
+                if m:
+                    end += m.end()
+                html = html[:start] + ASIA_LINE_HTML + html[end:]
+                self.report["asia_compacted"] = True
+        pat = re.compile(
+            r'<script>\s*/\* 🌏 Á CHÂU \+ FUTURES.*?'
+            r'setInterval\(fetchAsia,60000\);\s*\}\)\(\);\s*</script>',
+            re.S)
+        m = pat.search(html)
+        if m and 'data-asiapx' in m.group(0):
+            html = html[:m.start()] + ASIA_LINE_JS + html[m.end():]
+            self.report["asia_compacted"] = True
+        return html
+
     def apply(self, html):
         html = self.remove_excluded(html)
         html = self.clean_dayplan(html)
@@ -1592,6 +1660,7 @@ class FinalGate:
         html = self.sync_zone_frames(html)
         html = self.sync_bars(html)
         html = self.sync_prose_current(html)
+        html = self.compact_asia_strip(html)
         html = self.sync_client_js(html)
         # A second excluded sweep in case a sync pass rebuilt a block
         # from a surviving fragment.
