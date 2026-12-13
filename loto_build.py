@@ -51,6 +51,18 @@ ROWS = [
 ]
 
 
+def cook_rows():
+    """Nhóm 🚀 ĐANG NẤU KIỂU MRNA/SMMT (Tom lệnh 12/12/2026 tối):
+    mã vốn hóa nhỏ, giá chưa chạy, tin lớn 1–3 tháng, tiền vào sớm.
+    Dữ liệu ở loto_cook.json để loto_watch.py dùng chung 1 nguồn."""
+    try:
+        d = json.load(open(os.path.join(HERE, "loto_cook.json"),
+                           encoding="utf-8"))
+        return d.get("rows", [])
+    except Exception:
+        return []
+
+
 def money(x):
     s = f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     if s.endswith(",00"):
@@ -62,7 +74,7 @@ def pct(x):
     return ("+" if x >= 0 else "−") + f"{abs(x):.1f}".replace(".", ",") + "%"
 
 
-def block(t, px, pc, pace, drug, note, veh, z):
+def block(t, px, pc, pace, drug, note, veh, z, cook=False, trigger=None):
     lo, hi = [float(v) for v in z["entry"][:2]]
     t1, t2 = [float(v) for v in z["targets"][:2]]
     cut = float(z["cut"])
@@ -138,19 +150,24 @@ def block(t, px, pc, pace, drug, note, veh, z):
         '<span class="pb-step"><span class="pb-step-name">🚀 TRÚNG LỚN'
         '</span><span class="pb-step-cap">Đủ 100% · chốt bớt lấy vốn'
         '</span></span></div>')
+    badge = ('🚀 ĐANG NẤU KIỂU MRNA/SMMT · Sổ 3 · chưa phải vé chính'
+             if cook else
+             '🎰 VÉ SỐ X2–X10 · Sổ 3 · tiền vé nhỏ, coi như mất')
+    grp = '🚀 ĐANG NẤU' if cook else '🎰 LOTO'
+    trig = (f' · Mốc thăng vé {money(trigger)} + tiền vào gấp 1,5 lần'
+            if cook and trigger else '')
     return (
         f'<div class="alert gemblock pb-block" data-ticker="{t}" '
         f'data-lo="{lo}" data-hi="{hi}" data-cut="{cut}" '
         f'data-t1="{t1}" data-t2="{t2}">'
-        '<div class="specpick">🎰 VÉ SỐ X2–X10 · Sổ 3 · tiền vé nhỏ, '
-        'coi như mất</div>'
+        f'<div class="specpick">{badge}</div>'
         f'<div class="cn-hdr"><div class="cn-hdr-l1">'
-        f'<span class="cn-tk">{t}</span> · 🎰 LOTO · Giá '
+        f'<span class="cn-tk">{t}</span> · {grp} · Giá '
         f'<b>{money(px)}</b> <span class="cn-pct cn-'
         f'{"up" if pc >= 0 else "dn"}">{pct(pc)}</span> · {state}</div>'
         f'<div class="cn-hdr-l2">Vùng mua {money(lo)}–{money(hi)} · '
         f'Bán {money(t1)} · Target {money(t1)}→{money(t2)} · '
-        f'Cắt &lt;{money(cut)} · Sổ 3</div></div>'
+        f'Cắt &lt;{money(cut)} · Sổ 3{trig}</div></div>'
         f'<div class="pb-drug">{drug}</div>'
         f'{veh_line}{pills}{bar}{vol}'
         f'<div class="gemreason">📝 {note}</div>'
@@ -159,8 +176,10 @@ def block(t, px, pc, pace, drug, note, veh, z):
         'chạy 30–50% chốt bớt lấy vốn về, phần còn lại để mơ trúng lớn · '
         f'đóng dưới cắt {money(cut)} là bỏ vé, không nạp thêm gỡ.</div>'
         f'{ladder}'
-        '<br><span class="t blkfoot">Giá đóng 11/12/2026 · rổ vé số '
-        'Tom duyệt 12/12</span></div>')
+        '<br><span class="t blkfoot">Giá đóng 11/12/2026 · '
+        + ('nhóm ĐANG NẤU kiểu MRNA/SMMT, Tom lệnh 12/12'
+           if cook else 'rổ vé số Tom duyệt 12/12')
+        + '</span></div>')
 
 
 def render():
@@ -168,6 +187,26 @@ def render():
                            encoding="utf-8"))
     blocks = "".join(block(t, px, pc, pace, drug, note, veh, zones[t])
                      for t, px, pc, pace, drug, note, veh in ROWS)
+    cook = "".join(
+        block(r["ticker"], r["px"], r["pc"], r.get("pace"), r["drug"],
+              r["note"], r.get("veh"), zones[r["ticker"]], cook=True,
+              trigger=r.get("trigger"))
+        for r in cook_rows() if r["ticker"] in zones)
+    if cook:
+        blocks += (
+            '<!-- LOTO-COOK -->'
+            '<div class="pb-group-h" style="margin-top:14px">'
+            '🚀 ĐANG NẤU KIỂU MRNA/SMMT — CHƯA CHẠY, CHỜ BÙNG NỔ</div>'
+            '<div class="alert secdef" style="border-left:5px solid '
+            '#f5c518;background:rgba(245,197,24,.10);font-size:14px;'
+            'line-height:1.5">🚀 <b>ĐANG NẤU</b> — mã kiểu MRNA chạy '
+            '$25→$250, SMMT chạy $9→$27 lúc còn nhỏ: <b>vốn hóa nhỏ · '
+            'giá chưa chạy · tin lớn 1–3 tháng tới · tiền bắt đầu vào '
+            'sớm</b>. Chưa phải vé chính. Mã nào <b>phá mốc kích hoạt '
+            'kèm tiền vào gấp 1,5 lần ngày thường</b> mới thăng lên vé '
+            'chính và reo chuông. Gãy cắt là bỏ. Không ai cam kết '
+            'nhân đôi, nhân mười.</div>'
+            + cook + '<!-- /LOTO-COOK -->')
     return ('<!-- LOTO-AUTO -->'
             '<div class="boomradar"><div class="pb-group-h">'
             '🎰 LOTO X2–X10 — TRÚNG LỚN</div>'
@@ -237,6 +276,16 @@ def apply(html):
         if i != -1:
             return html[:i] + sec + "\n" + html[i:]
     raise AssertionError("không thấy điểm chèn sec-loto")
+
+
+def ensure_loto(html):
+    """Final gate gọi mỗi lượt ghi: sec-loto + nút nav + nhóm ĐANG NẤU
+    còn nguyên thì không đụng (giữ giá đã đồng bộ); thiếu là dựng lại
+    nguyên mục từ builder. Idempotent."""
+    if ('id="sec-loto"' in html and 'muc.html?s=sec-loto' in html
+            and (not cook_rows() or 'LOTO-COOK' in html)):
+        return html
+    return apply(html)
 
 
 def main():

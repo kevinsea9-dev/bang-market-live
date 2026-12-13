@@ -18,6 +18,36 @@ STATE = os.path.expanduser(
 TICKERS = ["PRAX", "BBIO", "ANT", "KMTS", "ABVX"]
 
 
+def cook_rows():
+    try:
+        d = json.load(open(os.path.join(HERE, "loto_cook.json"),
+                           encoding="utf-8"))
+        return d.get("rows", [])
+    except Exception:
+        return []
+
+
+def fetch_pace(t, now):
+    """Volume hôm nay (nến 5m) so bình quân 20 phiên, chỉnh theo
+    phần phiên đã trôi qua. None nếu không lấy được."""
+    def chart(rng, iv):
+        url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{t}"
+               f"?range={rng}&interval={iv}")
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.load(r)
+        q = d["chart"]["result"][0]["indicators"]["quote"][0]
+        return [v for v in q.get("volume", []) if v]
+    today = sum(chart("1d", "5m"))
+    daily = chart("3mo", "1d")[-21:-1]
+    if not today or len(daily) < 10:
+        return None
+    avg = sum(daily) / len(daily)
+    mins = max(5, min(390, (now.hour * 60 + now.minute) - 390))
+    return today / (avg * mins / 390)
+
+
 def fetch_px(t):
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{t}"
            "?range=1d&interval=5m")
@@ -83,6 +113,62 @@ def main():
             alerts.append(f"🔻 {t} GÃY CẮT ${px:,.2f} lúc {now:%H:%M} PT "
                           f"— {zone_txt} · đóng dưới cắt là bỏ vé, "
                           "không nạp thêm gỡ")
+    # 🚀 ĐANG NẤU kiểu MRNA/SMMT (Tom 12/12): chỉ reo khi PHÁ MỐC
+    # kích hoạt kèm volume ≥1,5x (thăng vé chính), VÀO VÙNG, hoặc
+    # GÃY CẮT. Không reo bounce/gap — ÍT CHUÔNG, CHẮC TAY.
+    for r in cook_rows():
+        t = r["ticker"]
+        if t not in zones:
+            continue
+        z = zones[t]
+        lo, hi = [float(v) for v in z["entry"][:2]]
+        t1, t2 = [float(v) for v in z["targets"][:2]]
+        cut = float(z["cut"])
+        trigger = float(r.get("trigger") or t1)
+        try:
+            px = fetch_px(t)
+        except Exception as e:
+            print(f"{t} fetch lỗi: {e}")
+            continue
+        if px is None:
+            continue
+        pace = None
+        if px >= trigger:
+            try:
+                pace = fetch_pace(t, now)
+            except Exception:
+                pace = None
+        if px < cut:
+            cur = "CUT"
+        elif px >= trigger and pace is not None and pace >= 1.5:
+            cur = "PROMO"
+        elif lo <= px <= hi:
+            cur = "IN"
+        elif px < lo:
+            cur = "BELOW"
+        else:
+            cur = "ABOVE"
+        key = f"cook:{t}"
+        prev = state.get(key, {}).get("state")
+        state[key] = {"state": cur, "px": px, "pace": pace,
+                      "ts": now.strftime("%Y-%m-%d %H:%M PT")}
+        if prev is None or prev == cur:
+            continue
+        zone_txt = (f"Vùng ${lo:g}–${hi:g} · Chốt ${t1:g}→${t2:g} · "
+                    f"Cắt đóng <${cut:g} (Sổ 3) · mốc thăng vé "
+                    f"${trigger:g}")
+        if cur == "PROMO":
+            alerts.append(
+                f"🚀 {t} ĐANG NẤU PHÁ MỐC ${px:,.2f} lúc {now:%H:%M} "
+                f"PT, tiền vào gấp {pace:.1f} lần ngày thường — THĂNG "
+                f"VÉ CHÍNH · {zone_txt}")
+        elif cur == "IN":
+            alerts.append(f"🚀 {t} ĐANG NẤU VÀO VÙNG ${px:,.2f} lúc "
+                          f"{now:%H:%M} PT — {zone_txt}")
+        elif cur == "CUT":
+            alerts.append(f"🔻 {t} ĐANG NẤU GÃY CẮT ${px:,.2f} lúc "
+                          f"{now:%H:%M} PT — {zone_txt} · bỏ khỏi "
+                          "nhóm nấu, không nạp thêm gỡ")
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     json.dump(state, open(STATE, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

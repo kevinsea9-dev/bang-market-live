@@ -1696,6 +1696,14 @@ class FinalGate:
             self.report["chinam"] = True
         except Exception:
             pass
+        # 🎰 LOTO + 🚀 ĐANG NẤU (Tom 12/12): mục bị writer khác xóa
+        # mất hoặc mất nhóm ĐANG NẤU thì dựng lại ở chốt cuối. Fail-open.
+        try:
+            from loto_build import ensure_loto
+            html = ensure_loto(html)
+            self.report["loto"] = True
+        except Exception:
+            pass
         return html, self.report
 
 
