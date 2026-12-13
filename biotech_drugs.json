@@ -1,1 +1,115 @@
-{"BBIO": {"date": "2027-02-04", "drug": "Infigratinib (uống)", "event": "FDA quyết định duyệt thuốc (PDUFA)", "source": "BridgeBio PR 06/10/2026 (FDA nhận NDA, Priority Review, PDUFA 04/02/2027); BiopharmaWatch", "treats": "bệnh lùn bẩm sinh (achondroplasia) ở trẻ em", "when": ""}, "INSM": {"date": "2027-01-28", "drug": "ARIKAYCE (thuốc hít)", "event": "FDA quyết định duyệt đầy đủ (PDUFA)", "source": "Insmed PR 21/09/2026 (sNDA ARIKAYCE cho MAC lung disease, Priority Review, PDUFA 28/01/2027)", "treats": "bệnh phổi do vi khuẩn MAC (họ lao)", "when": ""}, "KRYS": {"date": "", "drug": "VYJUVEK", "event": "đã duyệt, đang bán — thuốc kế tiếp KB803 chờ kết quả", "source": "Krystal Biotech PR/hồ sơ SEC 2026 (VYJUVEK đã duyệt cho DEB; KB803 IOLITE topline dự kiến Q4/2026)", "treats": "bệnh da bọng nước di truyền (DEB)", "when": "quý 4/2026"}, "REPL": {"date": "", "drug": "RP1 (Tudriqev)", "event": "nộp lại hồ sơ duyệt FDA", "source": "FDA CRL BL 125827 (21/07/2025 + 10/04/2026) cho vusolimogene oderparepvec + nivolumab trị melanoma tiến triển", "treats": "ung thư da hắc tố giai đoạn muộn", "when": "chưa có ngày cụ thể"}, "RYTM": {"date": "", "drug": "IMCIVREE (setmelanotide)", "event": "chờ quyết định duyệt ở Nhật cho béo phì dưới đồi", "source": "Rhythm hồ sơ SEC: PR Q4/2025 26/02/2026 + cập nhật 08/2026, 11/2026 (MHLW Nhật quyết định cuối 2026)", "treats": "béo phì nặng do bệnh hiếm (di truyền / tổn thương não)", "when": "cuối 2026"}, "SMMT": {"date": "", "drug": "Ivonescimab", "event": "chờ kết quả thử nghiệm HARMONi-3 (nhóm không-vảy)", "source": "Summit PR 30/11/2026 qua Business Wire (HARMONi-3 nhóm vảy đạt PFS +30%); nhóm không-vảy dự kiến nửa đầu 2027 (Zacks 01/12/2026)", "treats": "ung thư phổi không tế bào nhỏ", "when": "nửa đầu 2027"}, "VRDN": {"date": "", "drug": "Elegrobart (tiêm dưới da)", "event": "nộp hồ sơ duyệt FDA (BLA)", "source": "Viridian PR Q3 04/11/2026 (elegrobart BLA on track Q1 2027; Lumvoa/veligrotug đã duyệt 06/2026 cùng bệnh TED)", "treats": "bệnh mắt lồi do tuyến giáp (TED)", "when": "quý 1/2027"}, "_note": "Dòng THUỐC dễ hiểu cho khối biotech trong radar Sắp Bùng Nổ (Tom lệnh 09/12/2026 ~17:39 PT: khối phải ghi rõ THUỐC GÌ, trị bệnh gì — không chỉ ticker + 'PDUFA'). pre_boom_radar.py đọc file này mỗi lượt render (06:07/09:42/12:07): mã có trong file -> khối có thêm 1 dòng '💊 <drug> — trị <treats> · <event> ngày <DD/MM/YYYY>' (không có date thì dùng <when>). Mã KHÔNG có trong file = chưa xác minh được thuốc/chỉ định từ nguồn chính thức -> KHÔNG in dòng thuốc, TUYỆT ĐỐI không đoán. Cập nhật/xác minh lại khi catalyst đổi. drug/treats/event viết tiếng Việt thuần, ngắn.", "PRAX": {"date": "2026-12-27", "drug": "Relutrigine + Ulixacaltamide", "event": "FDA quyết định duyệt thuốc: relutrigine 27/12/2026, ulixacaltamide 29/01/2027", "source": "GlobeNewswire 12/11/2026 (báo cáo loto 12/12)", "treats": "động kinh di truyền hiếm (relutrigine) + run vô căn (ulixacaltamide)", "when": ""}, "ABVX": {"date": "", "drug": "Obefazimod", "event": "nộp hồ sơ FDA cuối 12/2026", "source": "hội nghị Piper Sandler đầu 12/2026 (báo cáo loto 12/12)", "treats": "viêm loét đại tràng", "when": "cuối 12/2026"}}
+{
+ "BBIO": {
+  "date": "2027-02-04",
+  "drug": "Infigratinib (uống)",
+  "event": "FDA quyết định duyệt thuốc (PDUFA)",
+  "source": "BridgeBio PR 06/10/2026 (FDA nhận NDA, Priority Review, PDUFA 04/02/2027); BiopharmaWatch",
+  "treats": "bệnh lùn bẩm sinh (achondroplasia) ở trẻ em",
+  "when": ""
+ },
+ "INSM": {
+  "date": "2027-01-28",
+  "drug": "ARIKAYCE (thuốc hít)",
+  "event": "FDA quyết định duyệt đầy đủ (PDUFA)",
+  "source": "Insmed PR 21/09/2026 (sNDA ARIKAYCE cho MAC lung disease, Priority Review, PDUFA 28/01/2027)",
+  "treats": "bệnh phổi do vi khuẩn MAC (họ lao)",
+  "when": ""
+ },
+ "KRYS": {
+  "date": "",
+  "drug": "VYJUVEK",
+  "event": "đã duyệt, đang bán — thuốc kế tiếp KB803 chờ kết quả",
+  "source": "Krystal Biotech PR/hồ sơ SEC 2026 (VYJUVEK đã duyệt cho DEB; KB803 IOLITE topline dự kiến Q4/2026)",
+  "treats": "bệnh da bọng nước di truyền (DEB)",
+  "when": "quý 4/2026"
+ },
+ "REPL": {
+  "date": "",
+  "drug": "RP1 (Tudriqev)",
+  "event": "nộp lại hồ sơ duyệt FDA",
+  "source": "FDA CRL BL 125827 (21/07/2025 + 10/04/2026) cho vusolimogene oderparepvec + nivolumab trị melanoma tiến triển",
+  "treats": "ung thư da hắc tố giai đoạn muộn",
+  "when": "chưa có ngày cụ thể"
+ },
+ "RYTM": {
+  "date": "",
+  "drug": "IMCIVREE (setmelanotide)",
+  "event": "chờ quyết định duyệt ở Nhật cho béo phì dưới đồi",
+  "source": "Rhythm hồ sơ SEC: PR Q4/2025 26/02/2026 + cập nhật 08/2026, 11/2026 (MHLW Nhật quyết định cuối 2026)",
+  "treats": "béo phì nặng do bệnh hiếm (di truyền / tổn thương não)",
+  "when": "cuối 2026"
+ },
+ "SMMT": {
+  "date": "",
+  "drug": "Ivonescimab",
+  "event": "chờ kết quả thử nghiệm HARMONi-3 (nhóm không-vảy)",
+  "source": "Summit PR 30/11/2026 qua Business Wire (HARMONi-3 nhóm vảy đạt PFS +30%); nhóm không-vảy dự kiến nửa đầu 2027 (Zacks 01/12/2026)",
+  "treats": "ung thư phổi không tế bào nhỏ",
+  "when": "nửa đầu 2027"
+ },
+ "VRDN": {
+  "date": "",
+  "drug": "Elegrobart (tiêm dưới da)",
+  "event": "nộp hồ sơ duyệt FDA (BLA)",
+  "source": "Viridian PR Q3 04/11/2026 (elegrobart BLA on track Q1 2027; Lumvoa/veligrotug đã duyệt 06/2026 cùng bệnh TED)",
+  "treats": "bệnh mắt lồi do tuyến giáp (TED)",
+  "when": "quý 1/2027"
+ },
+ "_note": "Dòng THUỐC dễ hiểu cho khối biotech trong radar Sắp Bùng Nổ (Tom lệnh 09/12/2026 ~17:39 PT: khối phải ghi rõ THUỐC GÌ, trị bệnh gì — không chỉ ticker + 'PDUFA'). pre_boom_radar.py đọc file này mỗi lượt render (06:07/09:42/12:07): mã có trong file -> khối có thêm 1 dòng '💊 <drug> — trị <treats> · <event> ngày <DD/MM/YYYY>' (không có date thì dùng <when>). Mã KHÔNG có trong file = chưa xác minh được thuốc/chỉ định từ nguồn chính thức -> KHÔNG in dòng thuốc, TUYỆT ĐỐI không đoán. Cập nhật/xác minh lại khi catalyst đổi. drug/treats/event viết tiếng Việt thuần, ngắn.",
+ "PRAX": {
+  "date": "2026-12-27",
+  "drug": "Relutrigine + Ulixacaltamide",
+  "event": "FDA quyết định duyệt thuốc: relutrigine 27/12/2026, ulixacaltamide 29/01/2027",
+  "source": "GlobeNewswire 12/11/2026 (báo cáo loto 12/12)",
+  "treats": "động kinh di truyền hiếm (relutrigine) + run vô căn (ulixacaltamide)",
+  "when": ""
+ },
+ "ABVX": {
+  "date": "",
+  "drug": "Obefazimod",
+  "event": "nộp hồ sơ FDA cuối 12/2026",
+  "source": "hội nghị Piper Sandler đầu 12/2026 (báo cáo loto 12/12)",
+  "treats": "viêm loét đại tràng",
+  "when": "cuối 12/2026"
+ },
+ "AQST": {
+  "date": "2027-03-16",
+  "drug": "Anaphylm (film ngậm dưới lưỡi)",
+  "event": "FDA quyết định duyệt thuốc (PDUFA)",
+  "source": "GlobeNewswire 15/10/2026, hồ sơ nộp lại được FDA chấp nhận; nghiên cứu loto-dangnau 12/12/2026",
+  "treats": "dị ứng nặng / sốc phản vệ, thay kim tiêm",
+  "when": ""
+ },
+ "CGEM": {
+  "date": "2027-02-27",
+  "drug": "Zipalertinib (viên uống)",
+  "event": "FDA quyết định duyệt thuốc (PDUFA)",
+  "source": "Cullinan công bố 01/10/2026 (SEC Exhibit 99.1), nhắc lại Q3 10/11/2026",
+  "treats": "ung thư phổi đột biến EGFR exon 20",
+  "when": ""
+ },
+ "NTLA": {
+  "date": "2027-03-10",
+  "drug": "Lonvo-z (CRISPR tiêm 1 lần)",
+  "event": "FDA quyết định duyệt thuốc (PDUFA)",
+  "source": "Intellia công bố 08/09/2026, nhắc lại Q3 05/11/2026",
+  "treats": "phù mạch di truyền (sưng phù từng đợt nguy hiểm)",
+  "when": ""
+ },
+ "APMD": {
+  "date": "2027-02-28",
+  "drug": "AD109 (viên uống trước khi ngủ)",
+  "event": "FDA quyết định duyệt thuốc (PDUFA)",
+  "source": "FDA chấp nhận hồ sơ 14/07/2026; Apnimed Q3 16/11/2026",
+  "treats": "ngưng thở khi ngủ, thay máy đeo CPAP",
+  "when": ""
+ },
+ "MLYS": {
+  "date": "2026-12-22",
+  "drug": "Lorundrostat (viên uống)",
+  "event": "FDA quyết định duyệt thuốc (PDUFA)",
+  "source": "Mineralys báo cáo Q3 04/11/2026",
+  "treats": "cao huyết áp khó kiểm soát dù đã uống nhiều thuốc",
+  "when": ""
+ }
+}
