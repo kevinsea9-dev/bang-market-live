@@ -91,31 +91,36 @@ ARTICLE = "\n".join([
     "luật của mình.</p>",
 ])
 
+# Tom 16:48 PT 12/12/2026: "Anh mo mục chi nam co bai viet thôi" —
+# trong mục sec-chinam CHỈ còn bài viết (tiêu đề + toàn văn +
+# disclaimer). Style/script nhảy neo nằm NGOÀI mục, cuối trang.
 SECTION = (
     '<div class="sec" id="sec-chinam">\n'
     "  <h2>📖 CHỈ NAM KIẾM TIỀN — đọc để tồn tại trong market</h2>\n"
-    "  <!-- CHINAM-AUTO -->\n"
-    '  <div class="guide">\n'
-    "  <!-- KCN-TSLA-SPCX-2030 -->\n  "
+    '  <div class="guide">\n  '
     + ARTICLE
-    + "\n  </div>\n"
-    + "<style>#sec-chinam{scroll-margin-top:130px}</style>\n"
-    + "<script>(function(){"
-      "function go(){var e=document.getElementById('sec-chinam');"
-      "if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}"
-      "document.addEventListener('click',function(ev){"
-      "var a=ev.target.closest&&ev.target.closest('a[href=\"#sec-chinam\"]');"
-      "if(a){try{sessionStorage.setItem('chinamJump',String(Date.now()));}catch(e){}"
-      "setTimeout(go,50);}});"
-      "function restore(){var t=0;"
-      "try{t=+sessionStorage.getItem('chinamJump')||0;}catch(e){}"
-      "if(location.hash==='#sec-chinam'||(t&&Date.now()-t<180000)){"
-      "try{sessionStorage.setItem('chinamJump',String(Date.now()));}catch(e){}"
-      "setTimeout(go,350);}}"
-      "if(document.readyState==='loading')"
-      "document.addEventListener('DOMContentLoaded',restore);else restore();"
-      "})();</script>\n"
-    + "  <!-- /CHINAM-AUTO -->\n</div>"
+    + "\n  </div>\n</div>"
+)
+
+JUMP = (
+    "<!-- CHINAM-JUMP -->\n"
+    "<style>#sec-chinam{scroll-margin-top:130px}</style>\n"
+    "<script>(function(){"
+    "function go(){var e=document.getElementById('sec-chinam');"
+    "if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}"
+    "document.addEventListener('click',function(ev){"
+    "var a=ev.target.closest&&ev.target.closest('a[href=\"#sec-chinam\"]');"
+    "if(a){try{sessionStorage.setItem('chinamJump',String(Date.now()));}catch(e){}"
+    "setTimeout(go,50);}});"
+    "function restore(){var t=0;"
+    "try{t=+sessionStorage.getItem('chinamJump')||0;}catch(e){}"
+    "if(location.hash==='#sec-chinam'||(t&&Date.now()-t<180000)){"
+    "try{sessionStorage.setItem('chinamJump',String(Date.now()));}catch(e){}"
+    "setTimeout(go,350);}}"
+    "if(document.readyState==='loading')"
+    "document.addEventListener('DOMContentLoaded',restore);else restore();"
+    "})();</script>\n"
+    "<!-- /CHINAM-JUMP -->"
 )
 
 
@@ -134,17 +139,27 @@ def _balanced_end(html, start, tag="div"):
 def ensure_chinam(html):
     """Idempotent: sec-chinam = SECTION; bỏ nút 📄 TRANG RIÊNG TỪNG
     MỤC, nút 📖 CHỈ NAM thay đúng chỗ của nó (Tom 16:36 PT 12/12)."""
-    # 1) Nội dung mục: thay nguyên khối sec-chinam (cân bằng div),
-    #    chưa có thì chèn trước sec-hot.
-    m = re.search(r'<div class="sec" id="sec-chinam">', html)
-    if m:
+    # 1) Nội dung mục: gỡ nguyên khối sec-chinam (cân bằng div) ở
+    #    bất kỳ đâu — writer nào chèn khối mã vào mục cũng bị gỡ —
+    #    rồi đặt mục ở CUỐI bảng. Tom 16:49 PT 12/12: mở Chỉ Nam
+    #    thấy mã stocks trong đó (mục HOT đầy mã nằm ngay dưới bài
+    #    cũ). Ở cuối bảng, dưới bài không còn mục mã nào nữa.
+    while True:
+        m = re.search(r'<div class="sec" id="sec-chinam">', html)
+        if not m:
+            break
         end = _balanced_end(html, m.start())
-        if end:
-            html = html[:m.start()] + SECTION + html[end:]
+        if not end:
+            break
+        html = html[:m.start()] + html[end:]
+    # 1b) Style/script nhảy neo: ngoài mục, cuối trang, đúng 1 bản.
+    html = re.sub(r"<!-- CHINAM-JUMP -->.*?<!-- /CHINAM-JUMP -->\n?",
+                  "", html, flags=re.S)
+    block = SECTION + "\n" + JUMP + "\n"
+    if "</body>" in html:
+        html = html.replace("</body>", block + "</body>", 1)
     else:
-        anchor = html.find('<div class="sec" id="sec-hot">')
-        if anchor != -1:
-            html = html[:anchor] + SECTION + "\n\n" + html[anchor:]
+        html = html + "\n" + block
     # 2) Nút nav: gỡ mọi nút chinam cũ trước.
     for needle in ('<a href="muc.html?s=sec-chinam"',
                    '<a href="#sec-chinam"'):
