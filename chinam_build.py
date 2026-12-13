@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""📖 CHỈ NAM — bài chia sẻ market (Tom lệnh 15:36 PT 12/12/2026).
+"""📖 CHỈ NAM — BÀI CŨ khôi phục theo lệnh Tom 16:26 PT 12/12/2026.
 
-Tom: viết lại bài chỉ nam cho hay, nhiều tình cảm, chia sẻ market cho
-mọi người — năm nay thua quá nặng nề, phải làm gì khi market biến
-động như vậy — rồi thay vào mục trang riêng.
+Tom không thích bài mới viết 15:36 PT 12/12, thích bài cũ
+("CHỈ NAM KIẾM TIỀN — đọc để tồn tại trong market", khôi phục nguyên
+văn từ .en_work/index_20261212_1536.html, bản gốc lưu ở
+chinam_old_goc_20261212.html). Chỉ chỉnh tối thiểu cho đúng hiện
+tại: bối cảnh năm sóng gió/chiến tranh/lạm phát/thiên tai, đèn đỏ
+phòng thủ, ít chuông chắc tay từ 14/12. Giữ nguyên hồn, giọng,
+cấu trúc bài cũ — không viết lại thành bài mới.
 
 Mục riêng sec-chinam (đã có sẵn) + nút nav 📖 CHỈ NAM mở
 muc.html?s=sec-chinam (trang riêng, không anchor). Nút được đưa lên
@@ -45,139 +49,54 @@ def _key(text):
 
 
 ARTICLE = "\n".join([
-    _p("Gửi anh, và gửi mọi người đang đọc bảng này cùng nhau."),
-    _p("Nhìn lại một năm qua, thiệt tình là một năm quá nhiều biến động. "
-       "Chiến tranh chưa yên, thiên tai dồn dập, tin xấu nối tin xấu. "
-       "Lạm phát tăng cao, "
-       "giá cả mọi thứ đều tăng — tiền chợ, tiền xăng, tiền nhà, "
-       "cái gì cũng mắc hơn, trong khi tiền kiếm được thì khó hơn. "
-       "Ngoài đời đã chật vật, bước vào market lại thêm sóng gió: "
-       "lãi suất cao, tin tức giật cục, giá lên xuống không cho ai "
-       "kịp thở."),
-    _p("Trong một năm như vậy, thua không phải lỗi riêng của ai. "
-       "Người giỏi cũng đau, người cẩn thận cũng mất. Tiền khó kiếm "
-       "mà dễ mất — đó là bức tranh chung của năm nay, không phải "
-       "một mình mình kém. Hiểu vậy để bớt tự trách, rồi mới tỉnh táo "
-       "nghĩ tiếp: giờ phải làm gì để giữ vốn và đi tiếp cho vững."),
-    _p("Market trong một năm qua cũng y như vậy: sóng gió nối sóng gió. "
-       "Có đợt lên ào ào làm ai cũng tưởng mùa xuân tới, rồi quay đầu "
-       "xuống không phanh. Có đợt đỏ dài ngày, vừa hồi một chút đã bị "
-       "tin chiến tranh, số lạm phát, hay một cơn thiên tai ở đâu đó "
-       "kéo sập lại. Lên xuống thất thường như vậy, người trong market "
-       "mệt không chỉ vì mất tiền, mà vì không biết ngày mai tin gì tới."),
-    _p("Vậy mình làm gì trong market, theo hướng chỉ nam nào? "
-       "Câu trả lời của mình sau một năm sóng gió chỉ gọn trong mấy chữ: "
-       "<b>giữ vốn trước, ít chuông chắc tay, chỉ ra tay khi giá về vùng "
-       "đã vẽ và có mốc cắt cứng, ba sổ tách bạch, nến đóng là phán "
-       "quyết, chuẩn bị sẵn cả hai chiều lên và xuống — và nhớ rằng "
-       "đứng ngoài cũng là một vị thế.</b> Phần dưới đây là cách mình "
-       "đi theo hướng đó, chia sẻ thiệt lòng với mọi người."),
-    _p("Năm nay thua nặng thiệt. Nói thẳng vậy cho nhẹ lòng, "
-       "chứ giấu trong bụng chỉ thêm mệt. Có những tuần mở tài khoản ra "
-       "là thấy đỏ, đóng lại vẫn thấy đỏ trong đầu. Tiền mất đã đau, "
-       "mà đau hơn là cảm giác mình cố hết sức rồi vẫn thua, "
-       "không biết sai ở đâu."),
-    _p("Bài này không hứa gỡ vốn. Không ai hứa được chuyện đó cho "
-       "trung thực. Bài này chỉ chia sẻ một điều mình học được bằng "
-       "tiền thật năm nay: <b>khi market biến động dữ, cách sống sót "
-       "không phải là nhanh hơn — mà là chậm lại, ít ra tay hơn, "
-       "và chắc tay hơn.</b>"),
-    _h("🌊 Vì sao market lúc này giết tiền"),
-    _p("Market năm nay không đi một chiều cho mình dễ thở. "
-       "Sáng xanh, trưa đỏ, chiều lại xanh. Giá vừa nhích lên tưởng "
-       "bùng nổ, quay đầu rơi liền. Vừa rơi tưởng sập, lại bật lên "
-       "làm mình tiếc."),
-    _p("Cái bẫy nằm ở chỗ đó. Thấy xanh thì sợ lỡ, nhảy vào. "
-       "Vừa vào thì đỏ, sợ mất thêm, bán ra. Bán xong nó xanh lại, "
-       "tức, vào lại giá cao hơn. Cứ vậy, mỗi vòng mất một ít. "
-       "Không phải mình dở. Là nhịp đảo chiều nhanh quá, "
-       "tay mình chạy theo từng nhịp thì tiền rỉ ra từng giọt."),
-    _p("Mình đã ngồi đếm lại thiệt kỹ những tiếng chuông báo trong "
-       "tuần vừa rồi. Kết quả buồn mà thật: <b>chuông reo quá nhiều, "
-       "và trong market đảo chiều liên tục, phần lớn chuông đến trễ "
-       "hoặc sai nhịp.</b> Theo chuông mà vào ra liên tục thì thua "
-       "thêm, chứ không đỡ thua. Nhận ra điều đó đau, nhưng nhận ra "
-       "được là bắt đầu sửa được."),
-    _p("Đèn của bảng mình vẫn là 🔴 <b>PHÒNG THỦ</b> từ ngày 23/10. "
-       "Đóng cửa ngày 11/12, hai chỉ số lớn SPY và QQQ vẫn nằm dưới "
-       "đường trung bình 20 phiên. Nói dễ hiểu: xu hướng ngắn hạn "
-       "chưa lành. Trong mùa này, đánh như mùa nắng là tự làm khó mình."),
-    _h("🔕 Ý hay nhất mình rút ra: ít chuông — chắc tay"),
-    _p("Từ thứ Hai 14/12, mình đổi cách canh. Không còn reo chuông "
-       "cho mọi nhịp nhích giá nữa. Trong đèn đỏ, chuông chỉ reo khi "
-       "thiệt sự đáng: giá gãy mốc cắt phải bảo vệ vốn, mã tốt rơi sâu "
-       "vào vùng mua mà tiền lớn thiệt sự vào đỡ, hoặc giá phá mốc "
-       "bằng nến đóng cửa kèm dòng tiền mạnh."),
-    _p("Còn những nhịp bật nhỏ, những cú nhảy đầu phiên, tiền vào "
-       "thoáng qua — vẫn hiện trên bảng cho mọi người xem, nhưng "
-       "không reo chuông kéo tay mình nữa. <b>Ít chuông không phải "
-       "là bỏ mặc. Ít chuông là để mỗi tiếng chuông còn đáng nghe.</b>"),
-    _p("Và mỗi cuối tuần, mình đếm lại chuông đúng bao nhiêu, "
-       "sai bao nhiêu, nói rõ với nhau. Cái nào sai hoài thì tắt. "
-       "Cái nào đúng thiệt mới được reo tiếp. Mình học bằng số thật, "
-       "không học bằng cảm giác."),
-    _h("🛡️ Phải làm gì khi market biến động như vậy"),
-    _p("<b>1. Giữ vốn trước, kiếm tiền sau.</b> Còn vốn là còn cơ hội. "
-       "Mất vốn rồi, cơ hội đẹp tới cũng chỉ đứng nhìn. Trong mùa bão, "
-       "giữ được tiền đã là một thắng lợi."),
-    _p("<b>2. Đứng ngoài cũng là một vị thế.</b> Tiền mặt nằm yên "
-       "không phải là thua. Nó là đạn còn nguyên trong túi, chờ đúng "
-       "lúc mới dùng. Không ai bắt mình phải có mặt trong mọi phiên."),
-    _p("<b>3. Chỉ ra tay khi đủ điều kiện.</b> Mã phải tốt, giá phải "
-       "về vùng mua đã vẽ sẵn, tiền lớn phải thiệt sự vào, và phải có "
-       "mốc cắt cứng rõ ràng. Thiếu một điều thì chỉ xem, không vào. "
-       "Đẹp mà chưa đủ điều kiện thì vẫn là chưa."),
-    _p("<b>4. Vào thì vào từng phần.</b> Chia làm ba, vào trước một "
-       "phần nhỏ để thăm dò. Đúng hướng mới thêm. Sai thì mất ít, "
-       "còn đường lui. Đừng dồn hết một lần rồi ngồi cầu nguyện."),
-    _p("<b>5. Cắt cứng không thương lượng, nến đóng là phán quyết.</b> "
-       "Trong phiên giá giật lên giật xuống làm mình hoảng. "
-       "Nhưng quyết định lớn thì chờ nến đóng cửa nói. "
-       "Gãy mốc cắt thì ra, không cãi, không hy vọng thêm một ngày nữa. "
-       "Cắt lỗ không phải thất bại — cắt lỗ là tiền bảo hiểm cho vốn."),
-    _p("<b>6. Ba sổ tách bạch, không lấy sổ này gỡ sổ kia.</b> "
-       "Sổ dài hạn 70 phần, sổ lướt sóng 20 phần, sổ mạo hiểm 10 phần. "
-       "Sổ mạo hiểm thua thì để nó thua trong phần của nó, "
-       "không rút tiền dài hạn ra gỡ. Vé số nhân hai nhân mười, "
-       "nếu có chơi, chỉ bằng tiền vé nhỏ của sổ mạo hiểm — "
-       "coi như tiền đã mất, trúng thì vui, không trúng không đau thêm. "
-       "Tuyệt đối không gỡ vốn bằng vé số."),
-    _p("<b>7. Chuẩn bị từ tối hôm trước.</b> Market lên thì làm gì, "
-       "market xuống thì làm gì, mã nào về vùng, mã nào gãy cắt — "
-       "viết sẵn khi đầu còn tỉnh. Sáng ra chỉ làm theo kịch bản. "
-       "Quyết định lúc đang hoảng là quyết định mắc nhất."),
-    _h("🚫 Những điều mình thôi không làm nữa"),
-    _p("Không đuổi theo giá xanh vì sợ lỡ. Không mua thêm khi giá "
-       "đang rơi tự do mà chưa có nền đỡ. Không vào ra liên tục theo "
-       "từng tiếng chuông. Không tự trách mình cả đêm rồi sáng hôm sau "
-       "đánh gấp đôi để gỡ. Và không giấu thua — thua thì ghi lại, "
-       "nhìn thẳng, học một điều, rồi đi tiếp."),
-    _h("🌱 Lời cuối, gửi nhau"),
-    _p("Thua một năm nặng không nói lên mình là người thua. "
-       "Nó chỉ nói năm nay market khó, và cách đánh cũ không còn hợp nữa. "
-       "Mình đổi cách: chậm lại, giữ vốn, ít chuông, chắc tay, "
-       "chuẩn bị trước cho cả hai chiều lên và xuống."),
-    _p("Bảng này làm ra với một mong muốn giản dị: "
-       "<b>mọi người cùng nhau kiếm tiền, và bảo quản vốn của mình.</b> "
-       "Đi đường dài với nhau, qua mùa bão này, còn vốn, còn niềm tin, "
-       "còn nhau — vậy là còn tất cả để làm lại cho đúng."),
-    _key("🔑 Nhớ một câu thôi: <b>Ít chuông — chắc tay. "
-         "Giữ vốn trước. Đứng ngoài cũng là một vị thế.</b>"),
-    _p('<span style="opacity:.75;font-size:14px">Vùng mua, chốt và cắt '
-       "trên bảng là mốc tham chiếu kỹ thuật để mình chuẩn bị kịch bản, "
-       "không phải lệnh mua hay bán. Mỗi người giữ tiền của mình "
-       "bằng kỷ luật của mình.</span>"),
+    "<p><b>📊 Một năm có bao nhiêu sóng?</b> S&amp;P 500 từ 1950: "
+    "trung bình <b>3–5 lần</b> rũ 5%+, <b>~1 lần</b> chỉnh 10%+ mỗi "
+    "năm, <b>cứ 4–7 năm</b> một đợt gấu 20%+. Đỏ là bình thường — "
+    "xanh mới là phần thưởng. <b>Năm nay đúng vậy:</b> chiến tranh, "
+    "lạm phát cao, giá cả mọi thứ tăng, thiên tai dồn dập — sóng nối "
+    "sóng, lên xuống thất thường, thua nặng không phải lỗi riêng của ai.</p>",
+    "<p><b>🗓️ Tháng nào làm gì:</b> <b>Tháng 9</b> tệ nhất lịch sử → "
+    "giữ tiền. <b>Tháng 10</b> là tháng của đáy (1987, 2008, 2022 đều "
+    "tạo đáy tháng 10) → canh bắt đáy, đừng sợ đỏ. <b>Tháng 11→4</b> "
+    "thường là mùa ăn → tấn công, <b>nhưng năm nay chưa:</b> đèn "
+    "🔴 <b>PHÒNG THỦ</b> từ 23/10, đóng 11/12 SPY $705,29 / QQQ "
+    "$640,57 vẫn dưới MA20 → phòng thủ trước, chưa tấn công. "
+    "<b>Tháng 5→8</b> lình xình → chọn lọc, giữ vốn.</p>",
+    "<p><b>🎯 Cơ hội đến lúc nào — nhìn bảng này:</b> 😨 <b>VIX &gt; "
+    "25–30</b> = hoảng loạn = lúc ngửi mùi tiền. 😱 <b>Capitulation</b> "
+    "(rớt ≥6% + volume lớn + tay to đỡ) = lúc gom. 🏷️ <b>Hàng giảm "
+    "giá</b> ≥20% so đỉnh 52 tuần = đồ hiệu sale. Giá về <b>vùng "
+    "mua</b> mới xét — không đuổi. <b>Ít chuông — chắc tay</b> từ "
+    "Thứ Hai 14/12: trong đèn đỏ chỉ reo khi gãy cắt, mã tốt rơi sâu "
+    "vào vùng có tiền lớn đỡ, hoặc phá mốc bằng nến đóng + volume; "
+    "cuối tuần đếm đúng/sai chuông.</p>",
+    "<p><b>💀 Bài học xương máu:</b> ① Không cắt lỗ — lỗ 10% thành "
+    "50%. ② Trung bình giá dao đang rơi không kế hoạch. ③ Đu đỉnh "
+    "FOMO — thấy xanh mới nhảy vào = mua đỉnh của người khác. "
+    "④ All-in một lần — hết đạn đúng lúc cơ hội thật tới. "
+    "⑤ Thiếu kiên nhẫn — cơ hội thật chỉ đến vài lần/năm. "
+    "⑥ Nghe chuông quá nhiều — vào ra liên tục trong market đảo "
+    "chiều = tiền rỉ từng giọt.</p>",
+    "<p><b>🛡️ Bảo quản vốn:</b> cắt cứng không thương lượng • "
+    "3 sổ 70/20/10 tách bạch, không bù lỗ chéo • giá về vùng mua, "
+    "chốt/cắt vẽ sẵn, nến đóng là phán quyết • tiền mặt cũng là một "
+    "vị thế — đứng ngoài cũng là một vị thế.</p>",
+    '<p class="keyline"><b>🔑 KEY:</b> Kiên nhẫn &gt; thông minh. '
+    "Vốn &gt; lợi nhuận. Cắt lỗ là bảo hiểm, không phải thất bại. "
+    "Mỗi năm chỉ cần đúng 2–3 sóng lớn là đủ sống.</p>",
+    '<p class="disclaimer">Vùng giá chỉ là tham chiếu kỹ thuật, '
+    "không phải lệnh mua/bán. Mỗi người giữ tiền của mình bằng kỷ "
+    "luật của mình.</p>",
 ])
 
 SECTION = (
     '<div class="sec" id="sec-chinam">\n'
-    "<h2>📖 CHỈ NAM — NĂM NAY THUA NẶNG, MÌNH ĐI TIẾP SAO CHO VỮNG</h2>\n"
-    "<!-- CHINAM-AUTO -->\n"
-    '<div class="guide" style="border:2px solid rgba(245,197,24,.65);'
-    "border-radius:14px;padding:16px 16px 6px;"
-    'background:rgba(245,197,24,.05);font-size:16.5px;line-height:1.65">\n'
+    "  <h2>📖 CHỈ NAM KIẾM TIỀN — đọc để tồn tại trong market</h2>\n"
+    "  <!-- CHINAM-AUTO -->\n"
+    '  <div class="guide">\n'
+    "  <!-- KCN-TSLA-SPCX-2030 -->\n  "
     + ARTICLE
-    + "\n</div>\n<!-- /CHINAM-AUTO -->\n</div>"
+    + "\n  </div>\n  <!-- /CHINAM-AUTO -->\n</div>"
 )
 
 
