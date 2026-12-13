@@ -104,7 +104,11 @@ SECTION = (
 
 JUMP = (
     "<!-- CHINAM-JUMP -->\n"
-    "<style>#sec-chinam{scroll-margin-top:130px}</style>\n"
+    # margin-bottom: bài ngắn ở cuối bảng, cần khoảng cuộn để tiêu
+    # đề lên được đầu màn hình — không thì mục ngay trên (lịch tuần/
+    # mã) còn hiện trong khung nhìn, Tom tưởng nằm trong Chỉ Nam
+    # (17:11 PT 12/12: "Sao có lịch tuần này trong mục chi nam vậy").
+    "<style>#sec-chinam{scroll-margin-top:130px;margin-bottom:55vh}</style>\n"
     "<script>(function(){"
     "function go(){var e=document.getElementById('sec-chinam');"
     "if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}"
@@ -136,9 +140,39 @@ def _balanced_end(html, start, tag="div"):
     return None
 
 
+def _relocate_lich_tuan(html):
+    """📅 LỊCH TUẦN NÀY về đúng nhà: ngay sau sec-plan (Kế Hoạch).
+
+    Tom 17:11 PT 12/12: "Sao có lịch tuần này trong mục chi nam
+    vậy" — khối lịch (div.sec không id) nằm cuối bảng ngay trước
+    sec-chinam nên mở Chỉ Nam thấy lịch lẫn vào. Không xóa lịch
+    khỏi bảng, chỉ dời về mục kế hoạch. Idempotent."""
+    m = re.search(r"<h2>📅 LỊCH TUẦN NÀY</h2>", html)
+    if not m:
+        return html
+    start = html.rfind('<div class="sec">', 0, m.start())
+    if start == -1:
+        return html
+    end = _balanced_end(html, start)
+    if not end:
+        return html
+    block = html[start:end]
+    html = html[:start] + html[end:]
+    p = re.search(r'<div class="sec" id="sec-plan">', html)
+    if not p:
+        # Không có sec-plan: trả lịch về chỗ cũ, không làm mất lịch.
+        return html[:start] + block + html[start:]
+    pend = _balanced_end(html, p.start())
+    if not pend:
+        return html[:start] + block + html[start:]
+    return html[:pend] + "\n" + block + html[pend:]
+
+
 def ensure_chinam(html):
     """Idempotent: sec-chinam = SECTION; bỏ nút 📄 TRANG RIÊNG TỪNG
     MỤC, nút 📖 CHỈ NAM thay đúng chỗ của nó (Tom 16:36 PT 12/12)."""
+    # 0) Lịch tuần về mục Kế Hoạch, không nằm cạnh/trong Chỉ Nam.
+    html = _relocate_lich_tuan(html)
     # 1) Nội dung mục: gỡ nguyên khối sec-chinam (cân bằng div) ở
     #    bất kỳ đâu — writer nào chèn khối mã vào mục cũng bị gỡ —
     #    rồi đặt mục ở CUỐI bảng. Tom 16:49 PT 12/12: mở Chỉ Nam
