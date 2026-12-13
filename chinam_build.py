@@ -10,10 +10,11 @@ phòng thủ, ít chuông chắc tay từ 14/12. Giữ nguyên hồn, giọng,
 cấu trúc bài cũ — không viết lại thành bài mới.
 
 Mục sec-chinam nằm trực tiếp trên bảng chính. Tom sửa 16:28 PT
-12/12: BỎ trang riêng — nút nav 📖 CHỈ NAM neo thẳng tới mục
-#sec-chinam trên bảng, không mở muc.html nữa. Nút được đưa lên
-ngay sau 🎰 LOTO ở hàng đầu cho dễ thấy — bài này là bài đọc trước
-khi ra tay, không chôn cuối hàng.
+12/12 và nhắc lại 16:36 PT: "bỏ mục trang riêng đi, thay vào
+chỉ nam" — tức bỏ nút nav 📄 TRANG RIÊNG TỪNG MỤC (href muc.html,
+nằm sau ETF/LONG TERM, trước DRAM) và đưa nút 📖 CHỈ NAM vào
+đúng chỗ của nút bị bỏ đó. Chỉ còn 1 nút Chỉ Nam duy nhất, neo
+thẳng tới mục #sec-chinam trên bảng, không mở muc.html nữa.
 
 Bền vững: ensure_chinam() là hàm thuần idempotent, board_final_gate
 gọi ở chốt cuối mỗi lượt ghi (marker CHINAM-AUTO) — writer nào dựng
@@ -131,7 +132,8 @@ def _balanced_end(html, start, tag="div"):
 
 
 def ensure_chinam(html):
-    """Idempotent: sec-chinam = SECTION, nút nav ngay sau 🎰 LOTO."""
+    """Idempotent: sec-chinam = SECTION; bỏ nút 📄 TRANG RIÊNG TỪNG
+    MỤC, nút 📖 CHỈ NAM thay đúng chỗ của nó (Tom 16:36 PT 12/12)."""
     # 1) Nội dung mục: thay nguyên khối sec-chinam (cân bằng div),
     #    chưa có thì chèn trước sec-hot.
     m = re.search(r'<div class="sec" id="sec-chinam">', html)
@@ -143,8 +145,7 @@ def ensure_chinam(html):
         anchor = html.find('<div class="sec" id="sec-hot">')
         if anchor != -1:
             html = html[:anchor] + SECTION + "\n\n" + html[anchor:]
-    # 2) Nút nav: gỡ mọi nút chinam cũ, gắn 1 nút ngay sau LOTO
-    #    (chưa có LOTO thì sau NEWS). Neo thẳng #sec-chinam.
+    # 2) Nút nav: gỡ mọi nút chinam cũ trước.
     for needle in ('<a href="muc.html?s=sec-chinam"',
                    '<a href="#sec-chinam"'):
         while needle in html:
@@ -158,11 +159,26 @@ def ensure_chinam(html):
     html = html.replace(
         "location.href=location.pathname+'?v='+Date.now();",
         "location.href=location.pathname+'?v='+Date.now()+location.hash;")
-    loto = html.find('<a href="muc.html?s=sec-loto"')
-    if loto != -1:
-        j = html.find("</a>", loto)
-        if j != -1:
-            html = html[:j + 4] + "\n  " + NAV + html[j + 4:]
+    # 3) Bỏ nút 📄 TRANG RIÊNG TỪNG MỤC, Chỉ Nam thay đúng chỗ đó
+    #    (Tom nhắc lại 16:36 PT 12/12). Writer nào dựng lại nút
+    #    trang riêng cũng bị thay ở chốt cuối này.
+    trang_rieng = re.compile(
+        r'<a[^>]+href="muc\.html"[^>]*>[^<]*TRANG RIÊNG[^<]*</a>')
+    html, n = trang_rieng.subn(NAV, html, count=1)
+    html = trang_rieng.sub("", html)  # bản sao thừa nếu có
+    if n == 0:
+        # Không còn nút trang riêng (đã thay ở lượt trước): giữ
+        # Chỉ Nam ở chỗ cũ của nó — ngay trước nút DRAM nếu có,
+        # không thì sau LOTO.
+        dram = html.find('<a href="muc.html?s=sec-dram"')
+        if dram != -1:
+            html = html[:dram] + NAV + "\n  " + html[dram:]
+        else:
+            loto = html.find('<a href="muc.html?s=sec-loto"')
+            if loto != -1:
+                j = html.find("</a>", loto)
+                if j != -1:
+                    html = html[:j + 4] + "\n  " + NAV + html[j + 4:]
     return html
 
 
