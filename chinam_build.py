@@ -50,46 +50,69 @@ def _key(text):
     return f"<p {_KEY}>{text}</p>"
 
 
-ARTICLE = "\n".join([
-    "<p><b>📊 Một năm có bao nhiêu sóng?</b> S&amp;P 500 từ 1950: "
-    "trung bình <b>3–5 lần</b> rũ 5%+, <b>~1 lần</b> chỉnh 10%+ mỗi "
-    "năm, <b>cứ 4–7 năm</b> một đợt gấu 20%+. Đỏ là bình thường — "
-    "xanh mới là phần thưởng. <b>Năm nay đúng vậy:</b> chiến tranh, "
-    "lạm phát cao, giá cả mọi thứ tăng, thiên tai dồn dập — sóng nối "
-    "sóng, lên xuống thất thường, thua nặng không phải lỗi riêng của ai.</p>",
-    "<p><b>🗓️ Tháng nào làm gì:</b> <b>Tháng 9</b> tệ nhất lịch sử → "
-    "giữ tiền. <b>Tháng 10</b> là tháng của đáy (1987, 2008, 2022 đều "
-    "tạo đáy tháng 10) → canh bắt đáy, đừng sợ đỏ. <b>Tháng 11→4</b> "
-    "thường là mùa ăn → tấn công, <b>nhưng năm nay chưa:</b> đèn "
-    "🔴 <b>PHÒNG THỦ</b> từ 23/10, đóng 11/12 SPY $705,29 / QQQ "
-    "$640,57 vẫn dưới MA20 → phòng thủ trước, chưa tấn công. "
-    "<b>Tháng 5→8</b> lình xình → chọn lọc, giữ vốn.</p>",
-    "<p><b>🎯 Cơ hội đến lúc nào — nhìn bảng này:</b> 😨 <b>VIX &gt; "
-    "25–30</b> = hoảng loạn = lúc ngửi mùi tiền. 😱 <b>Capitulation</b> "
-    "(rớt ≥6% + volume lớn + tay to đỡ) = lúc gom. 🏷️ <b>Hàng giảm "
-    "giá</b> ≥20% so đỉnh 52 tuần = đồ hiệu sale. Giá về <b>vùng "
-    "mua</b> mới xét — không đuổi. <b>Ít chuông — chắc tay</b> từ "
-    "Thứ Hai 14/12: trong đèn đỏ chỉ reo khi gãy cắt, mã tốt rơi sâu "
-    "vào vùng có tiền lớn đỡ, hoặc phá mốc bằng nến đóng + volume; "
-    "cuối tuần đếm đúng/sai chuông.</p>",
-    "<p><b>💀 Bài học xương máu:</b> ① Không cắt lỗ — lỗ 10% thành "
-    "50%. ② Trung bình giá dao đang rơi không kế hoạch. ③ Đu đỉnh "
-    "FOMO — thấy xanh mới nhảy vào = mua đỉnh của người khác. "
-    "④ All-in một lần — hết đạn đúng lúc cơ hội thật tới. "
-    "⑤ Thiếu kiên nhẫn — cơ hội thật chỉ đến vài lần/năm. "
-    "⑥ Nghe chuông quá nhiều — vào ra liên tục trong market đảo "
-    "chiều = tiền rỉ từng giọt.</p>",
-    "<p><b>🛡️ Bảo quản vốn:</b> cắt cứng không thương lượng • "
-    "3 sổ 70/20/10 tách bạch, không bù lỗ chéo • giá về vùng mua, "
-    "chốt/cắt vẽ sẵn, nến đóng là phán quyết • tiền mặt cũng là một "
-    "vị thế — đứng ngoài cũng là một vị thế.</p>",
-    '<p class="keyline"><b>🔑 KEY:</b> Kiên nhẫn &gt; thông minh. '
-    "Vốn &gt; lợi nhuận. Cắt lỗ là bảo hiểm, không phải thất bại. "
-    "Mỗi năm chỉ cần đúng 2–3 sóng lớn là đủ sống.</p>",
+# Tom 17:12-17:13 PT 12/12/2026: nội dung CHÍNH bài cũ, trình bày
+# đẹp dễ xem, giọng tình cảm hay, thuyết phục cao. Không quay lại
+# bài mới dài Tom đã chê; không lịch tuần, không mã stocks.
+def _card(title, body):
+    return ('<div class="cn-card"><h3>' + title + '</h3><p>' + body
+            + '</p></div>')
+
+
+ARTICLE = chr(10).join([
+    '<p class="cn-open">Gửi anh, và gửi mọi người đang đọc bảng này '
+    'cùng nhau. Một năm sóng gió nối sóng gió: chiến tranh chưa yên, '
+    'lạm phát cao, giá cả mọi thứ đều tăng, thiên tai dồn dập. '
+    'Ngoài đời đã khó, vào market lại thêm lên xuống thất thường. '
+    '<b>Năm nay thua nặng không phải lỗi riêng của ai</b> — người '
+    'giỏi cũng đau. Hiểu vậy để bớt tự trách, rồi giữ vốn mà đi '
+    'tiếp cho vững.</p>',
+    _card("📊 Một năm có bao nhiêu sóng?",
+          "S&amp;P 500 từ 1950: trung bình <b>3–5 lần</b> rũ 5%+, "
+          "<b>~1 lần</b> chỉnh 10%+ mỗi năm, <b>cứ 4–7 năm</b> một "
+          "đợt gấu 20%+. <b>Đỏ là bình thường — xanh mới là phần "
+          "thưởng.</b> Sóng tới không phải để mình hoảng, mà để mình "
+          "biết chờ đúng lúc."),
+    _card("🗓️ Tháng nào làm gì",
+          "<b>Tháng 9</b> tệ nhất lịch sử → giữ tiền. <b>Tháng 10</b> "
+          "là tháng của đáy (1987, 2008, 2022) → canh bắt đáy, đừng "
+          "sợ đỏ. <b>Tháng 11→4</b> thường là mùa ăn, <b>nhưng năm "
+          "nay chưa:</b> đèn 🔴 <b>PHÒNG THỦ</b> từ 23/10, đóng "
+          "11/12 SPY $705,29 / QQQ $640,57 vẫn dưới MA20 → phòng "
+          "thủ trước. <b>Tháng 5→8</b> lình xình → chọn lọc, giữ vốn."),
+    _card("🎯 Cơ hội đến lúc nào",
+          "😨 <b>VIX &gt; 25–30</b> = hoảng loạn = lúc ngửi mùi tiền. "
+          "😱 <b>Capitulation</b> — rớt sâu, volume lớn, tay to đỡ — "
+          "là lúc gom. 🏷️ <b>Hàng giảm giá</b> ≥20% so đỉnh 52 tuần "
+          "là đồ hiệu sale. Giá về <b>vùng mua</b> mới xét, không "
+          "đuổi theo xanh. Và từ Thứ Hai 14/12: <b>ít chuông — chắc "
+          "tay</b>, chỉ reo khi thiệt sự đáng; cuối tuần đếm đúng/sai "
+          "chuông, học bằng số thật."),
+    _card("💀 Bài học xương máu",
+          "① Không cắt lỗ — lỗ 10% thành 50%. ② Trung bình giá dao "
+          "đang rơi không kế hoạch. ③ Đu đỉnh FOMO — mua đỉnh của "
+          "người khác. ④ All-in một lần — hết đạn đúng lúc cơ hội "
+          "thật tới. ⑤ Thiếu kiên nhẫn — cơ hội thật chỉ đến vài "
+          "lần/năm. ⑥ Nghe chuông quá nhiều — vào ra liên tục, tiền "
+          "rỉ từng giọt."),
+    _card("🛡️ Bảo quản vốn",
+          "Còn vốn là còn cơ hội. <b>Cắt cứng không thương lượng</b> "
+          "• 3 sổ <b>70/20/10</b> tách bạch, không bù lỗ chéo • giá "
+          "về vùng mua, chốt/cắt vẽ sẵn, <b>nến đóng là phán "
+          "quyết</b> • tiền mặt cũng là một vị thế — <b>đứng ngoài "
+          "cũng là một vị thế</b>."),
+    '<p class="keyline cn-key"><b>🔑 KEY:</b> Kiên nhẫn &gt; thông '
+    'minh. Vốn &gt; lợi nhuận. Cắt lỗ là bảo hiểm, không phải thất '
+    'bại. Mỗi năm chỉ cần đúng 2–3 sóng lớn là đủ sống.</p>',
+    '<p class="cn-close">Thua một năm nặng không nói lên mình là '
+    'người thua. Mình chậm lại, giữ vốn, ít chuông, chắc tay — '
+    '<b>mọi người cùng nhau kiếm tiền, và bảo quản vốn của mình</b>. '
+    'Qua mùa bão này, còn vốn, còn niềm tin, còn nhau là còn tất '
+    'cả để làm lại cho đúng. 🌱</p>',
     '<p class="disclaimer">Vùng giá chỉ là tham chiếu kỹ thuật, '
-    "không phải lệnh mua/bán. Mỗi người giữ tiền của mình bằng kỷ "
-    "luật của mình.</p>",
+    'không phải lệnh mua/bán. Mỗi người giữ tiền của mình bằng kỷ '
+    'luật của mình.</p>',
 ])
+
 
 # Tom 16:48 PT 12/12/2026: "Anh mo mục chi nam co bai viet thôi" —
 # trong mục sec-chinam CHỈ còn bài viết (tiêu đề + toàn văn +
@@ -108,7 +131,7 @@ JUMP = (
     # đề lên được đầu màn hình — không thì mục ngay trên (lịch tuần/
     # mã) còn hiện trong khung nhìn, Tom tưởng nằm trong Chỉ Nam
     # (17:11 PT 12/12: "Sao có lịch tuần này trong mục chi nam vậy").
-    "<style>#sec-chinam{scroll-margin-top:130px;margin-bottom:55vh}</style>\n"
+    "<style>#sec-chinam{scroll-margin-top:130px;margin-bottom:55vh}#sec-chinam .guide{font-size:16.5px;line-height:1.65}#sec-chinam .cn-open{margin:0 0 14px}#sec-chinam .cn-card{border:1px solid rgba(245,197,24,.35);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:rgba(245,197,24,.05)}#sec-chinam .cn-card h3{margin:0 0 6px;font-size:18px;color:#f5c518}#sec-chinam .cn-card p{margin:0}#sec-chinam .cn-key{border:1px solid rgba(245,197,24,.6);border-radius:12px;padding:12px 14px;background:rgba(245,197,24,.1)}#sec-chinam .cn-close{margin:14px 0}</style>\n"
     "<script>(function(){"
     "function go(){var e=document.getElementById('sec-chinam');"
     "if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}"
