@@ -9,8 +9,9 @@ tại: bối cảnh năm sóng gió/chiến tranh/lạm phát/thiên tai, đèn 
 phòng thủ, ít chuông chắc tay từ 14/12. Giữ nguyên hồn, giọng,
 cấu trúc bài cũ — không viết lại thành bài mới.
 
-Mục riêng sec-chinam (đã có sẵn) + nút nav 📖 CHỈ NAM mở
-muc.html?s=sec-chinam (trang riêng, không anchor). Nút được đưa lên
+Mục sec-chinam nằm trực tiếp trên bảng chính. Tom sửa 16:28 PT
+12/12: BỎ trang riêng — nút nav 📖 CHỈ NAM neo thẳng tới mục
+#sec-chinam trên bảng, không mở muc.html nữa. Nút được đưa lên
 ngay sau 🎰 LOTO ở hàng đầu cho dễ thấy — bài này là bài đọc trước
 khi ra tay, không chôn cuối hàng.
 
@@ -26,7 +27,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-NAV = '<a href="muc.html?s=sec-chinam" class="tnav">📖 CHỈ NAM</a>'
+NAV = '<a href="#sec-chinam" class="tnav">📖 CHỈ NAM</a>'
 
 _P = 'style="margin:0 0 12px"'
 _H = ('style="margin:20px 0 8px;font-size:19px;line-height:1.35;'
@@ -96,7 +97,24 @@ SECTION = (
     '  <div class="guide">\n'
     "  <!-- KCN-TSLA-SPCX-2030 -->\n  "
     + ARTICLE
-    + "\n  </div>\n  <!-- /CHINAM-AUTO -->\n</div>"
+    + "\n  </div>\n"
+    + "<style>#sec-chinam{scroll-margin-top:130px}</style>\n"
+    + "<script>(function(){"
+      "function go(){var e=document.getElementById('sec-chinam');"
+      "if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}"
+      "document.addEventListener('click',function(ev){"
+      "var a=ev.target.closest&&ev.target.closest('a[href=\"#sec-chinam\"]');"
+      "if(a){try{sessionStorage.setItem('chinamJump',String(Date.now()));}catch(e){}"
+      "setTimeout(go,50);}});"
+      "function restore(){var t=0;"
+      "try{t=+sessionStorage.getItem('chinamJump')||0;}catch(e){}"
+      "if(location.hash==='#sec-chinam'||(t&&Date.now()-t<180000)){"
+      "try{sessionStorage.setItem('chinamJump',String(Date.now()));}catch(e){}"
+      "setTimeout(go,350);}}"
+      "if(document.readyState==='loading')"
+      "document.addEventListener('DOMContentLoaded',restore);else restore();"
+      "})();</script>\n"
+    + "  <!-- /CHINAM-AUTO -->\n</div>"
 )
 
 
@@ -126,14 +144,20 @@ def ensure_chinam(html):
         if anchor != -1:
             html = html[:anchor] + SECTION + "\n\n" + html[anchor:]
     # 2) Nút nav: gỡ mọi nút chinam cũ, gắn 1 nút ngay sau LOTO
-    #    (chưa có LOTO thì sau NEWS). Luôn mở trang riêng muc.html.
-    needle = '<a href="muc.html?s=sec-chinam"'
-    while needle in html:
-        i = html.find(needle)
-        j = html.find("</a>", i)
-        if j == -1:
-            break
-        html = html[:i].rstrip() + html[j + 4:]
+    #    (chưa có LOTO thì sau NEWS). Neo thẳng #sec-chinam.
+    for needle in ('<a href="muc.html?s=sec-chinam"',
+                   '<a href="#sec-chinam"'):
+        while needle in html:
+            i = html.find(needle)
+            j = html.find("</a>", i)
+            if j == -1:
+                break
+            html = html[:i].rstrip() + html[j + 4:]
+    # Bảng tự reload khi version đổi: giữ nguyên #hash để đang đọc
+    # Chỉ Nam không bị văng về đầu trang (Tom bỏ trang riêng 16:28).
+    html = html.replace(
+        "location.href=location.pathname+'?v='+Date.now();",
+        "location.href=location.pathname+'?v='+Date.now()+location.hash;")
     loto = html.find('<a href="muc.html?s=sec-loto"')
     if loto != -1:
         j = html.find("</a>", loto)
