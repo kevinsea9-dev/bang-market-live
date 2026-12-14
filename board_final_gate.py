@@ -1067,6 +1067,20 @@ class FinalGate:
                 return full
             t = tm.group(1)
             z = self.zones.get(t)
+            # Monthly-plan heading sync runs even without a zones.json
+            # entry (VXUS/BND are MA200-anchored, no entry: 14/12 VXUS
+            # kept $77,80 vs feed $77,42).
+            if t in self.prices:
+                _px, _pc = self.prices[t]
+                full, _hc = re.subn(
+                    r'(ai36tk">' + re.escape(t) +
+                    r'</span> <b[^>]*>[^<]+</b>'
+                    r' — )\$[\d.,]+ \([−+\-]?[\d.,]+% hôm nay[^)]*\)',
+                    lambda mm: (mm.group(1) + money(_px) + " ("
+                                + pct_vn(_pc) + " hôm nay)"),
+                    full, count=1)
+                if _hc:
+                    self.report["price_components"] += 1
             if not z or not z.get("entry") or t not in self.prices:
                 return full
             lo, hi = [float(x) for x in z["entry"][:2]]
@@ -1086,6 +1100,18 @@ class FinalGate:
             if c:
                 self.report["zone_components"] += 1
                 full = full2
+            # Monthly-plan heading: ai36tk + <b>state</b> — $px (±x% hôm
+            # nay · <stale tail>). head_rep misses this shape (14/12: VOO
+            # kept $645,33 "giá đóng cửa 09/12", QQQM $262,56 vs $260,22).
+            _px, _pc = self.prices[t]
+            full, _hc = re.subn(
+                r'(ai36tk">' + re.escape(t) + r'</span> <b[^>]*>[^<]+</b>'
+                r' — )\$[\d.,]+ \([−+\-]?[\d.,]+% hôm nay[^)]*\)',
+                lambda mm: (mm.group(1) + money(_px) + " ("
+                            + pct_vn(_pc) + " hôm nay)"),
+                full, count=1)
+            if _hc:
+                self.report["price_components"] += 1
             # Yield pill / LTCO yield from stated DPS.
             px = self.prices[t][0]
             dm = re.search(r'Cổ tức \$([\d.,]+)/năm', full)
@@ -1310,6 +1336,26 @@ class FinalGate:
                         r'[−+\-]?\s*[\d.,]+%(</span>)',
                         lambda mm: mm.group(1) + pct1_vn(pc) + mm.group(2),
                         blk, count=1)
+                    # LOTO state label follows the synced price (14/12:
+                    # PRAX closed $363,10 inside $355–370 but label kept
+                    # "TRÊN VÙNG MUA" from build day; cook labels likewise).
+                    if sid == "sec-loto" and z and z.get("entry"):
+                        _lo, _hi = [float(x) for x in z["entry"][:2]]
+                        _cut = float(z["cut"]) if z.get("cut") else None
+                        if _cut is not None and px < _cut:
+                            _state = "🔴 DƯỚI CẮT"
+                        elif _lo <= px <= _hi:
+                            _state = "🟢 TRONG VÙNG MUA"
+                        elif px < _lo:
+                            _state = "🔵 DƯỚI VÙNG MUA"
+                        else:
+                            _state = "⚪ TRÊN VÙNG MUA — chờ chỉnh về"
+                        blk = re.sub(
+                            r'(</span> · )(?:🟢 TRONG VÙNG MUA|'
+                            r'🔵 DƯỚI VÙNG MUA|🔴 DƯỚI CẮT|'
+                            r'⚪ TRÊN VÙNG MUA — chờ chỉnh về)',
+                            lambda mm: mm.group(1) + _state,
+                            blk, count=1)
                 if sid == "sec-club":
                     # Day/close fields only; night price untouched.
                     blk = re.sub(r'(Đóng )\$[\d.,]+',

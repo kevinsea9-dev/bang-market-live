@@ -201,5 +201,31 @@ check("drift extractor achip", pairs.get("UNH") == [("zchip", 341.69)],
 check("drift extractor data-px", ("data-px", 14.0) in pairs.get("UNHG", []),
       str(pairs))
 
+# 11. LOTO state label follows synced price (14/12 PRAX in-zone, label
+# kept "TRÊN VÙNG MUA" from build day).
+html = ('<div class="sec" id="sec-loto"><h2>LOTO</h2>'
+        '<div class="alert" data-ticker="UNH"><div class="cn-hdr">'
+        '<div class="cn-hdr-l1"><span class="cn-tk">UNH</span> · 🎰 LOTO'
+        ' · Giá <b>$385,18</b> <span class="cn-pct cn-up">+4,6%</span>'
+        ' · ⚪ TRÊN VÙNG MUA — chờ chỉnh về</div>'
+        '<div class="cn-hdr-l2">Vùng mua $335–$350 · Bán $370 · '
+        'Target $370→$386 · Cắt &lt;$325 · Sổ 1</div></div></div></div>')
+out, _ = gate(html)
+check("loto label in-zone", "🟢 TRONG VÙNG MUA" in out
+      and "TRÊN VÙNG MUA" not in out, out[:400])
+check("loto price synced", "$341,69" in out, out[:400])
+
+# 12. Dividend monthly-plan heading price/pct sync, stale tail dropped
+# (14/12 VOO $645,33 "giá đóng cửa 09/12" vs close $641,02).
+html = ('<div class="sec" id="sec-dividend"><h2>DIV</h2>'
+        '<div class="alert"><span class="ai36tk">UNH</span> '
+        '<b style="color:#f87171">🔴 GÃY CẮT</b> — $645,33 '
+        '(+0,03% hôm nay · giá đóng cửa 09/12)<br>'
+        '<span class="divhl"><b>Vùng mua $335–$350</b></span>'
+        '</div></div>')
+out, _ = gate(html)
+check("dividend plan heading synced", "$341,69" in out
+      and "645,33" not in out and "09/12" not in out, out[:400])
+
 print(f"\n{len(fails)} FAIL" if fails else "\nALL PASS")
 sys.exit(1 if fails else 0)
