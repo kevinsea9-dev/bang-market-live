@@ -9,7 +9,7 @@
    "eps_est": 1.89,
    "rev_est": "$21.32B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước 10/12 (MarketBeat/Zacks 10/12: EPS non-GAAP $1,89; DT $21,32 tỷ, +~33% YoY). Điểm nhìn: cloud AI/OCI + chi tiêu vốn, guide Q2 DT +30–34%. ⚠️ Vùng cũ Sổ 2 $103–110 ĐÃ CHẾT 4/12 (thủng cắt $99) — chờ dựng nền/vẽ lại, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh $1,89, doanh thu $21,32 tỷ (+~33% YoY, 14/12). Điểm nhìn: cloud AI/OCI, chi tiêu vốn + dòng tiền, guide doanh thu +30–34%. ⚠️ Vùng cũ $103–110 đã chết 4/12 — chờ dựng nền, không lên mâm."
   },
   {
    "ticker": "PLAY",
@@ -20,7 +20,7 @@
    "eps_est": -1.44,
    "rev_est": "$447.8M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — T2 14/12 AMC (ngày ước tính theo MarketBeat/Finviz — công ty chưa xác nhận). Điểm nhìn: ăn uống + giải trí — doanh số cùng cửa hàng + lưu lượng khách, mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi kết quả, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$1,44, doanh thu $447,8M. Điểm nhìn: doanh số cùng cửa hàng + lưu lượng khách mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "ABVX",
@@ -31,7 +31,7 @@
    "eps_est": -0.92,
    "rev_est": "$0.92M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 11/12 (MarketBeat 07/12: EPS -$0,92, DT $0,92M; Zacks lệch -$1,27/$1,60M). Điểm nhìn: biotech viêm loét đại tràng, DT không đáng kể — tin thuốc/tiền mặt là chính. ⚪ Chưa có vùng duyệt — chỉ theo dõi, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$0,92 đến -$1,27, doanh thu ~$0,92–1,60M (nguồn lệch nhau). Điểm nhìn: thuốc obefazimod viêm loét đại tràng + tiền mặt, doanh thu không đáng kể. 🎰 LOTO Sổ 3 Vào $62–68 / Chốt $90→$110 / Cắt đóng <$58."
   },
   {
    "ticker": "KMTS",
@@ -42,7 +42,29 @@
    "eps_est": -0.61,
    "rev_est": "$32.09M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 11/12 (Zacks/Finviz 11/12: EPS -$0,61, DT $32,09M, +42% YoY). Điểm nhìn: thiết bị tim mạch, kiểm chứng guidance cả năm $141M. ⚪ Chưa có vùng duyệt — chỉ theo dõi, không lên mâm."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$0,61, doanh thu $32,09M. Điểm nhìn: thiết bị tim mạch, guidance cả năm $141M. 🎰 LOTO Sổ 3 Vào $24,50–26 / Chốt $32→$38 / Cắt đóng <$23,50."
+  },
+  {
+   "ticker": "HEI",
+   "name": "Heico Corporation",
+   "date": "2026-12-15",
+   "when": "T3 15/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.65,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,65 (MarketBeat cập nhật 14/12; Nasdaq/Zacks $1,62). Điểm nhìn: hàng không vũ trụ/quốc phòng, tăng trưởng + guide năm tới. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "BHP",
+   "name": "BHP Group Limited",
+   "date": "2026-12-15",
+   "when": "T3 15/12 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — ngày 15/12 là ước tính, công ty chưa xác nhận, chưa có consensus EPS/doanh thu. Điểm nhìn: rà soát vận hành, đồng yếu vs quặng sắt. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   }
  ],
  "playlist": {},
