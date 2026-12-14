@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "ORCL",
-   "name": "Oracle Corporation",
-   "date": "2026-12-14",
-   "when": "T2 14/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.89,
-   "rev_est": "$21.32B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh $1,89, doanh thu $21,32 tỷ (+~33% YoY, 14/12). Điểm nhìn: cloud AI/OCI, chi tiêu vốn + dòng tiền, guide doanh thu +30–34%. ⚠️ Vùng cũ $103–110 đã chết 4/12 — chờ dựng nền, không lên mâm."
-  },
-  {
    "ticker": "PLAY",
    "name": "Dave & Buster's Entertainment, Inc.",
    "date": "2026-12-14",
@@ -34,15 +23,40 @@
    "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$0,92 đến -$1,27, doanh thu ~$0,92–1,60M (nguồn lệch nhau). Điểm nhìn: thuốc obefazimod viêm loét đại tràng + tiền mặt, doanh thu không đáng kể. 🎰 LOTO Sổ 3 Vào $62–68 / Chốt $90→$110 / Cắt đóng <$58."
   },
   {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "date": "2026-12-14",
+   "when": "T2 14/12 AMC",
+   "status": "DONE",
+   "eps_est": 1.89,
+   "rev_est": "$21.32B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh $1,89, doanh thu $21,32 tỷ (+~33% YoY, 14/12). Điểm nhìn: cloud AI/OCI, chi tiêu vốn + dòng tiền, guide doanh thu +30–34%. ⚠️ Vùng cũ $103–110 đã chết 4/12 — chờ dựng nền, không lên mâm.",
+   "eps_act": 2.04,
+   "rev_act": "$22.1B",
+   "verdict": "BEAT",
+   "guidance": "Q3 FY27 doanh thu +36–40% USD, EPS non-GAAP $2,03–2,11; FY27 giữ >$90 tỷ, EPS >$8,10",
+   "reaction_pct": 6.0,
+   "price_after": 104.5,
+   "essence": "Cloud +80% lên $14,3 tỷ, hạ tầng AI +146% lên $10,0 tỷ; EPS gồm lãi một lần Ampere, FCF âm $24,4 tỷ vì capex. Giá AH ~+6% (thanh khoản mỏng, 13:07 PT), vùng cũ $103–110 đã chết — chờ dựng nền."
+  },
+  {
    "ticker": "KMTS",
    "name": "Kestra Medical Technologies, Ltd.",
    "date": "2026-12-14",
    "when": "T2 14/12 AMC",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": -0.61,
    "rev_est": "$32.09M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$0,61, doanh thu $32,09M. Điểm nhìn: thiết bị tim mạch, guidance cả năm $141M. 🎰 LOTO Sổ 3 Vào $24,50–26 / Chốt $32→$38 / Cắt đóng <$23,50."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$0,61, doanh thu $32,09M. Điểm nhìn: thiết bị tim mạch, guidance cả năm $141M. 🎰 LOTO Sổ 3 Vào $24,50–26 / Chốt $32→$38 / Cắt đóng <$23,50.",
+   "eps_act": -0.6,
+   "rev_act": "$33.8M",
+   "verdict": "BEAT",
+   "guidance": "Nâng guide doanh thu FY27 $141M → $143M (+50% YoY)",
+   "reaction_pct": -15.2,
+   "price_after": 24.25,
+   "essence": "Doanh thu +50% YoY, biên gộp 58,2%, nâng guide FY27; lỗ GAAP nới $36,0M. AH rơi mạnh $24,25 lúc 13:09 PT (thanh khoản mỏng), sát dưới mép vùng LOTO $24,50–26, trên cắt $23,50."
   },
   {
    "ticker": "HEI",
