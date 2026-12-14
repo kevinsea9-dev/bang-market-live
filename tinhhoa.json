@@ -14,9 +14,9 @@
    "rev_act": "$449.4M",
    "verdict": "MIXED",
    "guidance": "Không đưa guidance số; tiết kiệm chi phí ~$45M, kỳ vọng SSS/EBITDA/FCF cải thiện theo Back-to-Basics",
-   "reaction_pct": 18.2,
-   "price_after": 6.03,
-   "essence": "Doanh thu thắng nhẹ kỳ vọng nhưng EPS điều chỉnh hụt nhẹ (-$1,46 vs -$1,44; GAAP -$1,64), SSS -2,9% (-2,0% nếu trừ Halloween), Adj. EBITDA $46,1M vs $58,9M năm trước. AH +18,2% lên $6,03 lúc 13:33 PT (thanh khoản mỏng) sau đóng $5,10. Chưa có vùng duyệt — chỉ theo dõi."
+   "reaction_pct": 12.5,
+   "price_after": 5.74,
+   "essence": "Doanh thu thắng nhẹ kỳ vọng nhưng EPS điều chỉnh hụt nhẹ (-$1,46 vs -$1,44; GAAP -$1,64), SSS -2,9% (-2,0% nếu trừ Halloween), Adj. EBITDA $46,1M vs $58,9M năm trước. AH +12.5% lên $5.74 lúc 15:37 PT 14/12 (thanh khoản mỏng, hạ nhiệt từ +18,2%/$6,03 lúc 13:33 PT) sau đóng $5,10. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "ABVX",
@@ -50,9 +50,9 @@
    "rev_act": "$22.1B",
    "verdict": "BEAT",
    "guidance": "Q3 FY27 doanh thu +36–40% USD, EPS non-GAAP $2,03–2,11; FY27 giữ >$90 tỷ, EPS >$8,10",
-   "reaction_pct": 6.0,
-   "price_after": 104.5,
-   "essence": "Cloud +80% lên $14,3 tỷ, hạ tầng AI +146% lên $10,0 tỷ; EPS gồm lãi một lần Ampere, FCF âm $24,4 tỷ vì capex. Giá AH ~+6% (thanh khoản mỏng, 13:07 PT), vùng cũ $103–110 đã chết — chờ dựng nền."
+   "reaction_pct": 1.4,
+   "price_after": 99.98,
+   "essence": "Cloud +80% lên $14,3 tỷ, hạ tầng AI +146% lên $10,0 tỷ; EPS gồm lãi một lần Ampere, FCF âm $24,4 tỷ vì capex. Giá AH +1.4% ở $99.98 lúc 15:38 PT 14/12 (thanh khoản mỏng, hạ nhiệt mạnh từ ~+6%/$104,50 lúc 13:07 PT) sau đóng $98,60; vùng cũ $103–110 đã chết — chờ dựng nền, không phải 💎."
   },
   {
    "ticker": "KMTS",
