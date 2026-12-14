@@ -1100,18 +1100,6 @@ class FinalGate:
             if c:
                 self.report["zone_components"] += 1
                 full = full2
-            # Monthly-plan heading: ai36tk + <b>state</b> — $px (±x% hôm
-            # nay · <stale tail>). head_rep misses this shape (14/12: VOO
-            # kept $645,33 "giá đóng cửa 09/12", QQQM $262,56 vs $260,22).
-            _px, _pc = self.prices[t]
-            full, _hc = re.subn(
-                r'(ai36tk">' + re.escape(t) + r'</span> <b[^>]*>[^<]+</b>'
-                r' — )\$[\d.,]+ \([−+\-]?[\d.,]+% hôm nay[^)]*\)',
-                lambda mm: (mm.group(1) + money(_px) + " ("
-                            + pct_vn(_pc) + " hôm nay)"),
-                full, count=1)
-            if _hc:
-                self.report["price_components"] += 1
             # Yield pill / LTCO yield from stated DPS.
             px = self.prices[t][0]
             dm = re.search(r'Cổ tức \$([\d.,]+)/năm', full)
