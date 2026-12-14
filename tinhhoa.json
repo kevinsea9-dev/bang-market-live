@@ -5,22 +5,36 @@
    "name": "Dave & Buster's Entertainment, Inc.",
    "date": "2026-12-14",
    "when": "T2 14/12 AMC",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": -1.44,
    "rev_est": "$447.8M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$1,44, doanh thu $447,8M. Điểm nhìn: doanh số cùng cửa hàng + lưu lượng khách mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$1,44, doanh thu $447,8M. Điểm nhìn: doanh số cùng cửa hàng + lưu lượng khách mùa lễ. ⚪ Chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": -1.46,
+   "rev_act": "$449.4M",
+   "verdict": "MIXED",
+   "guidance": "Không đưa guidance số; tiết kiệm chi phí ~$45M, kỳ vọng SSS/EBITDA/FCF cải thiện theo Back-to-Basics",
+   "reaction_pct": 18.2,
+   "price_after": 6.03,
+   "essence": "Doanh thu thắng nhẹ kỳ vọng nhưng EPS điều chỉnh hụt nhẹ (-$1,46 vs -$1,44; GAAP -$1,64), SSS -2,9% (-2,0% nếu trừ Halloween), Adj. EBITDA $46,1M vs $58,9M năm trước. AH +18,2% lên $6,03 lúc 13:33 PT (thanh khoản mỏng) sau đóng $5,10. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "ABVX",
    "name": "Abivax S.A.",
    "date": "2026-12-14",
    "when": "T2 14/12 AMC",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": -0.92,
    "rev_est": "$0.92M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$0,92 đến -$1,27, doanh thu ~$0,92–1,60M (nguồn lệch nhau). Điểm nhìn: thuốc obefazimod viêm loét đại tràng + tiền mặt, doanh thu không đáng kể. 🎰 LOTO Sổ 3 Vào $62–68 / Chốt $90→$110 / Cắt đóng <$58."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS -$0,92 đến -$1,27, doanh thu ~$0,92–1,60M (nguồn lệch nhau). Điểm nhìn: thuốc obefazimod viêm loét đại tràng + tiền mặt, doanh thu không đáng kể. 🎰 LOTO Sổ 3 Vào $62–68 / Chốt $90→$110 / Cắt đóng <$58.",
+   "eps_act": null,
+   "rev_act": "€3,9M thu nhập hoạt động 9 tháng (công ty không tách doanh thu/EPS riêng Q3)",
+   "verdict": "➖ KHÔNG CÓ EPS QUÝ",
+   "guidance": "Tiền mặt + đầu tư ngắn hạn €1.037,7M tại 30/09/2026, runway tới Q4/2029; nộp NDA obefazimod viêm loét đại tràng cuối 2026, topline ENHANCE-CD giữa 2027",
+   "reaction_pct": -0.1,
+   "price_after": 71.18,
+   "essence": "Báo cáo 9 tháng: lỗ ròng €236,2M, R&D €173,5M; không công bố EPS/doanh thu Q3 để so kỳ vọng -$0,92/$0,92M nên không chấm BEAT/MISS. AH $71,18 (-0,1%, 13:16 PT, thanh khoản mỏng), trên vùng LOTO $62–68 — chưa lọt vùng, không phải 💎."
   },
   {
    "ticker": "ORCL",
@@ -79,6 +93,28 @@
    "rev_est": null,
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — ngày 15/12 là ước tính, công ty chưa xác nhận, chưa có consensus EPS/doanh thu. Điểm nhìn: rà soát vận hành, đồng yếu vs quặng sắt. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "NDSN",
+   "name": "Nordson Corporation",
+   "date": "2026-12-15",
+   "when": "T3 15/12 AMC",
+   "status": "PENDING",
+   "eps_est": 3.46,
+   "rev_est": "$828.63M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $3,46, doanh thu $828,63M. Điểm nhìn: guide FY2027 + backlog thiết bị công nghiệp/y tế. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "WOR",
+   "name": "Worthington Enterprises, Inc.",
+   "date": "2026-12-15",
+   "when": "T3 15/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.71,
+   "rev_est": "$355.99M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $0,71, doanh thu $355,99M. Điểm nhìn: biên thép/sản phẩm tiêu dùng + guide. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   }
  ],
  "playlist": {},
