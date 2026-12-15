@@ -2833,6 +2833,70 @@
    "promise": "Trả cổ tức quý ngày 28/1/2027 cho cổ đông ghi danh 14/1/2027",
    "due": "2027-01-28",
    "status": "open"
+  },
+  {
+   "ticker": "PLAY",
+   "said_on": "2026-12-14",
+   "source": "Dave & Buster's Q3 2026 results/call 14/12/2026 (GlobeNewswire/MarketBeat)",
+   "promise": "Dòng tiền tự do điều chỉnh Q4 trên $30M; chi tiêu vốn ròng cả năm dưới $200M",
+   "due": "2027-Q1 (Q4 FY26)",
+   "status": "open"
+  },
+  {
+   "ticker": "PLAY",
+   "said_on": "2026-12-14",
+   "source": "Dave & Buster's Q3 2026 earnings call 14/12/2026 (MarketBeat/BigGo)",
+   "promise": "Tiết kiệm chi phí ~$45M hằng năm (phần lớn phần còn lại thể hiện FY27); mở 5 cửa hàng nội địa + 7-10 trò chơi mới FY27",
+   "due": "2027-Q4 (FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "ABVX",
+   "said_on": "2026-12-14",
+   "source": "Abivax Q3 2026 results 14/12/2026 (GlobeNewswire)",
+   "promise": "Nộp NDA obefazimod viêm loét đại tràng tại Mỹ cuối 2026",
+   "due": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "ticker": "ABVX",
+   "said_on": "2026-12-14",
+   "source": "Abivax Q3 2026 results 14/12/2026 (GlobeNewswire)",
+   "promise": "Topline ENHANCE-CD (Crohn) giữa 2027; tiền mặt đủ vận hành tới Q4/2029",
+   "due": "2027-Q2",
+   "status": "open"
+  },
+  {
+   "ticker": "ORCL",
+   "said_on": "2026-12-14",
+   "source": "Oracle Q2 FY27 results/call 14/12/2026 (PRNewswire)",
+   "promise": "Q3 FY27 doanh thu +36-40% USD, EPS non-GAAP $2,03-2,11; FY27 doanh thu >$90 tỷ, EPS >$8,10, capex $90-95 tỷ",
+   "due": "2027-Q2 (FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "ORCL",
+   "said_on": "2026-12-14",
+   "source": "Oracle Q2 FY27 earnings call 14/12/2026",
+   "promise": "FCF nửa sau FY27 âm ~$5 tỷ; FCF dương nửa sau FY28, >$30 tỷ FY29, doanh thu >$225 tỷ FY30",
+   "due": "2028-Q4 (H2 FY28)",
+   "status": "open"
+  },
+  {
+   "ticker": "KMTS",
+   "said_on": "2026-12-14",
+   "source": "Kestra Q2 FY27 results/call 14/12/2026 (GlobeNewswire/MarketBeat)",
+   "promise": "Doanh thu FY27 $143M (+50% YoY), chi phí vận hành GAAP ~$230M",
+   "due": "2027-Q2 (FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "KMTS",
+   "said_on": "2026-12-14",
+   "source": "Kestra Q2 FY27 earnings call 14/12/2026 (MarketBeat)",
+   "promise": "Xin cấp phép tính năng tạo nhịp tim mới cho thiết bị đeo",
+   "due": "chưa nêu ngày",
+   "status": "open"
   }
  ]
 }
