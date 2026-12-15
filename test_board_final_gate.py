@@ -251,5 +251,17 @@ out, _ = gate(html)
 check("dash label in-zone", "🟢 TRONG VÙNG" in out
       and "TRÊN VÙNG" not in out, out[:400])
 
+# 15. Leverage no-zone zchip + cn vehicle (giá bảng) price sync.
+html = ('<div class="sec" id="sec-leverage"><div class="zchip zchip-n">'
+        'UNH<span class="levsrc">🔥</span> · ⚪ CHƯA CÓ VÙNG · '
+        'Giá $165,97</div>'
+        '<span class="cn-veh-tk">UNHG</span> '
+        '<span class="cn-veh-tk">$9,14</span> '
+        '<span class="cn-tick">(giá bảng)</span></div>')
+out, _ = gate(html)
+check("lev noveh price synced", "Giá $341,69" in out, out[:400])
+check("cn veh price synced", ">$14</span>" in out or ">$14,00</span>" in out,
+      out[:400])
+
 print(f"\n{len(fails)} FAIL" if fails else "\nALL PASS")
 sys.exit(1 if fails else 0)

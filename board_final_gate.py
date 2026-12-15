@@ -1538,6 +1538,31 @@ class FinalGate:
         html = re.sub(
             r'(<b>([A-Z0-9.\-]+)</b>\s*—\s*)\$[\d.,]+ '
             r'\([−+\-]?\s*[\d.,]+%\)', dash_rep, html)
+        # Leverage no-zone zchip head (15/12: SHOP $165,97 snapshot
+        # 06:27 vs close $168,52 — no data-achip, never synced).
+        def lev_noveh_rep(m):
+            t = m.group(2)
+            if t not in self.prices or t in self.excluded:
+                return m.group(0)
+            self.report["price_components"] += 1
+            return m.group(1) + money(self.prices[t][0])
+        html = re.sub(
+            r'(<div class="zchip zchip-n">([A-Z0-9.\-]+)'
+            r'<span class="levsrc">[^<]*</span> · [^<]+· Giá )\$[\d.,]+',
+            lev_noveh_rep, html)
+        # Boom/club vehicle "(giá bảng)" line (15/12: CSCL $57,36 vs
+        # close $56,12, PANG/SPCH/RKLX/RTXG likewise).
+        def cn_veh_rep(m):
+            t = m.group(2)
+            if t not in self.prices or t in self.excluded:
+                return m.group(0)
+            self.report["price_components"] += 1
+            return m.group(1) + money(self.prices[t][0]) + m.group(3)
+        html = re.sub(
+            r'(<span class="cn-veh-tk">([A-Z0-9.\-]+)</span> '
+            r'<span class="cn-veh-tk">)\$[\d.,]+'
+            r'(</span> <span class="cn-tick">\(giá bảng\))',
+            cn_veh_rep, html)
         # ai36tk dash head state label (15/12: VTV $212,48 in zone
         # $205–$215 labelled TRÊN VÙNG; FWMMX likewise, AVMC below cut
         # labelled DƯỚI VÙNG). Price syncs elsewhere; label must follow.
