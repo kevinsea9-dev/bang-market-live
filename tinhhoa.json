@@ -1,37 +1,15 @@
 {
  "entries": [
   {
-   "ticker": "VNCE",
-   "name": "Vince Holding Corp.",
-   "date": "2026-12-15",
-   "when": "T3 15/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.36,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,36. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "OGI",
    "name": "Organigram Global Inc.",
    "date": "2026-12-15",
    "when": "T3 15/12 BMO",
    "status": "PENDING",
    "eps_est": 0.05,
-   "rev_est": null,
+   "rev_est": "$84.67M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,05. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "EH",
-   "name": "EHang Holdings Limited",
-   "date": "2026-12-15",
-   "when": "T3 15/12 BMO",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — chưa có consensus EPS/doanh thu xác minh. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,05 (Nasdaq; MarketBeat $0,02), doanh thu ~$84,67M. Điểm nhìn: cannabis Canada, biên + tiền mặt. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "HEI",
@@ -40,9 +18,9 @@
    "when": "T3 15/12 AMC",
    "status": "PENDING",
    "eps_est": 1.65,
-   "rev_est": null,
+   "rev_est": "$1.43B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,65 (MarketBeat cập nhật 14/12; Nasdaq/Zacks $1,62). Điểm nhìn: hàng không vũ trụ/quốc phòng, tăng trưởng + guide năm tới. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,65 (Nasdaq/Zacks $1,62), doanh thu $1,43B. Điểm nhìn: hàng không vũ trụ/quốc phòng, tăng trưởng + guide FY27. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "BHP",
@@ -76,6 +54,64 @@
    "rev_est": "$355.99M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $0,71, doanh thu $355,99M. Điểm nhìn: biên thép/sản phẩm tiêu dùng + guide. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "VNCE",
+   "name": "Vince Holding Corp.",
+   "date": "2026-12-15",
+   "when": "T3 15/12 BMO",
+   "status": "DONE",
+   "eps_est": 0.36,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,36. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": 0.48,
+   "rev_act": "$98.2M",
+   "verdict": "BEAT",
+   "guidance": "Cắt guide tăng trưởng doanh thu FY26 của mảng Vince còn ~7–8% (trước 8–10%); Q4 doanh thu Vince +3–6%",
+   "reaction_pct": -6.4,
+   "price_after": 7.47,
+   "essence": "EPS điều chỉnh $0,48 vs kỳ vọng $0,36 (GAAP $0,30, gồm hoàn thuế quan IEEPA), doanh thu $98,2M +15,3% YoY gồm $8,0M từ OVO; biên gộp 50,8%. Premarket $7,47 lúc 05:12 PT 15/12, -6,4% so đóng $7,98 (thanh khoản mỏng) — thị trường chú ý guide bị cắt. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "EH",
+   "name": "EHang Holdings Limited",
+   "date": "2026-12-15",
+   "when": "T3 15/12 BMO",
+   "status": "DONE",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — chưa có consensus EPS/doanh thu xác minh. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": null,
+   "rev_act": "$2.2M",
+   "verdict": "MISS",
+   "guidance": "Không đưa guide doanh thu/giao hàng Q4; tiền mặt + đầu tư ngắn hạn $126,0M tại 30/09/2026",
+   "reaction_pct": 1.6,
+   "price_after": 2.56,
+   "essence": "Doanh thu Q3 sụp còn RMB15,1M ($2,2M) từ RMB100,9M cùng kỳ, giao chỉ 3 chiếc EH216 vs 45 chiếc năm trước do môi trường quy định; lỗ ròng RMB131,0M ($19,5M), biên gộp giữ 61,4%. Không có consensus EPS xác minh để chấm BEAT/MISS theo kỳ vọng. Premarket $2,56 lúc 05:37 PT 15/12, +1,6% so đóng $2,52 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "JBL",
+   "name": "Jabil Inc.",
+   "date": "2026-12-16",
+   "when": "T4 16/12 BMO",
+   "status": "PENDING",
+   "eps_est": 4.05,
+   "rev_est": "$11.01B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS điều chỉnh $4,05 (Nasdaq GAAP $3,54), doanh thu $11,01B. Điểm nhìn: hạ tầng AI/data center + guide FY27. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "LEN",
+   "name": "Lennar Corporation",
+   "date": "2026-12-16",
+   "when": "T4 16/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.44,
+   "rev_est": "$8.61B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,44, doanh thu $8,61B. Điểm nhìn: giao 22.000–23.000 căn, biên gộp nhà ở 15,5–16% và đơn mới khi lãi vay cao. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "GIS",
