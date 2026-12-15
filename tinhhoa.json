@@ -50,9 +50,9 @@
    "rev_act": "$1.46B",
    "verdict": "BEAT",
    "guidance": "FY27: kỳ vọng tăng doanh thu cả Flight Support + Electronic Technologies (không đưa con số); cổ tức bán niên tăng 8% lên $0,14",
-   "reaction_pct": -2.8,
-   "price_after": 347.5,
-   "essence": "EPS $1,77 vs kỳ vọng $1,65, doanh thu kỷ lục $1.459M +21% YoY, lãi ròng kỷ lục +33% — beat cả EPS lẫn doanh thu. After-hours $347,50 lúc 13:32 PT 15/12, -2,8% so đóng $357,50 (thanh khoản mỏng): số đẹp nhưng thị trường chốt lời. Chưa có vùng duyệt — chỉ theo dõi."
+   "reaction_pct": -3.76,
+   "price_after": 344.05,
+   "essence": "EPS $1,77 vs kỳ vọng $1,65, doanh thu kỷ lục $1.459M +21% YoY, lãi ròng kỷ lục +33% — beat cả EPS lẫn doanh thu. After-hours $344,05 lúc 15:34 PT 15/12, -3,76% so đóng $357,50 (thanh khoản mỏng): số đẹp nhưng thị trường chốt lời. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "NDSN",
@@ -65,12 +65,12 @@
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $3,46, doanh thu $828,63M. Điểm nhìn: guide FY2027 + backlog thiết bị công nghiệp/y tế. ⚪ Chưa có vùng duyệt — chỉ theo dõi.",
    "eps_act": 3.52,
-   "rev_act": "~$843M",
+   "rev_act": "$848.1M",
    "verdict": "BEAT",
    "guidance": "FY27: doanh thu $3.245–3.365M, EPS điều chỉnh $12,85–13,55",
-   "reaction_pct": 2.48,
-   "price_after": 327.0,
-   "essence": "EPS điều chỉnh Q4 ~$3,52 vs kỳ vọng $3,46 (suy từ EPS cả năm kỷ lục $12,00 trừ 9 tháng $8,48; doanh thu Q4 ~$843M suy từ cả năm ~$3,1B +10% — số Q4 tách riêng chưa lên wire lúc 13:37 PT, làn sau đối chiếu lại). Backlog ~$815M +36% YoY. After-hours $327,00 lúc 13:33 PT 15/12, +2,48% so đóng $319,09 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
+   "reaction_pct": 1.42,
+   "price_after": 323.62,
+   "essence": "EPS điều chỉnh Q4 $3,52 vs kỳ vọng $3,46, doanh thu Q4 kỷ lục $848,1M +13% YoY (Business Wire 15/12) — beat cả hai; backlog ~$815M +36% YoY. After-hours $323,62 lúc 15:02 PT 15/12, +1,42% so đóng $319,09 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "WOR",
@@ -86,9 +86,9 @@
    "rev_act": "$381.1M",
    "verdict": "BEAT",
    "guidance": "Không đưa guide con số; cổ tức quý giữ $0,20/cp",
-   "reaction_pct": 11.99,
-   "price_after": 60.81,
-   "essence": "EPS điều chỉnh $0,90 vs kỳ vọng $0,71, doanh thu $381,1M +16% YoY (tăng trưởng tự thân ~10% + $20,3M từ thâu tóm), EBITDA điều chỉnh +33% — beat mạnh cả hai. After-hours $60,81 lúc 13:33 PT 15/12, +11,99% so đóng $54,30 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi, giá đã chạy xa sau báo cáo."
+   "reaction_pct": 11.14,
+   "price_after": 60.35,
+   "essence": "EPS điều chỉnh $0,90 vs kỳ vọng $0,71, doanh thu $381,1M +16% YoY (tăng trưởng tự thân ~10% + $20,3M từ thâu tóm), EBITDA điều chỉnh +33% — beat mạnh cả hai. After-hours $60,35 lúc 15:34 PT 15/12, +11,14% so đóng $54,30 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi, giá đã chạy xa sau báo cáo."
   },
   {
    "ticker": "LEN",
