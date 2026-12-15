@@ -1,6 +1,94 @@
 {
  "entries": [
   {
+   "ticker": "VNCE",
+   "name": "Vince Holding Corp.",
+   "date": "2026-12-15",
+   "when": "T3 15/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.36,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,36. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "OGI",
+   "name": "Organigram Global Inc.",
+   "date": "2026-12-15",
+   "when": "T3 15/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.05,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,05. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "EH",
+   "name": "EHang Holdings Limited",
+   "date": "2026-12-15",
+   "when": "T3 15/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — chưa có consensus EPS/doanh thu xác minh. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "HEI",
+   "name": "Heico Corporation",
+   "date": "2026-12-15",
+   "when": "T3 15/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.65,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,65 (MarketBeat cập nhật 14/12; Nasdaq/Zacks $1,62). Điểm nhìn: hàng không vũ trụ/quốc phòng, tăng trưởng + guide năm tới. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "BHP",
+   "name": "BHP Group Limited",
+   "date": "2026-12-15",
+   "when": "T3 15/12 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — ngày 15/12 là ước tính, công ty chưa xác nhận, chưa có consensus EPS/doanh thu. Điểm nhìn: rà soát vận hành, đồng yếu vs quặng sắt. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "NDSN",
+   "name": "Nordson Corporation",
+   "date": "2026-12-15",
+   "when": "T3 15/12 AMC",
+   "status": "PENDING",
+   "eps_est": 3.46,
+   "rev_est": "$828.63M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $3,46, doanh thu $828,63M. Điểm nhìn: guide FY2027 + backlog thiết bị công nghiệp/y tế. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "WOR",
+   "name": "Worthington Enterprises, Inc.",
+   "date": "2026-12-15",
+   "when": "T3 15/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.71,
+   "rev_est": "$355.99M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $0,71, doanh thu $355,99M. Điểm nhìn: biên thép/sản phẩm tiêu dùng + guide. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "GIS",
+   "name": "General Mills, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.94,
+   "rev_est": "$4.71B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ trước mở cửa — kỳ vọng EPS $0,94, doanh thu $4,71B. Điểm nhìn: guide cả năm + biên gộp khi giá đóng 14/12 $31,42 đang sát dưới vùng Sổ 1 $32–34, cắt đóng <$30."
+  },
+  {
    "ticker": "PLAY",
    "name": "Dave & Buster's Entertainment, Inc.",
    "date": "2026-12-14",
@@ -75,61 +163,6 @@
    "price_after": 24.25,
    "essence": "Doanh thu +50% YoY, biên gộp 58,2%, nâng guide FY27; lỗ GAAP nới $36,0M. AH rơi mạnh $24,25 lúc 13:09 PT (thanh khoản mỏng), sát dưới mép vùng LOTO $24,50–26, trên cắt $23,50.",
    "audio": "earnings-kmts-2026-12-14.mp3"
-  },
-  {
-   "ticker": "HEI",
-   "name": "Heico Corporation",
-   "date": "2026-12-15",
-   "when": "T3 15/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.65,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,65 (MarketBeat cập nhật 14/12; Nasdaq/Zacks $1,62). Điểm nhìn: hàng không vũ trụ/quốc phòng, tăng trưởng + guide năm tới. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "BHP",
-   "name": "BHP Group Limited",
-   "date": "2026-12-15",
-   "when": "T3 15/12 (giờ chưa xác nhận)",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — ngày 15/12 là ước tính, công ty chưa xác nhận, chưa có consensus EPS/doanh thu. Điểm nhìn: rà soát vận hành, đồng yếu vs quặng sắt. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "NDSN",
-   "name": "Nordson Corporation",
-   "date": "2026-12-15",
-   "when": "T3 15/12 AMC",
-   "status": "PENDING",
-   "eps_est": 3.46,
-   "rev_est": "$828.63M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $3,46, doanh thu $828,63M. Điểm nhìn: guide FY2027 + backlog thiết bị công nghiệp/y tế. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "WOR",
-   "name": "Worthington Enterprises, Inc.",
-   "date": "2026-12-15",
-   "when": "T3 15/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.71,
-   "rev_est": "$355.99M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 14/12. Kỳ vọng EPS $0,71, doanh thu $355,99M. Điểm nhìn: biên thép/sản phẩm tiêu dùng + guide. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "GIS",
-   "name": "General Mills, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.94,
-   "rev_est": "$4.71B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ trước mở cửa — kỳ vọng EPS $0,94, doanh thu $4,71B. Điểm nhìn: guide cả năm + biên gộp khi giá đóng 14/12 $31,42 đang sát dưới vùng Sổ 1 $32–34, cắt đóng <$30."
   }
  ],
  "playlist": {
