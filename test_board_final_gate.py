@@ -227,5 +227,29 @@ out, _ = gate(html)
 check("dividend plan heading synced", "$341,69" in out
       and "645,33" not in out and "09/12" not in out, out[:400])
 
+# 13. LOTO 🎰 pill price + vehicle đóng line follow quote book
+# (15/12: ANT pill $121,64 vs close $129,22; ANTO đóng 11/12 fossil).
+PRICES["ANTO"] = [29.64, 9.37]
+html = ('<div class="sec" id="sec-loto"><h2>LOTO</h2>'
+        '<div class="alert" data-ticker="UNH"><div class="cn-hdr">'
+        '<div class="cn-hdr-l1"><span class="cn-tk">UNH</span> · 🎰 LOTO'
+        ' · Giá <b>$385,18</b> <span class="cn-pct cn-up">+4,6%</span>'
+        ' · ⚪ TRÊN VÙNG MUA — chờ chỉnh về</div></div>'
+        '<span>🎰 UNH</span> · <span>💲 Giá $385,18</span> · '
+        'Xe 2x: ANTO $26,42 (+9,6% đóng 11/12)</div></div>')
+out, _ = gate(html)
+check("loto pill price synced", "💲 Giá $341,69" in out, out[:500])
+check("loto vehicle synced", "ANTO $29,64 (+9,4% đóng 12/12)" in out,
+      out[:600])
+
+# 14. ai36tk dash state label follows zone (15/12 VTV in-zone labelled
+# TRÊN VÙNG; AVMC below cut labelled DƯỚI VÙNG).
+html = ('<div class="sec" id="sec-lt9"><div class="alert"><b>'
+        '<span class="ai36tk">UNH</span> — $341,69 · 🛡️ Phòng thủ · '
+        '🟡 TRÊN VÙNG — trên vùng gom, chưa tới bán $370</b></div></div>')
+out, _ = gate(html)
+check("dash label in-zone", "🟢 TRONG VÙNG" in out
+      and "TRÊN VÙNG" not in out, out[:400])
+
 print(f"\n{len(fails)} FAIL" if fails else "\nALL PASS")
 sys.exit(1 if fails else 0)

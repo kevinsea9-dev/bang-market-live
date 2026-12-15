@@ -1324,6 +1324,28 @@ class FinalGate:
                         r'[−+\-]?\s*[\d.,]+%(</span>)',
                         lambda mm: mm.group(1) + pct1_vn(pc) + mm.group(2),
                         blk, count=1)
+                    if sid == "sec-loto":
+                        # 🎰 pill card under the cn header kept build-day
+                        # price (15/12: ANT pill $121,64 vs close $129,22,
+                        # KMTS $27,20 vs $24,54 in-zone). Sync it too.
+                        blk = re.sub(
+                            r'(💲 Giá )\$[\d.,]+(</span>)',
+                            lambda mm: mm.group(1) + money(px) +
+                            mm.group(2), blk, count=1)
+                        # Vehicle line "ANTO $26,42 (+9,6% đóng 11/12)"
+                        # fossilised at build day; follow the quote book.
+                        def _veh_rep(mm):
+                            vt = mm.group(1)
+                            if vt not in self.prices:
+                                return mm.group(0)
+                            vpx, vpc = self.prices[vt]
+                            return (f"{vt} {money(vpx)} "
+                                    f"({pct1_vn(vpc)} đóng "
+                                    f"{self.now.strftime('%d/%m')})")
+                        blk = re.sub(
+                            r'\b([A-Z]{2,6}) \$[\d.,]+ '
+                            r'\([+−\-][\d.,]+% đóng \d{1,2}/\d{1,2}\)',
+                            _veh_rep, blk)
                     # LOTO state label follows the synced price (14/12:
                     # PRAX closed $363,10 inside $355–370 but label kept
                     # "TRÊN VÙNG MUA" from build day; cook labels likewise).
@@ -1516,6 +1538,37 @@ class FinalGate:
         html = re.sub(
             r'(<b>([A-Z0-9.\-]+)</b>\s*—\s*)\$[\d.,]+ '
             r'\([−+\-]?\s*[\d.,]+%\)', dash_rep, html)
+        # ai36tk dash head state label (15/12: VTV $212,48 in zone
+        # $205–$215 labelled TRÊN VÙNG; FWMMX likewise, AVMC below cut
+        # labelled DƯỚI VÙNG). Price syncs elsewhere; label must follow.
+        def dash_state_rep(m):
+            t = m.group(2)
+            z = self.zones.get(t)
+            if t not in self.prices or not z or not z.get("entry"):
+                return m.group(0)
+            px = self.prices[t][0]
+            lo, hi = [float(x) for x in z["entry"][:2]]
+            cut = float(z["cut"]) if z.get("cut") else None
+            tg = targets_of(z)
+            if cut is not None and px < cut:
+                label = f"🔴 GÃY CẮT — dưới cắt {money(cut)}"
+            elif lo <= px <= hi:
+                label = "🟢 TRONG VÙNG — trong vùng gom"
+            elif px < lo:
+                label = (f"🔵 DƯỚI VÙNG — dưới vùng gom "
+                         f"{money(lo)}–{money(hi)}")
+            else:
+                label = "🟡 TRÊN VÙNG — trên vùng gom"
+                if tg:
+                    label += f", chưa tới bán {money(tg[0])}"
+            self.report["price_components"] += 1
+            return m.group(1) + label
+        html = re.sub(
+            r'(<span class="ai36tk">([A-Z0-9.\-]+)</span> — '
+            r'\$[\d.,]+ · [^<·]+· )'
+            r'(?:🟢|🟡|🔵|🔴|⚪) (?:TRÊN VÙNG|TRONG VÙNG|DƯỚI VÙNG|'
+            r'GÃY CẮT) — [^<]+',
+            dash_state_rep, html)
         # ltalloc heading with contribution div between name and price:
         # <b>SGOV</b><div class="ltaplan">💰 Góp tháng: $50</div> — $100,49 (+0,02%)
         def ltaplan_rep(m):

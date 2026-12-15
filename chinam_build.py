@@ -77,7 +77,7 @@ ARTICLE = chr(10).join([
           "là tháng của đáy (1987, 2008, 2022) → canh bắt đáy, đừng "
           "sợ đỏ. <b>Tháng 11→4</b> thường là mùa ăn, <b>nhưng năm "
           "nay chưa:</b> đèn 🔴 <b>PHÒNG THỦ</b> từ 23/10, đóng "
-          "11/12 SPY $705,29 / QQQ $640,57 vẫn dưới MA20 → phòng "
+          "15/12 SPY $688,57 / QQQ $626,53 vẫn dưới MA20 → phòng "
           "thủ trước. <b>Tháng 5→8</b> lình xình → chọn lọc, giữ vốn."),
     _card("🎯 Cơ hội đến lúc nào",
           "😨 <b>VIX &gt; 25–30</b> = hoảng loạn = lúc ngửi mùi tiền. "
