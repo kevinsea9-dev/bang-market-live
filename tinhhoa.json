@@ -14,9 +14,9 @@
    "rev_act": "C$110.0M",
    "verdict": "➖ KHÔNG CÓ EPS QUÝ",
    "guidance": "Không đưa guide FY27 riêng khi thương vụ mua Aurora đang chờ duyệt; họp cổ đông 23/12, dự kiến đóng tháng 1/2027",
-   "reaction_pct": -4.77,
-   "price_after": 0.5474,
-   "essence": "Số sơ bộ chưa kiểm toán: doanh thu ròng Q4 C$110,0M +37% YoY, cả năm kỷ lục C$339,1M +31% nhưng ~3% dưới mục tiêu C$350M; Adj. EBITDA Q4 C$10,2M chỉ +4%, FCF Q4 +C$17,3M kỷ lục; lãi ròng cả năm C$115,9M chủ yếu lãi phi tiền mặt C$122M. Không công bố EPS quý để so kỳ vọng $0,05. Đóng 16/12 $0,5474, -4,77% so đóng 15/12 $0,5748. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+   "reaction_pct": 0.87,
+   "price_after": 0.58,
+   "essence": "Số sơ bộ chưa kiểm toán: doanh thu ròng Q4 C$110,0M +37% YoY, cả năm kỷ lục C$339,1M +31% nhưng ~3% dưới mục tiêu C$350M; Adj. EBITDA Q4 C$10,2M chỉ +4%, FCF Q4 +C$17,3M kỷ lục; lãi ròng cả năm C$115,9M chủ yếu lãi phi tiền mặt C$122M. Không công bố EPS quý để so kỳ vọng $0,05. Đóng 16/12 $0,5474 (-4,8% so đóng 15/12 $0,5750); after-hours $0,58 lúc 15:32 PT 16/12, +0,87% so đóng 15/12 (thanh khoản mỏng). Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "JBL",
@@ -50,9 +50,9 @@
    "rev_act": "$1.16B",
    "verdict": "BEAT",
    "guidance": "FY27: tăng trưởng doanh thu hữu cơ 3–5%, EPS điều chỉnh $4,90–5,20 (FY26 $4,70)",
-   "reaction_pct": 0.8,
-   "price_after": 100.0,
-   "essence": "EPS điều chỉnh Q4 $1,03 vs kỳ vọng $0,97, doanh thu $1.163,5M vs $1,11B — beat cả hai; cả năm doanh thu kỷ lục $4,85B +7,5%. Premarket $100,00 lúc ~05:22 PT 16/12, +0,8% so đóng 15/12 $99,21 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
+   "reaction_pct": -3.43,
+   "price_after": 95.81,
+   "essence": "EPS điều chỉnh Q4 $1,03 vs kỳ vọng $0,97, doanh thu $1.163,5M vs $1,11B — beat cả hai; cả năm doanh thu kỷ lục $4,85B +7,5%. Đóng 16/12 $95,81, -3,43% so đóng 15/12 $99,21; tick after-hours cuối $95,81 lúc 14:22 PT 16/12 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "ABM",
@@ -86,9 +86,9 @@
    "rev_act": "$7.65B",
    "verdict": "MISS",
    "guidance": "Q1 FY27: giao ~15.500 căn, đơn mới ~16.000, biên gộp ~11%, giá bán TB ~$350.000; cả năm FY27 giao ~70.000 căn (guide rất hạn chế, dưới kỳ vọng)",
-   "reaction_pct": -0.82,
-   "price_after": 69.36,
-   "essence": "EPS điều chỉnh $0,79 vs kỳ vọng $1,44 (GAAP $0,06 sau $163M giảm giá tồn kho + $66M lỗ mark-to-market), doanh thu $7,65B vs $8,61B — hụt nặng cả hai, biên gộp 12,2% (14,4% trước giảm giá). After-hours $69,36 lúc 13:27 PT 16/12, -0,82% so đóng $69,93 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
+   "reaction_pct": -7.56,
+   "price_after": 64.65,
+   "essence": "EPS điều chỉnh $0,79 vs kỳ vọng $1,44 (GAAP $0,06 sau $163M giảm giá tồn kho + $66M lỗ mark-to-market), doanh thu $7,65B vs $8,61B — hụt nặng cả hai, biên gộp 12,2% (14,4% trước giảm giá). After-hours $64,65 lúc 15:38 PT 16/12, -7,56% so đóng $69,93 (thanh khoản mỏng — rơi sâu hơn nhiều so mức -0,82% lúc 13:27 PT). Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "MU",
