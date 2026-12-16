@@ -1,6 +1,72 @@
 {
  "entries": [
   {
+   "ticker": "OGI",
+   "name": "Organigram Global Inc.",
+   "date": "2026-12-16",
+   "when": "T4 16/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.05,
+   "rev_est": "$84.67M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,05 (Nasdaq; MarketBeat $0,02), doanh thu ~$84,67M. Điểm nhìn: cannabis Canada, biên + tiền mặt. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "JBL",
+   "name": "Jabil Inc.",
+   "date": "2026-12-16",
+   "when": "T4 16/12 BMO",
+   "status": "PENDING",
+   "eps_est": 4.05,
+   "rev_est": "$11.01B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS điều chỉnh $4,05 (Nasdaq GAAP $3,54), doanh thu $11,01B. Điểm nhìn: hạ tầng AI/data center + guide FY27. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "TTC",
+   "name": "The Toro Company",
+   "date": "2026-12-16",
+   "when": "T4 16/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.97,
+   "rev_est": "$1.11B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 15/12. Kỳ vọng EPS $0,97, doanh thu $1,11B. Điểm nhìn: chốt guide FY26 $4,60–4,65 + nhu cầu thiết bị sân vườn/chuyên nghiệp. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "ABM",
+   "name": "ABM Industries Incorporated",
+   "date": "2026-12-16",
+   "when": "T4 16/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.25,
+   "rev_est": "$2.37B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 15/12. Kỳ vọng EPS $1,25, doanh thu $2,37B. Điểm nhìn: biên dịch vụ cơ sở + guide FY27 đầu tiên. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "LEN",
+   "name": "Lennar Corporation",
+   "date": "2026-12-16",
+   "when": "T4 16/12 AMC",
+   "status": "PENDING",
+   "eps_est": 1.44,
+   "rev_est": "$8.61B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,44, doanh thu $8,61B. Điểm nhìn: giao 22.000–23.000 căn, biên gộp nhà ở 15,5–16% và đơn mới khi lãi vay cao. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "GIS",
+   "name": "General Mills, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.94,
+   "rev_est": "$4.71B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ trước mở cửa — kỳ vọng EPS $0,94, doanh thu $4,71B. Điểm nhìn: guide cả năm + biên gộp khi giá đóng 14/12 $31,42 đang sát dưới vùng Sổ 1 $32–34, cắt đóng <$30."
+  },
+  {
    "ticker": "VNCE",
    "name": "Vince Holding Corp.",
    "date": "2026-12-15",
@@ -112,72 +178,6 @@
    "reaction_pct": 8.82,
    "price_after": 1.48,
    "essence": "EPS GAAP Q4 $0,14 vs kỳ vọng ~$0,07, doanh thu $21,4M +26% YoY, cả năm kỷ lục $61,2M +50% và lãi hoạt động cả năm đầu tiên từ FY21. After-hours $1,48 lúc 15:52 PT 15/12, +8,82% so đóng $1,36 (thanh khoản mỏng, vốn hóa ~$62M). Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "LEN",
-   "name": "Lennar Corporation",
-   "date": "2026-12-16",
-   "when": "T4 16/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.44,
-   "rev_est": "$8.61B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,44, doanh thu $8,61B. Điểm nhìn: giao 22.000–23.000 căn, biên gộp nhà ở 15,5–16% và đơn mới khi lãi vay cao. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "OGI",
-   "name": "Organigram Global Inc.",
-   "date": "2026-12-16",
-   "when": "T4 16/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.05,
-   "rev_est": "$84.67M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,05 (Nasdaq; MarketBeat $0,02), doanh thu ~$84,67M. Điểm nhìn: cannabis Canada, biên + tiền mặt. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "JBL",
-   "name": "Jabil Inc.",
-   "date": "2026-12-16",
-   "when": "T4 16/12 BMO",
-   "status": "PENDING",
-   "eps_est": 4.05,
-   "rev_est": "$11.01B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS điều chỉnh $4,05 (Nasdaq GAAP $3,54), doanh thu $11,01B. Điểm nhìn: hạ tầng AI/data center + guide FY27. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "TTC",
-   "name": "The Toro Company",
-   "date": "2026-12-16",
-   "when": "T4 16/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.97,
-   "rev_est": "$1.11B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 15/12. Kỳ vọng EPS $0,97, doanh thu $1,11B. Điểm nhìn: chốt guide FY26 $4,60–4,65 + nhu cầu thiết bị sân vườn/chuyên nghiệp. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "ABM",
-   "name": "ABM Industries Incorporated",
-   "date": "2026-12-16",
-   "when": "T4 16/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.25,
-   "rev_est": "$2.37B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 15/12. Kỳ vọng EPS $1,25, doanh thu $2,37B. Điểm nhìn: biên dịch vụ cơ sở + guide FY27 đầu tiên. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "GIS",
-   "name": "General Mills, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.94,
-   "rev_est": "$4.71B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ trước mở cửa — kỳ vọng EPS $0,94, doanh thu $4,71B. Điểm nhìn: guide cả năm + biên gộp khi giá đóng 14/12 $31,42 đang sát dưới vùng Sổ 1 $32–34, cắt đóng <$30."
   },
   {
    "ticker": "PLAY",
