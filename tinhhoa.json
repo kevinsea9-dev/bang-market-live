@@ -5,22 +5,18 @@
    "name": "Organigram Global Inc.",
    "date": "2026-12-16",
    "when": "T4 16/12 BMO",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": 0.05,
    "rev_est": "$84.67M",
    "implied": null,
-   "note": "⏳ ĐÃ RA SỐ SƠ BỘ BMO — doanh thu ròng Q4 C$110,0M (+37% YoY), cả năm C$339,1M; EPS chưa xác minh, chờ báo cáo kiểm toán trong ngày 16/12. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "LEN",
-   "name": "Lennar Corporation",
-   "date": "2026-12-16",
-   "when": "T4 16/12 AMC",
-   "status": "PENDING",
-   "eps_est": 1.44,
-   "rev_est": "$8.61B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,44, doanh thu $8,61B. Điểm nhìn: giao 22.000–23.000 căn, biên gộp nhà ở 15,5–16% và đơn mới khi lãi vay cao. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ ĐÃ RA SỐ SƠ BỘ BMO — doanh thu ròng Q4 C$110,0M (+37% YoY), cả năm C$339,1M; EPS chưa xác minh, chờ báo cáo kiểm toán trong ngày 16/12. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": null,
+   "rev_act": "C$110.0M",
+   "verdict": "➖ KHÔNG CÓ EPS QUÝ",
+   "guidance": "Không đưa guide FY27 riêng khi thương vụ mua Aurora đang chờ duyệt; họp cổ đông 23/12, dự kiến đóng tháng 1/2027",
+   "reaction_pct": -4.77,
+   "price_after": 0.5474,
+   "essence": "Số sơ bộ chưa kiểm toán: doanh thu ròng Q4 C$110,0M +37% YoY, cả năm kỷ lục C$339,1M +31% nhưng ~3% dưới mục tiêu C$350M; Adj. EBITDA Q4 C$10,2M chỉ +4%, FCF Q4 +C$17,3M kỷ lục; lãi ròng cả năm C$115,9M chủ yếu lãi phi tiền mặt C$122M. Không công bố EPS quý để so kỳ vọng $0,05. Đóng 16/12 $0,5474, -4,77% so đóng 15/12 $0,5748. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "JBL",
@@ -77,6 +73,46 @@
    "essence": "EPS điều chỉnh $1,34 vs kỳ vọng $1,25, doanh thu kỷ lục $2,4B vs $2,37B — beat cả hai (có $0,19/cp từ điều chỉnh bảo hiểm thuận lợi). Premarket $52,00 lúc ~05:24 PT 16/12, -1,0% so đóng 15/12 $52,52 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
+   "ticker": "LEN",
+   "name": "Lennar Corporation",
+   "date": "2026-12-16",
+   "when": "T4 16/12 AMC",
+   "status": "DONE",
+   "eps_est": 1.44,
+   "rev_est": "$8.61B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,44, doanh thu $8,61B. Điểm nhìn: giao 22.000–23.000 căn, biên gộp nhà ở 15,5–16% và đơn mới khi lãi vay cao. ⚪ Chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": 0.79,
+   "rev_act": "$7.65B",
+   "verdict": "MISS",
+   "guidance": "Q1 FY27: giao ~15.500 căn, đơn mới ~16.000, biên gộp ~11%, giá bán TB ~$350.000; cả năm FY27 giao ~70.000 căn (guide rất hạn chế, dưới kỳ vọng)",
+   "reaction_pct": -0.82,
+   "price_after": 69.36,
+   "essence": "EPS điều chỉnh $0,79 vs kỳ vọng $1,44 (GAAP $0,06 sau $163M giảm giá tồn kho + $66M lỗ mark-to-market), doanh thu $7,65B vs $8,61B — hụt nặng cả hai, biên gộp 12,2% (14,4% trước giảm giá). After-hours $69,36 lúc 13:27 PT 16/12, -0,82% so đóng $69,93 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 AMC",
+   "status": "PENDING",
+   "eps_est": 38.22,
+   "rev_est": "$61.83B",
+   "implied": "±9.8%",
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh ~$38,22–38,29, doanh thu ~$61,83B (guide công ty $61,5B ±1,5B, EPS $38,15 ±1,00). Điểm nhìn: guide quý 2 + giá DRAM/HBM, biên gộp ~86,25%. Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — đóng 15/12 $743,26 trên vùng."
+  },
+  {
+   "ticker": "NKE",
+   "name": "NIKE, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.36,
+   "rev_est": "$11.13B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS ~$0,36–0,39, doanh thu ~$11,13B. Điểm nhìn: turnaround bán lẻ, doanh thu Trung Quốc + biên gộp. Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31."
+  },
+  {
    "ticker": "GIS",
    "name": "General Mills, Inc.",
    "date": "2026-12-17",
@@ -110,26 +146,26 @@
    "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS ~$1,36–1,37, doanh thu ~$3,03B. Điểm nhìn: tăng trưởng hữu cơ + guide FY27 $5,45–5,54. Vốn hóa ~$88B, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "MU",
-   "name": "Micron Technology, Inc.",
+   "ticker": "KMX",
+   "name": "CarMax, Inc.",
    "date": "2026-12-17",
-   "when": "T5 17/12 AMC",
+   "when": "T5 17/12 BMO",
    "status": "PENDING",
-   "eps_est": 38.22,
-   "rev_est": "$61.83B",
-   "implied": "±9.8%",
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh ~$38,22–38,29, doanh thu ~$61,83B (guide công ty $61,5B ±1,5B, EPS $38,15 ±1,00). Điểm nhìn: guide quý 2 + giá DRAM/HBM, biên gộp ~86,25%. Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — đóng 15/12 $743,26 trên vùng."
+   "eps_est": 0.4,
+   "rev_est": "$6.48B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 16/12. Kỳ vọng EPS $0,40 (Zacks; nguồn khác $0,42–0,45), doanh thu $6,48B (nguồn khác ~$6,62–6,68B). Điểm nhìn: doanh số xe cũ cùng cửa hàng + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "NKE",
-   "name": "NIKE, Inc.",
+   "ticker": "FDS",
+   "name": "FactSet Research Systems Inc.",
    "date": "2026-12-17",
-   "when": "T5 17/12 AMC",
+   "when": "T5 17/12 BMO",
    "status": "PENDING",
-   "eps_est": 0.36,
-   "rev_est": "$11.13B",
+   "eps_est": 5.03,
+   "rev_est": "$643.61M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS ~$0,36–0,39, doanh thu ~$11,13B. Điểm nhìn: turnaround bán lẻ, doanh thu Trung Quốc + biên gộp. Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31."
+   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 16/12. Kỳ vọng EPS điều chỉnh $5,03, doanh thu $643,61M. Điểm nhìn: tăng trưởng ASV + guide FY27 doanh thu $2,60–2,625B, EPS điều chỉnh $19,25–19,65. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "VNCE",
