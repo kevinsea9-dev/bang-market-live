@@ -2897,6 +2897,33 @@
    "promise": "Xin cấp phép tính năng tạo nhịp tim mới cho thiết bị đeo",
    "due": "chưa nêu ngày",
    "status": "open"
+  },
+  {
+   "ticker": "VNCE",
+   "who": "Brendan Hoffman (CEO Vince Holding)",
+   "said_on": "2026-12-15",
+   "source": "VNCE Q3 FY2026 release + earnings call 15/12/2026 (Business Wire/TradingView highlights)",
+   "promise": "OVO đạt doanh thu trên $100M vào tài khóa 2030 với biên adjusted EBITDA hai chữ số thấp; mở bán sỉ OVO tại Mỹ nửa sau 2027",
+   "due": "2027-H2 (bán sỉ Mỹ) / 2030 (doanh thu OVO)",
+   "status": "open"
+  },
+  {
+   "ticker": "HEI",
+   "who": "Ban lãnh đạo HEICO",
+   "said_on": "2026-12-15",
+   "source": "HEI Q4 FY2026 release 15/12/2026 (ACCESS Newswire)",
+   "promise": "Tài khóa 2027 doanh thu tăng ở cả Flight Support Group lẫn Electronic Technologies Group (không đưa con số); tiếp tục thâu tóm chọn lọc",
+   "due": "2027 (kiểm chứng từng quý FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "NDSN",
+   "who": "Sundaram Nagarajan (CEO Nordson)",
+   "said_on": "2026-12-15",
+   "source": "NDSN Q4 FY2026 release 15/12/2026 (Business Wire)",
+   "promise": "FY27 doanh thu $3.245–3.365M, EPS điều chỉnh $12,85–13,55; Contrinex đóng góp ~$55M doanh thu FY27; Q1 FY27 doanh thu $735–775M, EPS điều chỉnh $2,65–2,85",
+   "due": "2027-Q1 (Q1 FY27) / 2027 (cả năm FY27)",
+   "status": "open"
   }
  ]
 }
