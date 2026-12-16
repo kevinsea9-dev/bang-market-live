@@ -96,6 +96,24 @@
    "audio": "earnings-wor-2026-12-15.mp3"
   },
   {
+   "ticker": "GNSS",
+   "name": "Genasys Inc.",
+   "date": "2026-12-15",
+   "when": "T3 15/12 AMC",
+   "status": "DONE",
+   "eps_est": 0.07,
+   "rev_est": "$18.7M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $0,07, doanh thu $18,7M. Mã nhỏ, chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": 0.14,
+   "rev_act": "$21.4M",
+   "verdict": "BEAT",
+   "guidance": "Không đưa guide FY27; backlog 12 tháng $46,2M, tiền mặt + đầu tư ngắn hạn $5,6M",
+   "reaction_pct": 8.82,
+   "price_after": 1.48,
+   "essence": "EPS GAAP Q4 $0,14 vs kỳ vọng ~$0,07, doanh thu $21,4M +26% YoY, cả năm kỷ lục $61,2M +50% và lãi hoạt động cả năm đầu tiên từ FY21. After-hours $1,48 lúc 15:52 PT 15/12, +8,82% so đóng $1,36 (thanh khoản mỏng, vốn hóa ~$62M). Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
    "ticker": "LEN",
    "name": "Lennar Corporation",
    "date": "2026-12-16",
