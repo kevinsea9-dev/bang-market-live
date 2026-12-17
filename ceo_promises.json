@@ -2924,6 +2924,60 @@
    "promise": "FY27 doanh thu $3.245–3.365M, EPS điều chỉnh $12,85–13,55; Contrinex đóng góp ~$55M doanh thu FY27; Q1 FY27 doanh thu $735–775M, EPS điều chỉnh $2,65–2,85",
    "due": "2027-Q1 (Q1 FY27) / 2027 (cả năm FY27)",
    "status": "open"
+  },
+  {
+   "ticker": "GNSS",
+   "who": "Richard Danforth (CEO Genasys)",
+   "said_on": "2026-12-15",
+   "source": "GNSS Q4 FY2026 release + earnings call 15/12/2026 (Genasys/MarketBeat highlights)",
+   "promise": "FY27 doanh thu tiếp tục tăng, hướng tới doanh thu + adjusted EBITDA kỷ lục; backlog 12 tháng $46,2M",
+   "due": "2027 (kiểm chứng từng quý FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "OGI",
+   "who": "James Yamanaka (CEO Organigram Global)",
+   "said_on": "2026-12-16",
+   "source": "OGI Q4 FY2026 preliminary release + earnings call 16/12/2026 (Stockwatch/MarketBeat highlights)",
+   "promise": "Đóng thương vụ mua Aurora Cannabis tháng 1/2027 (họp cổ đông 23/12/2026), >C$50M synergies hàng năm đã xác định",
+   "due": "2027-01 (đóng thương vụ)",
+   "status": "open"
+  },
+  {
+   "ticker": "JBL",
+   "who": "Mike Dastoor (CEO Jabil)",
+   "said_on": "2026-12-16",
+   "source": "JBL Q1 FY2027 release + earnings call 16/12/2026 (Jabil IR/MarketBeat highlights)",
+   "promise": "FY27 doanh thu $50,4B, core EPS $22,25, biên core 6,5%, FCF điều chỉnh >$1,8B; doanh thu AI ~$27,6B (+92%); Q2 FY27 doanh thu $11,5–12,5B, core EPS $4,79–5,39",
+   "due": "2027-Q2 tài khóa (Q2 FY27) / 2027 (cả năm FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "TTC",
+   "who": "Edric Funk (CEO Toro)",
+   "said_on": "2026-12-16",
+   "source": "TTC Q4 FY2026 release + earnings call 16/12/2026 (Stockwatch/MarketBeat highlights)",
+   "promise": "FY27 tăng trưởng doanh thu hữu cơ 3–5%, adjusted EPS $4,90–5,20, biên hoạt động điều chỉnh +10–40bp; investor day tháng 6/2027",
+   "due": "2027-06 (investor day) / 2027 (cả năm FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "ABM",
+   "who": "Scott Salmirs (CEO ABM Industries)",
+   "said_on": "2026-12-16",
+   "source": "ABM Q4 FY2026 release 16/12/2026 (Globe Newswire/Morningstar)",
+   "promise": "FY27 doanh thu +4–5%, adjusted EPS $4,15–4,45; cổ tức quý $0,3225 (tăng 11%, năm thứ 59 liên tiếp tăng)",
+   "due": "2027 (kiểm chứng từng quý FY27)",
+   "status": "open"
+  },
+  {
+   "ticker": "LEN",
+   "who": "Stuart Miller (Executive Chairman/CEO Lennar)",
+   "said_on": "2026-12-16",
+   "source": "LEN Q4 FY2026 release 16/12/2026 (WSJ/Barron's/Seeking Alpha)",
+   "promise": "Q1 FY27 đơn mới ~16.000, giao ~15.500 căn, biên gộp ~11%, giá bán TB ~$350.000; FY27 giao ~70.000 căn (guide rất hạn chế)",
+   "due": "2027-Q1 tài khóa (Q1 FY27) / 2027 (cả năm FY27)",
+   "status": "open"
   }
  ]
 }
