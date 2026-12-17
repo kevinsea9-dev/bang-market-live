@@ -2955,5 +2955,56 @@
     ],
     "cut": 82,
     "note": "🎰 LOTO Tom lệnh 17/12/2026 đưa GRAL vào thay KMTS (vé KMTS gãy cắt đóng 16/12 $22,51, đã chết) — giữ rổ 5 vé. FDA duyệt Galleri 15/12/2026: xét nghiệm máu đầu tiên/duy nhất được FDA duyệt sàng lọc nhiều loại ung thư, người từ 50 tuổi, giá tự trả $949→$799. Phát hành thêm cổ phiếu $350 triệu giá $91 chốt 18/12 — giá 17/12 ~$90,5 ngồi ngay kệ phát hành, vùng mua = retest kệ $86–91 (đóng ngày duyệt 15/12 $87). Baird hạ mục tiêu $134→$125 Outperform, TD Cowen $175→$150 Buy (16–17/12). Vốn hóa ~$4 tỷ: vé nổ vừa kiểu BBIO, x2 rất khó, không phải x10. Rủi ro: bảo hiểm/Medicare chưa chắc trả tiền xét nghiệm, nghiên cứu sau duyệt bắt buộc. Tiền vé nhỏ cố định Sổ 3, coi như mất, không nạp thêm gỡ, chạy 30–50% chốt bớt lấy vốn. Cắt = ĐÓNG <$82. Không có xe 2x."
+  },
+  "ALVO": {
+    "book": "Sổ 3",
+    "entry": [
+      2.5,
+      2.9
+    ],
+    "targets": [
+      4.21,
+      6.5
+    ],
+    "tp": [
+      4.21,
+      6.5
+    ],
+    "cut": 2.35,
+    "note": "✅ FDA ĐÃ DUYỆT — GIÁ SẬP (Tom lệnh 17/12/2026 đưa bio FDA approved vào LOTO). Alvotech được FDA duyệt 3 thuốc sinh học tương tự cùng ngày 04/12/2026: Jyelei (bản sao Eylea trị bệnh mắt), Gomosdi (bản sao Simponi trị viêm khớp), Sybdensi/Fidoncy (bản sao Prolia/Xgeva trị loãng xương/ung thư xương). Giá 04/12 $4,21 rồi sập về đáy $2,445 ngày 15/12 vì tòa cấm bán tạm thời Gomosdi + nợ ròng ~$1,3 tỷ; 17/12 ~$3,12, vốn hóa ~$939 triệu. Morgan Stanley Buy mục tiêu $9. Vùng = đáy capitulation $2,50–2,90. Tiền vé nhỏ Sổ 3, không nạp thêm gỡ, chạy 30–50% chốt bớt. Cắt = ĐÓNG <$2,35. Không có xe 2x."
+  },
+  "PYPD": {
+    "book": "Sổ 3",
+    "entry": [
+      3.5,
+      3.85
+    ],
+    "targets": [
+      5.5,
+      7.25
+    ],
+    "tp": [
+      5.5,
+      7.25
+    ],
+    "cut": 3.25,
+    "note": "✅ FDA ĐÃ DUYỆT — GIÁ SẬP (Tom lệnh 17/12/2026). PolyPid: FDA duyệt Bacfenssi 24/11/2026 — keo kháng sinh bôi vết mổ giảm nhiễm trùng sau phẫu thuật ruột, thuốc đầu tiên của hãng, đối tác Azurity bán ở Mỹ từ đầu 2027, còn hơn $290 triệu tiền mốc + tiền bản quyền. Giá 17/12 ~$3,75 sát đáy 52 tuần $3,52, đỉnh $7,25 — vốn hóa rất nhỏ nên x2 dễ nhất nhóm. Rủi ro: Medicare quyết định trả thêm tiền tháng 08/2027, thanh khoản mỏng. Tiền vé nhỏ Sổ 3, không nạp thêm gỡ. Cắt = ĐÓNG <$3,25. Không có xe 2x."
+  },
+  "COGT": {
+    "book": "Sổ 3",
+    "entry": [
+      24.5,
+      27
+    ],
+    "targets": [
+      35,
+      43
+    ],
+    "tp": [
+      35,
+      43
+    ],
+    "cut": 23,
+    "note": "✅ FDA ĐÃ DUYỆT + CÒN 1 CỬA NỮA (Tom lệnh 17/12/2026). Cogent: FDA duyệt Ekitna 24/11/2026 trị ung thư mô đệm đường tiêu hóa GIST sau thuốc imatinib, 16/12 vào hướng dẫn NCCN lựa chọn ưu tiên tuyến 2. Còn cửa thứ hai: bệnh tăng dưỡng bào hệ thống, ngày quyết định 30/12/2026 dự kiến dời vì FDA đòi chương trình an toàn REMS. Giá 17/12 ~$26,93, đỉnh 52 tuần $43,39. Tiền vé nhỏ Sổ 3, không nạp thêm gỡ, chạy 30–50% chốt bớt. Cắt = ĐÓNG <$23. Không có xe 2x."
   }
 }

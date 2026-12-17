@@ -19,12 +19,17 @@ TICKERS = ["PRAX", "BBIO", "ANT", "GRAL", "ABVX"]
 
 
 def cook_rows():
-    try:
-        d = json.load(open(os.path.join(HERE, "loto_cook.json"),
-                           encoding="utf-8"))
-        return d.get("rows", [])
-    except Exception:
-        return []
+    rows = []
+    for fn, kind in (("loto_cook.json", "ĐANG NẤU"),
+                     ("loto_fda.json", "FDA DUYỆT")):
+        try:
+            d = json.load(open(os.path.join(HERE, fn),
+                               encoding="utf-8"))
+            for r in d.get("rows", []):
+                r = dict(r); r["_kind"] = kind; rows.append(r)
+        except Exception:
+            pass
+    return rows
 
 
 def fetch_pace(t, now):
@@ -148,7 +153,7 @@ def main():
             cur = "BELOW"
         else:
             cur = "ABOVE"
-        key = f"cook:{t}"
+        key = f"cook:{t}"; kind = r.get("_kind", "ĐANG NẤU")
         prev = state.get(key, {}).get("state")
         state[key] = {"state": cur, "px": px, "pace": pace,
                       "ts": now.strftime("%Y-%m-%d %H:%M PT")}
@@ -159,14 +164,14 @@ def main():
                     f"${trigger:g}")
         if cur == "PROMO":
             alerts.append(
-                f"🚀 {t} ĐANG NẤU PHÁ MỐC ${px:,.2f} lúc {now:%H:%M} "
+                f"🚀 {t} {kind} PHÁ MỐC ${px:,.2f} lúc {now:%H:%M} "
                 f"PT, tiền vào gấp {pace:.1f} lần ngày thường — THĂNG "
                 f"VÉ CHÍNH · {zone_txt}")
         elif cur == "IN":
-            alerts.append(f"🚀 {t} ĐANG NẤU VÀO VÙNG ${px:,.2f} lúc "
+            alerts.append(f"🚀 {t} {kind} VÀO VÙNG ${px:,.2f} lúc "
                           f"{now:%H:%M} PT — {zone_txt}")
         elif cur == "CUT":
-            alerts.append(f"🔻 {t} ĐANG NẤU GÃY CẮT ${px:,.2f} lúc "
+            alerts.append(f"🔻 {t} {kind} GÃY CẮT ${px:,.2f} lúc "
                           f"{now:%H:%M} PT — {zone_txt} · bỏ khỏi "
                           "nhóm nấu, không nạp thêm gỡ")
     os.makedirs(os.path.dirname(STATE), exist_ok=True)

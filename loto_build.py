@@ -65,6 +65,15 @@ def cook_rows():
     except Exception:
         return []
 
+def fda_rows():
+    """Nhóm ✅ FDA ĐÃ DUYỆT — GIÁ SẬP (Tom lệnh 17/12/2026)."""
+    try:
+        d = json.load(open(os.path.join(HERE, "loto_fda.json"),
+                           encoding="utf-8"))
+        return d.get("rows", [])
+    except Exception:
+        return []
+
 
 def money(x):
     s = f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
@@ -77,7 +86,7 @@ def pct(x):
     return ("+" if x >= 0 else "−") + f"{abs(x):.1f}".replace(".", ",") + "%"
 
 
-def block(t, px, pc, pace, drug, note, veh, z, cook=False, trigger=None):
+def block(t, px, pc, pace, drug, note, veh, z, cook=False, trigger=None, fda=False):
     lo, hi = [float(v) for v in z["entry"][:2]]
     t1, t2 = [float(v) for v in z["targets"][:2]]
     cut = float(z["cut"])
@@ -153,12 +162,14 @@ def block(t, px, pc, pace, drug, note, veh, z, cook=False, trigger=None):
         '<span class="pb-step"><span class="pb-step-name">🚀 TRÚNG LỚN'
         '</span><span class="pb-step-cap">Đủ 100% · chốt bớt lấy vốn'
         '</span></span></div>')
-    badge = ('🚀 ĐANG NẤU KIỂU MRNA/SMMT · Sổ 3 · chưa phải vé chính'
+    badge = ('✅ FDA ĐÃ DUYỆT — GIÁ SẬP VỀ ĐÁY · Sổ 3 · tiền vé nhỏ'
+             if fda else
+             '🚀 ĐANG NẤU KIỂU MRNA/SMMT · Sổ 3 · chưa phải vé chính'
              if cook else
              '🎰 VÉ SỐ X2–X10 · Sổ 3 · tiền vé nhỏ, coi như mất')
-    grp = '🚀 ĐANG NẤU' if cook else '🎰 LOTO'
+    grp = '✅ FDA DUYỆT' if fda else '🚀 ĐANG NẤU' if cook else '🎰 LOTO'
     trig = (f' · Mốc thăng vé {money(trigger)} + tiền vào gấp 1,5 lần'
-            if cook and trigger else '')
+            if (cook or fda) and trigger else '')
     return (
         f'<div class="alert gemblock pb-block" data-ticker="{t}" '
         f'data-lo="{lo}" data-hi="{hi}" data-cut="{cut}" '
@@ -210,6 +221,25 @@ def render():
             'chính và reo chuông. Gãy cắt là bỏ. Không ai cam kết '
             'nhân đôi, nhân mười.</div>'
             + cook + '<!-- /LOTO-COOK -->')
+    fda = "".join(
+        block(r["ticker"], r["px"], r["pc"], r.get("pace"), r["drug"],
+              r["note"], r.get("veh"), zones[r["ticker"]], fda=True,
+              trigger=r.get("trigger"))
+        for r in fda_rows() if r["ticker"] in zones)
+    if fda:
+        blocks += (
+            '<!-- LOTO-FDA -->'
+            '<div class="pb-group-h" style="margin-top:14px">'
+            '✅ FDA ĐÃ DUYỆT — GIÁ SẬP VỀ ĐÁY, CHỜ TIỀN THẬT</div>'
+            '<div class="alert secdef" style="border-left:5px solid '
+            '#4ade80;background:rgba(74,222,128,.10);font-size:14px;'
+            'line-height:1.5">✅ <b>FDA ĐÃ DUYỆT</b> — rủi ro bị từ chối '
+            'đã qua, nhưng giá sập về gần đáy sau tin vì bán tin tốt, '
+            'phát hành thêm cổ phiếu hoặc kiện tụng. Cửa chính là '
+            '<b>x2 từ đáy</b> khi doanh thu bán thuốc chứng minh được, '
+            'không hứa x10. Phá mốc kèm tiền vào gấp 1,5 lần mới thăng '
+            'vé chính. Gãy cắt là bỏ.</div>'
+            + fda + '<!-- /LOTO-FDA -->')
     return ('<!-- LOTO-AUTO -->'
             '<div class="boomradar"><div class="pb-group-h">'
             '🎰 LOTO X2–X10 — TRÚNG LỚN</div>'
@@ -286,7 +316,8 @@ def ensure_loto(html):
     còn nguyên thì không đụng (giữ giá đã đồng bộ); thiếu là dựng lại
     nguyên mục từ builder. Idempotent."""
     if ('id="sec-loto"' in html and 'muc.html?s=sec-loto' in html
-            and (not cook_rows() or 'LOTO-COOK' in html)):
+            and (not cook_rows() or 'LOTO-COOK' in html)
+            and (not fda_rows() or 'LOTO-FDA' in html)):
         return html
     return apply(html)
 
