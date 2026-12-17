@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "MU",
-   "name": "Micron Technology, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 AMC",
-   "status": "PENDING",
-   "eps_est": 38.22,
-   "rev_est": "$61.83B",
-   "implied": "±9.8%",
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh ~$38,22–38,29, doanh thu ~$61,83B (guide công ty $61,5B ±1,5B, EPS $38,15 ±1,00). Điểm nhìn: guide quý 2 + giá DRAM/HBM, biên gộp ~86,25%. Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — đóng 15/12 $743,26 trên vùng."
-  },
-  {
    "ticker": "NKE",
    "name": "NIKE, Inc.",
    "date": "2026-12-17",
@@ -111,6 +100,24 @@
    "reaction_pct": 4.46,
    "price_after": 316.0,
    "essence": "EPS điều chỉnh $5,25 vs kỳ vọng $5,03 (GAAP $4,76), doanh thu $643,8M vs $643,61M (+5,9% YoY, hữu cơ +6,1%), ASV hữu cơ +7,0% — beat cả hai. Premarket $316,00 lúc 05:22 PT 17/12, +4,46% so đóng 16/12 $302,51 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 AMC",
+   "status": "DONE",
+   "eps_est": 38.22,
+   "rev_est": "$61.83B",
+   "implied": "±9.8%",
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh ~$38,22–38,29, doanh thu ~$61,83B (guide công ty $61,5B ±1,5B, EPS $38,15 ±1,00). Điểm nhìn: guide quý 2 + giá DRAM/HBM, biên gộp ~86,25%. Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — đóng 15/12 $743,26 trên vùng.",
+   "eps_act": 39.93,
+   "rev_act": "$63.61B",
+   "verdict": "BEAT",
+   "reaction_pct": -2.6,
+   "price_after": 837.42,
+   "guidance": "",
+   "essence": "EPS điều chỉnh $39,93 vs kỳ vọng $38,22, doanh thu $63,61B vs $61,83B (+366% YoY) — beat cả hai, kỷ lục quý. After-hours $837,42 lúc 13:06 PT 17/12, -2,60% so đóng $859,81 (thanh khoản mỏng). Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — giá trên vùng, sát chốt 2, không lọt vùng."
   },
   {
    "ticker": "DRI",
