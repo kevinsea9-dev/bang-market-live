@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "NKE",
-   "name": "NIKE, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.36,
-   "rev_est": "$11.13B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS ~$0,36–0,39, doanh thu ~$11,13B. Điểm nhìn: turnaround bán lẻ, doanh thu Trung Quốc + biên gộp. Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31."
-  },
-  {
    "ticker": "GIS",
    "name": "General Mills, Inc.",
    "date": "2026-12-17",
@@ -102,6 +91,24 @@
    "essence": "EPS điều chỉnh $5,25 vs kỳ vọng $5,03 (GAAP $4,76), doanh thu $643,8M vs $643,61M (+5,9% YoY, hữu cơ +6,1%), ASV hữu cơ +7,0% — beat cả hai. Premarket $316,00 lúc 05:22 PT 17/12, +4,46% so đóng 16/12 $302,51 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
+   "ticker": "NKE",
+   "name": "NIKE, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 AMC",
+   "status": "DONE",
+   "eps_est": 0.36,
+   "rev_est": "$11.13B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS ~$0,36–0,39, doanh thu ~$11,13B. Điểm nhìn: turnaround bán lẻ, doanh thu Trung Quốc + biên gộp. Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31.",
+   "eps_act": 0.37,
+   "rev_act": "$11.02B",
+   "verdict": "MIXED",
+   "guidance": "Giữ nguyên guide FY27: doanh thu giảm high-single-digit, biên điều hành điều chỉnh ~6%, EPS điều chỉnh $1,15–1,35",
+   "reaction_pct": -2.23,
+   "price_after": 33.25,
+   "essence": "EPS $0,37 vs kỳ vọng $0,36 trong file (consensus LSEG khác ~$0,38–0,39), doanh thu $11,02B vs $11,13B (-11% YoY, Greater China -29%), biên gộp 40,8% +20bp, thuế 31,5% kéo EPS — doanh thu hụt, không phải beat cả hai. After-hours $33,25 lúc 13:38 PT 17/12, -2,23% so đóng $34,01 (thanh khoản mỏng). Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31 — giá AH dưới mép dưới vùng, còn trên cắt."
+  },
+  {
    "ticker": "MU",
    "name": "Micron Technology, Inc.",
    "date": "2026-12-17",
@@ -114,10 +121,10 @@
    "eps_act": 39.93,
    "rev_act": "$63.61B",
    "verdict": "BEAT",
-   "reaction_pct": -2.6,
-   "price_after": 837.42,
-   "guidance": "",
-   "essence": "EPS điều chỉnh $39,93 vs kỳ vọng $38,22, doanh thu $63,61B vs $61,83B (+366% YoY) — beat cả hai, kỷ lục quý. After-hours $837,42 lúc 13:06 PT 17/12, -2,60% so đóng $859,81 (thanh khoản mỏng). Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — giá trên vùng, sát chốt 2, không lọt vùng."
+   "reaction_pct": -5.29,
+   "price_after": 814.3,
+   "guidance": "Guide FQ2-27 kỷ lục mới: doanh thu $68,0B ±1,5B, biên gộp ~87%, EPS điều chỉnh $43,50 ±1,00; tăng mua lại cổ phiếu thêm $36B",
+   "essence": "EPS điều chỉnh $39,93 vs kỳ vọng $38,22, doanh thu $63,61B vs $61,83B (+366% YoY) — beat cả hai, kỷ lục quý, guide FQ2-27 $68B. After-hours $814,30 lúc 13:38 PT 17/12, -5,29% so đóng $859,81 (thanh khoản mỏng; chốt lời sau phiên +7,24%). Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — giá trên vùng, số đẹp đã chạy, canh retest không đuổi."
   },
   {
    "ticker": "DRI",
