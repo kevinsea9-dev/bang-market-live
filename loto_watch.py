@@ -21,7 +21,8 @@ TICKERS = ["PRAX", "BBIO", "ANT", "GRAL", "ABVX"]
 def cook_rows():
     rows = []
     for fn, kind in (("loto_cook.json", "ĐANG NẤU"),
-                     ("loto_fda.json", "FDA DUYỆT")):
+                     ("loto_fda.json", "FDA DUYỆT"),
+                     ("loto_hunt.json", "ĐANG SĂN")):
         try:
             d = json.load(open(os.path.join(HERE, fn),
                                encoding="utf-8"))
