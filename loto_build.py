@@ -38,11 +38,14 @@ ROWS = [
      "Chỉ tính sau ngày mở khóa 15/12: giá chỉnh về vùng mà giữ "
      "được mới đẹp. Thủng cắt là kèo chết.",
      "ANTO $26,42 (+9,6% đóng 11/12) · ANTC $35,17 (+9,8% đóng 11/12)"),
-    ("KMTS", 27.20, 2.29, 1.15,
-     "🩺 Thiết bị y tế đeo theo dõi tim · báo cáo kết quả sau "
-     "đóng cửa thứ Hai 14/12/2026",
-     "Công ty nhỏ nhất rổ, doanh thu kỳ vọng tăng mạnh. "
-     "Hụt doanh thu là rơi mạnh.", None),
+    ("GRAL", 90.49, -8.9, 4.5,
+     "🩸 Galleri — xét nghiệm máu sàng lọc nhiều loại ung thư, "
+     "FDA ĐÃ DUYỆT 15/12/2026, đầu tiên và duy nhất · người từ "
+     "50 tuổi · giá tự trả $799",
+     "Tom lệnh 17/12 đưa vào thay KMTS (vé đã gãy cắt). Giá ngồi "
+     "ngay kệ phát hành thêm $91 — vùng mua là retest kệ này. "
+     "Vốn hóa ~$4 tỷ nên vé nổ vừa, x2 rất khó. Bảo hiểm chưa "
+     "chắc trả tiền xét nghiệm là rủi ro lớn nhất.", None),
     ("ABVX", 72.00, 0.11, 0.52,
      "💊 Obefazimod — trị viêm loét đại tràng · nộp hồ sơ FDA "
      "cuối 12/2026 · kết quả dự kiến 14/12 (chưa xác minh)",

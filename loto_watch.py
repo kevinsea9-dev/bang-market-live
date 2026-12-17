@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.expanduser(
     "~/workspace/goals/watchlist-l-t-s-ng-h-ng-ng-y/hidden_files/"
     "loto_watch_state.json")
-TICKERS = ["PRAX", "BBIO", "ANT", "KMTS", "ABVX"]
+TICKERS = ["PRAX", "BBIO", "ANT", "GRAL", "ABVX"]
 
 
 def cook_rows():
