@@ -1,6 +1,83 @@
 {
  "entries": [
   {
+   "ticker": "GIS",
+   "name": "General Mills, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.94,
+   "rev_est": "$4.71B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ trước mở cửa — kỳ vọng EPS $0,94, doanh thu $4,71B. Điểm nhìn: guide cả năm + biên gộp khi giá đóng 14/12 $31,42 đang sát dưới vùng Sổ 1 $32–34, cắt đóng <$30."
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "date": "2026-12-17",
+   "when": "T5 17/12 BMO",
+   "status": "PENDING",
+   "eps_est": 3.9,
+   "rev_est": "$19.39B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS ~$3,90–3,94, doanh thu ~$19,39B. Điểm nhìn: đơn đặt hàng AI + guide cả năm. Vốn hóa ~$157B, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CTAS",
+   "name": "Cintas Corporation",
+   "date": "2026-12-17",
+   "when": "T5 17/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.36,
+   "rev_est": "$3.03B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS ~$1,36–1,37, doanh thu ~$3,03B. Điểm nhìn: tăng trưởng hữu cơ + guide FY27 $5,45–5,54. Vốn hóa ~$88B, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "KMX",
+   "name": "CarMax, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.4,
+   "rev_est": "$6.48B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 16/12. Kỳ vọng EPS $0,40 (Zacks; nguồn khác $0,42–0,45), doanh thu $6,48B (nguồn khác ~$6,62–6,68B). Điểm nhìn: doanh số xe cũ cùng cửa hàng + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "FDS",
+   "name": "FactSet Research Systems Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 BMO",
+   "status": "PENDING",
+   "eps_est": 5.03,
+   "rev_est": "$643.61M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 16/12. Kỳ vọng EPS điều chỉnh $5,03, doanh thu $643,61M. Điểm nhìn: tăng trưởng ASV + guide FY27 doanh thu $2,60–2,625B, EPS điều chỉnh $19,25–19,65. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 AMC",
+   "status": "PENDING",
+   "eps_est": 38.22,
+   "rev_est": "$61.83B",
+   "implied": "±9.8%",
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh ~$38,22–38,29, doanh thu ~$61,83B (guide công ty $61,5B ±1,5B, EPS $38,15 ±1,00). Điểm nhìn: guide quý 2 + giá DRAM/HBM, biên gộp ~86,25%. Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — đóng 15/12 $743,26 trên vùng."
+  },
+  {
+   "ticker": "NKE",
+   "name": "NIKE, Inc.",
+   "date": "2026-12-17",
+   "when": "T5 17/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.36,
+   "rev_est": "$11.13B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS ~$0,36–0,39, doanh thu ~$11,13B. Điểm nhìn: turnaround bán lẻ, doanh thu Trung Quốc + biên gộp. Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31."
+  },
+  {
    "ticker": "OGI",
    "name": "Organigram Global Inc.",
    "date": "2026-12-16",
@@ -94,83 +171,6 @@
    "price_after": 64.65,
    "essence": "EPS điều chỉnh $0,79 vs kỳ vọng $1,44 (GAAP $0,06 sau $163M giảm giá tồn kho + $66M lỗ mark-to-market), doanh thu $7,65B vs $8,61B — hụt nặng cả hai, biên gộp 12,2% (14,4% trước giảm giá). After-hours $64,65 lúc 15:38 PT 16/12, -7,56% so đóng $69,93 (thanh khoản mỏng — rơi sâu hơn nhiều so mức -0,82% lúc 13:27 PT). Chưa có vùng duyệt — chỉ theo dõi.",
    "audio": "earnings-len-2026-12-16.mp3"
-  },
-  {
-   "ticker": "MU",
-   "name": "Micron Technology, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 AMC",
-   "status": "PENDING",
-   "eps_est": 38.22,
-   "rev_est": "$61.83B",
-   "implied": "±9.8%",
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh ~$38,22–38,29, doanh thu ~$61,83B (guide công ty $61,5B ±1,5B, EPS $38,15 ±1,00). Điểm nhìn: guide quý 2 + giá DRAM/HBM, biên gộp ~86,25%. Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — đóng 15/12 $743,26 trên vùng."
-  },
-  {
-   "ticker": "NKE",
-   "name": "NIKE, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.36,
-   "rev_est": "$11.13B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS ~$0,36–0,39, doanh thu ~$11,13B. Điểm nhìn: turnaround bán lẻ, doanh thu Trung Quốc + biên gộp. Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31."
-  },
-  {
-   "ticker": "GIS",
-   "name": "General Mills, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.94,
-   "rev_est": "$4.71B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ trước mở cửa — kỳ vọng EPS $0,94, doanh thu $4,71B. Điểm nhìn: guide cả năm + biên gộp khi giá đóng 14/12 $31,42 đang sát dưới vùng Sổ 1 $32–34, cắt đóng <$30."
-  },
-  {
-   "ticker": "ACN",
-   "name": "Accenture plc",
-   "date": "2026-12-17",
-   "when": "T5 17/12 BMO",
-   "status": "PENDING",
-   "eps_est": 3.9,
-   "rev_est": "$19.39B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS ~$3,90–3,94, doanh thu ~$19,39B. Điểm nhìn: đơn đặt hàng AI + guide cả năm. Vốn hóa ~$157B, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "CTAS",
-   "name": "Cintas Corporation",
-   "date": "2026-12-17",
-   "when": "T5 17/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.36,
-   "rev_est": "$3.03B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS ~$1,36–1,37, doanh thu ~$3,03B. Điểm nhìn: tăng trưởng hữu cơ + guide FY27 $5,45–5,54. Vốn hóa ~$88B, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "KMX",
-   "name": "CarMax, Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.4,
-   "rev_est": "$6.48B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 16/12. Kỳ vọng EPS $0,40 (Zacks; nguồn khác $0,42–0,45), doanh thu $6,48B (nguồn khác ~$6,62–6,68B). Điểm nhìn: doanh số xe cũ cùng cửa hàng + biên lợi nhuận. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "FDS",
-   "name": "FactSet Research Systems Inc.",
-   "date": "2026-12-17",
-   "when": "T5 17/12 BMO",
-   "status": "PENDING",
-   "eps_est": 5.03,
-   "rev_est": "$643.61M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — nạp trước tối 16/12. Kỳ vọng EPS điều chỉnh $5,03, doanh thu $643,61M. Điểm nhìn: tăng trưởng ASV + guide FY27 doanh thu $2,60–2,625B, EPS điều chỉnh $19,25–19,65. ⚪ Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "VNCE",
