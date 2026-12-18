@@ -1813,6 +1813,19 @@ def prune_old_alerts(h):
             _lt_e = len(h)
         _lt_seg = h[_lt_s:_lt_e]
         h = h[:_lt_s] + '@@SEC-LOTO-KEEP@@' + h[_lt_e:]
+    # VÁ 18/12 (🌳 sec-lt17 mục riêng 17 mã Long Term — ngày trong khối là
+    # ngày đóng/lợi tức nghiên cứu, không phải hạn alert): miễn trừ quét
+    # theo ngày như sec-loto, tách cả mục ra rồi gắn lại nguyên vẹn.
+    _l17_seg = ''
+    _l17_s = h.find('<div class="sec" id="sec-lt17">')
+    if _l17_s != -1:
+        _l17_e = h.find('<div class="sec" id=', _l17_s + 10)
+        if _l17_e == -1:
+            _l17_e = h.find('<div class="footer"', _l17_s + 10)
+        if _l17_e == -1:
+            _l17_e = len(h)
+        _l17_seg = h[_l17_s:_l17_e]
+        h = h[:_l17_s] + '@@SEC-LT17-KEEP@@' + h[_l17_e:]
     _rd_seg = ''
     _rd_s = h.find('<div class="sec" id="sec-radar">')
     if _rd_s != -1:
@@ -2025,6 +2038,8 @@ def prune_old_alerts(h):
         h = h.replace('@@WHALE-AUTO-KEEP@@', _wh_seg, 1)
     if _rd_seg:
         h = h.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
+    if _l17_seg:
+        h = h.replace('@@SEC-LT17-KEEP@@', _l17_seg, 1)
     if _lt_seg:
         h = h.replace('@@SEC-LOTO-KEEP@@', _lt_seg, 1)
     if _gv_seg:

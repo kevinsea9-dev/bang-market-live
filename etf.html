@@ -105,12 +105,6 @@ li{margin-bottom:6px}
 .footer{text-align:center;color:#bccbe4;font-size:12px;margin:18px 0 8px;line-height:1.6}
 .note{font-size:13px;color:#a9bcd6}
 .spark{display:inline-block;vertical-align:middle;margin-left:8px}
-#pinGate{position:fixed;inset:0;background:#0b1220;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-#pinGate .box{background:#131c2e;border:1px solid #2c3d5f;border-radius:16px;padding:28px 24px;max-width:340px;width:100%;text-align:center}
-#pinGate h2{font-size:20px;margin-bottom:6px}
-#pinGate input{font-size:22px;letter-spacing:8px;text-align:center;width:100%;padding:12px;margin:14px 0;border-radius:10px;border:1px solid #2c3d5f;background:#0b1220;color:#e8edf5}
-#pinGate button{background:#1d4ed8;color:#fff;border:none;font-size:16px;font-weight:700;padding:12px;width:100%;border-radius:10px;cursor:pointer}
-#pinGate .err{color:#f87171;font-size:13px;min-height:20px;margin-top:8px}
 #sec-hot .alert.hot{animation:hotBlink 3.0s ease-in-out infinite;border-left:4px solid #ef4444;box-shadow:0 0 8px rgba(239,68,68,.3)}
 @keyframes hotBlink{0%,100%{background:#131c2e;box-shadow:0 0 8px rgba(239,68,68,.3);transform:scale(1)}50%{background:#4a1414;box-shadow:0 0 20px rgba(239,68,68,.8);transform:scale(1.01)}}
 .guide p{margin:6px 0;line-height:1.5}.guide .keyline{background:#fff8e1;border-left:4px solid #f9a825;padding:8px 10px}.guide .disclaimer{color:#888;font-size:12px}
@@ -127,15 +121,7 @@ li{margin-bottom:6px}
 .lta-chip{display:block;border-radius:10px;padding:10px 12px;font-size:17px;font-weight:800;color:#fff;margin:4px 0 8px;line-height:1.35}.lta-chip-g{background:#16a34a}.lta-chip-b{background:#2563eb;animation:ltaChipB 3.0s steps(1,end) infinite}.lta-chip-r{background:#dc2626;animation:ltaChipR 2.8s steps(1,end) infinite}@keyframes ltaChipG{0%,55%{background:#16a34a;box-shadow:0 0 18px rgba(34,197,94,.65)}56%,100%{background:#14532d;box-shadow:none}}@keyframes ltaChipB{0%,55%{background:#2563eb;box-shadow:0 0 18px rgba(59,130,246,.65)}56%,100%{background:#172554;box-shadow:none}}@keyframes ltaChipR{0%,55%{background:#dc2626;box-shadow:0 0 20px rgba(239,68,68,.75)}56%,100%{background:#7f1d1d;box-shadow:none}}.zchip{display:block;border-radius:10px;padding:9px 12px;font-size:16px;font-weight:800;color:#fff;line-height:1.35}.zchip-g{background:#16a34a;animation:ltaChipG 3.2s steps(1,end) infinite}.zchip-r{background:#dc2626;animation:ltaChipR 2.8s steps(1,end) infinite}.zchip-y{background:#d97706}.zchip-n{background:#334155}@keyframes zChipY{0%,55%{background:#d97706;box-shadow:0 0 14px rgba(245,158,11,.55)}56%,100%{background:#78350f;box-shadow:none}}tr.zchip-row td{padding:5px 6px 1px}.lta-zb,.lta-zg,.lta-zr{display:inline-block;padding:1px 8px;border-radius:9px;font-weight:700}.lta-zb{background:#2563eb;color:#fff}.lta-zg{background:#16a34a;color:#fff}.lta-zr{background:#dc2626;color:#fff}.lta-row-b .lta-zb{animation:ltaChipB 3.0s steps(1,end) infinite;color:#fff}.lta-row-g .lta-zg{color:#fff}.lta-row-r .lta-zr{animation:ltaChipR 2.8s steps(1,end) infinite;color:#fff}.lta-row-b .lta-seg-b{animation:ltaChipB 3.0s steps(1,end) infinite}.lta-row-g .lta-seg-g{animation:none}.lta-row-r .lta-seg-r{animation:ltaChipR 2.8s steps(1,end) infinite}.mucstrip{border:2px solid #3b82f6;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:rgba(59,130,246,.10)}.mucstrip-count{font-weight:800;font-size:16px}.mucstrip-hot{margin-top:8px;background:#dc2626;color:#fff;font-weight:800;border-radius:10px;padding:9px 12px;animation:ltaChipR 2.8s steps(1,end) infinite}.mucstrip-blue{background:#2563eb;animation:ltaChipB 3.0s steps(1,end) infinite}/* 🟡 CHIP VÀNG TÊN MÃ — đồng bộ bảng chính (bổ sung 26/11: trang này thiếu luật này nên tên mã ở Long Term không highlight như mục Cổ tức) */.ai36tk{background:linear-gradient(180deg,#ffe066,#f5c518);color:#111;padding:1px 7px;border-radius:5px;font-weight:800}</style>
 </head>
 <body>
-<div id="pinGate">
-  <div class="box">
-    <h2>🔐 Bảng Market Live</h2>
-    <div class="sub">Khu vực test riêng của Tom — nhập mã vào cửa</div>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
-    <button onclick="checkPin()">Mở bảng</button>
-    <div class="err" id="pinErr"></div>
-  </div>
-</div>
+<!-- PIN-GATE-OFF 18/12: Tom đã gỡ PIN 19/11, etf.html còn sót cổng -->
 <div class="etf-shell">
   <div class="etf-head">
     <div class="ttl">🌳 LONG TERM 10–20 NĂM — KHUNG 17 MÃ + ETF SỔ 1</div>
@@ -147,18 +133,6 @@ li{margin-bottom:6px}
   <div style="margin:12px 0"><a class="homebtn" href="./">🏠 VỀ BẢNG CHÍNH</a></div>
 </div>
 <script>
-var BOARD_PIN='045679';
-function checkPin(){
-  var v=document.getElementById('pinInput').value.trim();
-  if(v===BOARD_PIN){
-    localStorage.setItem('boardPinOk2','1');
-    document.getElementById('pinGate').style.display='none';
-    loadEtf();
-  }else{
-    document.getElementById('pinErr').textContent='Mã chưa đúng — thử lại nhé';
-    document.getElementById('pinInput').value='';
-  }
-}
 var lastV=null;
 function buildStrip(box){
   var chips=box.querySelectorAll('.zchip,.lta-chip');
@@ -183,13 +157,15 @@ function buildStrip(box){
 function loadEtf(){
   fetch('index.html?cb='+Date.now()).then(function(r){return r.text();}).then(function(t){
     var doc=new DOMParser().parseFromString(t,'text/html');
+    var s17=doc.getElementById('sec-lt17');
     var sA=doc.getElementById('sec-ltalloc');
     var s9=doc.getElementById('sec-lt9');
     var s16=doc.getElementById('sec-etf16');
     var sec=doc.getElementById('sec-etf');
     var html='';
+    if(s17){ html+=s17.outerHTML; }
     if(sA){ html+=sA.outerHTML; }
-    if(s9){ html+=s9.outerHTML; }
+    if(s9 && !s17){ html+=s9.outerHTML; }
     if(s16){
       var CORE9=['AVMC','DFAI','DFAW','DIDO','FWMMX','STXF','STXT','VTV','VUG'];
       s16.querySelectorAll('.alert').forEach(function(a){
@@ -197,7 +173,7 @@ function loadEtf(){
         if(b && CORE9.indexOf(b.textContent.trim())>=0){ a.remove(); }
       });
       var h2=s16.querySelector('h2');
-      if(h2){ h2.textContent='🎯 17 MÃ LONG TERM — XEM KHUNG RIÊNG Ở MỤC 🌳 LONG TERM NGAY PHÍA TRÊN'; }
+      if(h2){ h2.textContent='🎯 17 MÃ LONG TERM — XEM MỤC RIÊNG 🌳 LONG TERM 17 MÃ Ở TRÊN'; }
       html+=s16.outerHTML;
     }
     if(sec){ html+=sec.outerHTML; }
@@ -212,22 +188,16 @@ function loadEtf(){
   });
 }
 (function(){
-  if(localStorage.getItem('boardPinOk2')==='1'){
-    var g=document.getElementById('pinGate'); if(g) g.style.display='none';
-    loadEtf();
-  }else{
-    var inp=document.getElementById('pinInput');
-    if(inp) inp.addEventListener('keydown',function(e){if(e.key==='Enter')checkPin();});
-  }
+  loadEtf();
   setInterval(function(){
-    if(localStorage.getItem('boardPinOk2')!=='1') return;
+    
     fetch('version.json?cb='+Date.now()).then(function(r){return r.json();}).then(function(j){
       if(lastV && j.v!==lastV){ loadEtf(); }
       lastV=j.v;
     }).catch(function(){});
   },60000);
   document.addEventListener('visibilitychange',function(){
-    if(!document.hidden && localStorage.getItem('boardPinOk2')==='1') loadEtf();
+    if(!document.hidden) loadEtf();
   });
 })();
 </script>
