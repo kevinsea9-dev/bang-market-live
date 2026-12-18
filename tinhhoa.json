@@ -1,6 +1,39 @@
 {
  "entries": [
   {
+   "ticker": "DRI",
+   "name": "Darden Restaurants, Inc.",
+   "date": "2026-12-18",
+   "when": "T6 18/12 BMO",
+   "status": "PENDING",
+   "eps_est": 2.26,
+   "rev_est": "$3.27B",
+   "implied": "±5.2%",
+   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $2,26, doanh thu $3,27B, biến động hàm ý ±5,2%. Điểm nhìn: doanh số cùng nhà hàng (Olive Garden/LongHorn) + guide FY27. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CCL",
+   "name": "Carnival Corporation Ltd.",
+   "date": "2026-12-18",
+   "when": "T6 18/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.23,
+   "rev_est": "$6.50B",
+   "implied": "±6.2%",
+   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $0,23, doanh thu $6,50B, biến động hàm ý ±6,2%. Điểm nhìn: đặt chỗ/giá vé du thuyền + outlook FY27 đầu tiên. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "FDX",
+   "name": "FedEx Corporation",
+   "date": "2026-12-18",
+   "when": "T6 18/12 AMC",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS/doanh thu chưa xác minh trong lượt sáng 18/12, không bịa số. Điểm nhìn: khối lượng gói hàng mùa lễ + guide cả năm. Vốn hóa ~$73B, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
    "ticker": "GIS",
    "name": "General Mills, Inc.",
    "date": "2026-12-17",
@@ -150,28 +183,6 @@
    "guidance": "Guide FQ2-27 kỷ lục mới: doanh thu $68,0B ±1,5B, biên gộp ~87%, EPS điều chỉnh $43,50 ±1,00; tăng mua lại cổ phiếu thêm $36B",
    "essence": "EPS điều chỉnh $39,93 vs kỳ vọng $38,22, doanh thu $63,61B vs $61,83B (+366% YoY) — beat cả hai, kỷ lục quý, guide FQ2-27 $68B. After-hours $803,00 lúc 16:59 PT 17/12, -6,61% so đóng $859,81 (thanh khoản mỏng; bán tin sau phiên +7,24%, vẫn trên chốt 1 $780). Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — giá trên vùng, số đẹp đã chạy, canh retest không đuổi.",
    "audio": "earnings-mu-2026-12-17.mp3"
-  },
-  {
-   "ticker": "DRI",
-   "name": "Darden Restaurants, Inc.",
-   "date": "2026-12-18",
-   "when": "T6 18/12 BMO",
-   "status": "PENDING",
-   "eps_est": 2.26,
-   "rev_est": "$3.27B",
-   "implied": "±5.2%",
-   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $2,26, doanh thu $3,27B, biến động hàm ý ±5,2%. Điểm nhìn: doanh số cùng nhà hàng (Olive Garden/LongHorn) + guide FY27. Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "CCL",
-   "name": "Carnival Corporation Ltd.",
-   "date": "2026-12-18",
-   "when": "T6 18/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.23,
-   "rev_est": "$6.50B",
-   "implied": "±6.2%",
-   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $0,23, doanh thu $6,50B, biến động hàm ý ±6,2%. Điểm nhìn: đặt chỗ/giá vé du thuyền + outlook FY27 đầu tiên. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "OGI",
