@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "DRI",
-   "name": "Darden Restaurants, Inc.",
-   "date": "2026-12-18",
-   "when": "T6 18/12 BMO",
-   "status": "PENDING",
-   "eps_est": 2.26,
-   "rev_est": "$3.27B",
-   "implied": "±5.2%",
-   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $2,26, doanh thu $3,27B, biến động hàm ý ±5,2%. Điểm nhìn: doanh số cùng nhà hàng (Olive Garden/LongHorn) + guide FY27. Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "CCL",
    "name": "Carnival Corporation Ltd.",
    "date": "2026-12-18",
@@ -20,18 +9,36 @@
    "eps_est": 0.23,
    "rev_est": "$6.50B",
    "implied": "±6.2%",
-   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $0,23, doanh thu $6,50B, biến động hàm ý ±6,2%. Điểm nhìn: đặt chỗ/giá vé du thuyền + outlook FY27 đầu tiên. Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ BMO hôm nay (ra ~06:15 PT) — kỳ vọng EPS $0,23, doanh thu $6,50B, biến động hàm ý ±6,2%; công ty guide EPS điều chỉnh ~$0,20. Điểm nhìn: đặt chỗ/giá vé du thuyền + outlook FY27 đầu tiên. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "FDX",
-   "name": "FedEx Corporation",
+   "ticker": "DRI",
+   "name": "Darden Restaurants, Inc.",
    "date": "2026-12-18",
-   "when": "T6 18/12 AMC",
+   "when": "T6 18/12 BMO",
+   "status": "DONE",
+   "eps_est": 2.26,
+   "rev_est": "$3.27B",
+   "implied": "±5.2%",
+   "note": "⏳ CHỜ KẾT QUẢ BMO hôm nay — kỳ vọng EPS $2,26, doanh thu $3,27B, biến động hàm ý ±5,2%. Điểm nhìn: doanh số cùng nhà hàng (Olive Garden/LongHorn) + guide FY27. Chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": 2.21,
+   "rev_act": "$3.29B",
+   "verdict": "MIXED",
+   "guidance": "Nâng đáy guide FY27: EPS $11,20–11,35 (trước $11,10–11,35), doanh thu ~$13,75B (đỉnh khoảng cũ $13,6–13,75B)",
+   "reaction_pct": 7.49,
+   "price_after": 248.86,
+   "essence": "EPS $2,21 vs kỳ vọng $2,26 (hụt nhẹ), doanh thu $3,29B vs $3,27B (+6,0% YoY, Olive Garden cùng nhà hàng +5,2% comparable) — MIXED, nhưng nâng đáy guide FY27 nên thị trường thưởng. Premarket $248,86 lúc 05:34 PT 18/12, +7,49% so đóng 17/12 $231,51 (thanh khoản mỏng). Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "PAYX",
+   "name": "Paychex, Inc.",
+   "date": "2026-12-22",
+   "when": "T3 22/12 BMO",
    "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
+   "eps_est": 1.28,
+   "rev_est": "$1.62B",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS/doanh thu chưa xác minh trong lượt sáng 18/12, không bịa số. Điểm nhìn: khối lượng gói hàng mùa lễ + guide cả năm. Vốn hóa ~$73B, chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $1,28, doanh thu $1,62B. Điểm nhìn: tăng trưởng PEO/Paycor + guide FY27. Vốn hóa ~$38–41B, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "GIS",
