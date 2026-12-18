@@ -96,6 +96,24 @@
    "audio": "earnings-fds-2026-12-17.mp3"
   },
   {
+   "ticker": "BB",
+   "name": "BlackBerry Limited",
+   "date": "2026-12-17",
+   "when": "T5 17/12 AMC",
+   "status": "DONE",
+   "eps_est": 0.05,
+   "rev_est": "$155.24M",
+   "implied": "±11.11%",
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS điều chỉnh ~$0,05, doanh thu ~$155M. Điểm nhìn: QNX + guide FY27. Chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": 0.09,
+   "rev_act": "$163.7M",
+   "verdict": "BEAT",
+   "guidance": "Nâng guide FY27: doanh thu $635–643M (từ $616–636M), EPS điều chỉnh $0,25–0,26 (từ $0,19–0,22); Q4 doanh thu $155–163M, EPS $0,05–0,06",
+   "reaction_pct": -2.82,
+   "price_after": 11.38,
+   "essence": "EPS điều chỉnh $0,09 vs kỳ vọng $0,05 (GAAP $0,03 sau $20,4M chi phí dàn xếp kiện tụng), doanh thu $163,7M vs ~$155M (+15% YoY), QNX kỷ lục $92,7M +35% — beat cả hai và nâng guide. After-hours $11,38 lúc 16:59 PT 17/12, -2,82% so đóng $11,71 (thanh khoản mỏng; có lúc -6% trong buổi tối). Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
    "ticker": "NKE",
    "name": "NIKE, Inc.",
    "date": "2026-12-17",
@@ -109,9 +127,9 @@
    "rev_act": "$11.02B",
    "verdict": "MIXED",
    "guidance": "Giữ nguyên guide FY27: doanh thu giảm high-single-digit, biên điều hành điều chỉnh ~6%, EPS điều chỉnh $1,15–1,35",
-   "reaction_pct": -2.23,
-   "price_after": 33.25,
-   "essence": "EPS $0,37 vs kỳ vọng $0,36 trong file (consensus LSEG khác ~$0,38–0,39), doanh thu $11,02B vs $11,13B (-11% YoY, Greater China -29%), biên gộp 40,8% +20bp, thuế 31,5% kéo EPS — doanh thu hụt, không phải beat cả hai. After-hours $33,25 lúc 13:38 PT 17/12, -2,23% so đóng $34,01 (thanh khoản mỏng). Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31 — giá AH dưới mép dưới vùng, còn trên cắt.",
+   "reaction_pct": -1.88,
+   "price_after": 33.37,
+   "essence": "EPS $0,37 vs kỳ vọng $0,36 trong file (consensus LSEG khác ~$0,38–0,39), doanh thu $11,02B vs $11,13B (-11% YoY, Greater China -29%), biên gộp 40,8% +20bp — doanh thu hụt, không phải beat cả hai. After-hours $33,37 lúc 16:59 PT 17/12, -1,88% so đóng $34,01 (thanh khoản mỏng). Sổ 3 vùng $34–38 · Chốt $45→$52 · Cắt đóng <$31 — giá AH dưới mép dưới vùng, còn trên cắt.",
    "audio": "earnings-nke-2026-12-17.mp3"
   },
   {
@@ -127,10 +145,10 @@
    "eps_act": 39.93,
    "rev_act": "$63.61B",
    "verdict": "BEAT",
-   "reaction_pct": -8.66,
-   "price_after": 785.33,
+   "reaction_pct": -6.61,
+   "price_after": 803.0,
    "guidance": "Guide FQ2-27 kỷ lục mới: doanh thu $68,0B ±1,5B, biên gộp ~87%, EPS điều chỉnh $43,50 ±1,00; tăng mua lại cổ phiếu thêm $36B",
-   "essence": "EPS điều chỉnh $39,93 vs kỳ vọng $38,22, doanh thu $63,61B vs $61,83B (+366% YoY) — beat cả hai, kỷ lục quý, guide FQ2-27 $68B. After-hours $785,33 lúc 15:39 PT 17/12, -8,66% so đóng $859,81 (thanh khoản mỏng; chốt lời sâu dần sau mức -5,29% lúc 13:38 PT, vẫn trên chốt 1 $780). Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — giá trên vùng, số đẹp đã chạy, canh retest không đuổi.",
+   "essence": "EPS điều chỉnh $39,93 vs kỳ vọng $38,22, doanh thu $63,61B vs $61,83B (+366% YoY) — beat cả hai, kỷ lục quý, guide FQ2-27 $68B. After-hours $803,00 lúc 16:59 PT 17/12, -6,61% so đóng $859,81 (thanh khoản mỏng; bán tin sau phiên +7,24%, vẫn trên chốt 1 $780). Sổ 2 vùng $660–690 · Chốt $780→$855 · Cắt đóng <$600 — giá trên vùng, số đẹp đã chạy, canh retest không đuổi.",
    "audio": "earnings-mu-2026-12-17.mp3"
   },
   {
@@ -140,9 +158,9 @@
    "when": "T6 18/12 BMO",
    "status": "PENDING",
    "eps_est": 2.26,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $2,26. Điểm nhìn: doanh số cùng nhà hàng (Olive Garden/LongHorn) + guide FY27. Vốn hóa ~$25,7B, chưa có vùng duyệt — chỉ theo dõi."
+   "rev_est": "$3.27B",
+   "implied": "±5.2%",
+   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $2,26, doanh thu $3,27B, biến động hàm ý ±5,2%. Điểm nhìn: doanh số cùng nhà hàng (Olive Garden/LongHorn) + guide FY27. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "CCL",
@@ -151,9 +169,9 @@
    "when": "T6 18/12 BMO",
    "status": "PENDING",
    "eps_est": 0.23,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $0,23. Điểm nhìn: đặt chỗ/giá vé du thuyền + guide FY27. Vốn hóa ~$38,1B, chưa có vùng duyệt — chỉ theo dõi."
+   "rev_est": "$6.50B",
+   "implied": "±6.2%",
+   "note": "⏳ CHỜ KẾT QUẢ BMO ngày mai — kỳ vọng EPS $0,23, doanh thu $6,50B, biến động hàm ý ±6,2%. Điểm nhìn: đặt chỗ/giá vé du thuyền + outlook FY27 đầu tiên. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "OGI",
