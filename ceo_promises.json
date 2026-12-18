@@ -2978,6 +2978,62 @@
    "promise": "Q1 FY27 đơn mới ~16.000, giao ~15.500 căn, biên gộp ~11%, giá bán TB ~$350.000; FY27 giao ~70.000 căn (guide rất hạn chế)",
    "due": "2027-Q1 tài khóa (Q1 FY27) / 2027 (cả năm FY27)",
    "status": "open"
+  },
+  {
+   "ticker": "GIS",
+   "said_on": "2026-12-17",
+   "source": "GIS Q2 FY27 release + call 17/12/2026 (Harmening/McNabb)",
+   "promise": "Tiết kiệm chi phí $750M trong FY27, lũy kế $3B đến FY2030; EPS điều chỉnh FY27 $3,00–3,20 nhưng likely về đầu dưới; Dana McNabb làm CEO từ 1/1/2027 kèm mô hình vận hành mới",
+   "due": "2027-FY",
+   "status": "open"
+  },
+  {
+   "ticker": "ACN",
+   "said_on": "2026-12-17",
+   "source": "ACN Q1 FY27 release + call 17/12/2026 (Julie Sweet)",
+   "promise": "Doanh thu FY27 +3–6% tiền địa phương; FCF $11,0–11,8B; trả lại ít nhất $9,5B cho cổ đông; doanh thu Q2 FY27 $17,85–18,50B",
+   "due": "2027-FY",
+   "status": "open"
+  },
+  {
+   "ticker": "CTAS",
+   "said_on": "2026-12-17",
+   "source": "CTAS Q2 FY27 release + call 17/12/2026 (Todd Schneider)",
+   "promise": "Guide nâng FY27: doanh thu $12,24–12,30B, EPS điều chỉnh $5,55–5,61 (chưa gồm chi phí UniFirst); cam kết bảo vệ thương vụ UniFirst trước cơ quan quản lý Mỹ/Canada",
+   "due": "2027-FY",
+   "status": "open"
+  },
+  {
+   "ticker": "KMX",
+   "said_on": "2026-12-17",
+   "source": "KMX Q3 FY27 release + call 17/12/2026 (Keith Barr)",
+   "promise": "Chiến lược Shift into GEAR tiếp tục tạo momentum, ở vị thế tốt để đạt mục tiêu tài chính và mở thêm tăng trưởng dài hạn (không đưa guide số)",
+   "due": "2027-FY",
+   "status": "open"
+  },
+  {
+   "ticker": "FDS",
+   "said_on": "2026-12-17",
+   "source": "FDS Q1 FY27 release + call 17/12/2026 (Sanoke Viswanathan)",
+   "promise": "Guide FY27 giữ nguyên: doanh thu $2,600–2,625M, EPS điều chỉnh $19,25–19,65, ASV hữu cơ +5,0–6,5%; tiết kiệm gộp >$100M trong vài năm tới; biên hoạt động điều chỉnh ≥36% vào FY29",
+   "due": "2027-FY",
+   "status": "open"
+  },
+  {
+   "ticker": "NKE",
+   "said_on": "2026-12-17",
+   "source": "NKE Q2 FY27 release + call 17/12/2026 (Elliott Hill)",
+   "promise": "Guide FY27 giữ nguyên: doanh thu giảm high-single-digit, EPS điều chỉnh $1,15–1,35; thu hẹp bán online Trung Quốc xuống 5 nền tảng flagship từ 1/2027; Pace tiết kiệm ~$2,5B/năm đến FY31; trở lại tăng trưởng doanh thu FY29",
+   "due": "2027-FY",
+   "status": "open"
+  },
+  {
+   "ticker": "MU",
+   "said_on": "2026-12-17",
+   "source": "MU FQ1-27 release + call 17/12/2026 (Sanjay Mehrotra)",
+   "promise": "HBM 2027 đã bán hết, giá + sản lượng đã chốt; thị trường HBM ngành tăng gấp ba lên gần $200B trong 2027; guide FQ2-27 doanh thu $68,0B ±1,5B, EPS điều chỉnh $43,50 ±1,00, biên gộp ~87%; đầu tư $25B nhà máy đóng gói Clay, New York",
+   "due": "2027-Q2",
+   "status": "open"
   }
  ]
 }
