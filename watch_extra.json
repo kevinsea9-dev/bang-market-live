@@ -1,6 +1,6 @@
 {
  "note": "WATCH-ONLY universe mở rộng — lệnh Tom 30/11/2026 10:51 PT (thêm ~100 thiết bị theo dõi/giám sát market). Chỉ theo dõi giá + biến động qua prices.json/radar/gap scan. KHÔNG có vùng trong zones.json — không tự vẽ vùng cho các mã này.",
- "added": "2026-11-30 · 01/12: +37 mã cổ tức (mục Cổ tức nối giá trực tiếp — Tom lệnh 14:20) · 12/12: +PRAX/BBIO/KMTS/ABVX rổ LOTO Tom duyệt · 17/12: +GRAL LOTO thay KMTS theo lệnh Tom · 18/12: +DFSV (khung 17 mã Long Term Tom gửi)",
+ "added": "2026-11-30 · 01/12: +37 mã cổ tức (mục Cổ tức nối giá trực tiếp — Tom lệnh 14:20) · 12/12: +PRAX/BBIO/KMTS/ABVX rổ LOTO Tom duyệt · 17/12: +GRAL LOTO thay KMTS theo lệnh Tom · 18/12: +DFSV (khung 17 mã Long Term Tom gửi) · 18/12: +VEXC/VTIP/AVDV ứng viên điểm vàng LT17 (SGOV/DFSV đã có)",
  "tickers": [
   "ABT",
   "ABVX",
@@ -21,6 +21,7 @@
   "APMD",
   "AQST",
   "ASML",
+  "AVDV",
   "AXP",
   "BAC",
   "BBIO",
@@ -170,7 +171,9 @@
   "UTF",
   "UTG",
   "V",
+  "VEXC",
   "VRTX",
+  "VTIP",
   "VXUS",
   "VYM",
   "VZ",
