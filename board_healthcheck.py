@@ -704,6 +704,18 @@ def main():
             _l17_e = len(h)
         _l17_seg = h[_l17_s:_l17_e]
         h = h[:_l17_s] + '@@SEC-LT17-KEEP@@' + h[_l17_e:]
+    # VÁ 18/12 (👑 sec-lt-tinhhoa rổ Long Term Tinh Hoa — ngày trong khối là
+    # ngày đóng nghiên cứu, không phải hạn alert): miễn trừ quét theo ngày.
+    _lth_seg = ''
+    _lth_s = h.find('<div class="sec" id="sec-lt-tinhhoa">')
+    if _lth_s != -1:
+        _lth_e = h.find('<div class="sec" id=', _lth_s + 10)
+        if _lth_e == -1:
+            _lth_e = h.find('<div class="footer"', _lth_s + 10)
+        if _lth_e == -1:
+            _lth_e = len(h)
+        _lth_seg = h[_lth_s:_lth_e]
+        h = h[:_lth_s] + '@@SEC-LTTH-KEEP@@' + h[_lth_e:]
     _rd_s = h.find('<div class="sec" id="sec-radar">')
     _rd_seg = ''
     if _rd_s != -1:
@@ -730,6 +742,7 @@ def main():
         h2 = h2.replace('@@SEC-RADAR-KEEP@@', _rd_seg, 1)
     if _l17_seg:
         h2 = h2.replace('@@SEC-LT17-KEEP@@', _l17_seg, 1)
+        h2 = h2.replace('@@SEC-LTTH-KEEP@@', _lth_seg, 1)
     if _lt_seg:
         h2 = h2.replace('@@SEC-LOTO-KEEP@@', _lt_seg, 1)
     if _gv_seg:
