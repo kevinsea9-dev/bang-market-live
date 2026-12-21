@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "RFIL",
-   "name": "RF Industries, Ltd.",
-   "date": "2026-12-21",
-   "when": "T2 21/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.2,
-   "rev_est": "$24.8M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC (call 13:30 PT 21/12) — kỳ vọng EPS $0,20, doanh thu ~$24,8M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "EBF",
    "name": "Ennis, Inc.",
    "date": "2026-12-21",
@@ -29,15 +18,21 @@
    "essence": "Hụt nhẹ cả EPS lẫn doanh thu; biên gộp 30,4% (từ 31,9% YoY) do chi phí đầu vào. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "PAYX",
-   "name": "Paychex, Inc.",
-   "date": "2026-12-22",
-   "when": "T3 22/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.28,
-   "rev_est": "$1.62B",
+   "ticker": "RFIL",
+   "name": "RF Industries, Ltd.",
+   "date": "2026-12-21",
+   "when": "T2 21/12 AMC",
+   "status": "DONE",
+   "eps_est": 0.2,
+   "rev_est": "$24.8M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $1,28, doanh thu $1,62B. Điểm nhìn: tăng trưởng PEO/Paycor + guide FY27. Vốn hóa ~$38–41B, chưa có vùng duyệt — chỉ theo dõi."
+   "eps_act": 0.2,
+   "rev_act": "$24.9M",
+   "verdict": "MIXED",
+   "guidance": "Không đưa guidance số cho FY27; BLĐ nói vị thế tốt cho năm tăng trưởng có lãi nữa, dẫn dắt bởi integrated systems/DAC.",
+   "reaction_pct": "-8,0% after-hours → ~$8,24 lúc 13:32 PT 21/12 (đóng cửa $8,95; thanh khoản mỏng)",
+   "price_after": 8.24,
+   "essence": "Doanh thu quý kỷ lục $24,9M (+10% YoY), EPS non-GAAP $0,20 đúng kỳ vọng; GAAP $0,46 nhờ lợi ích thuế phi tiền mặt $3,7M. Biên gộp 33,1% giảm từ 36,8% YoY, backlog $16,6M tại 21/12. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "CTXR",
@@ -60,6 +55,17 @@
    "status": "PENDING",
    "ticker": "KBH",
    "when": "T3 22/12 AMC"
+  },
+  {
+   "ticker": "PAYX",
+   "name": "Paychex, Inc.",
+   "date": "2026-12-22",
+   "when": "T3 22/12 BMO",
+   "status": "PENDING",
+   "eps_est": 1.28,
+   "rev_est": "$1.62B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $1,28, doanh thu $1,62B. Điểm nhìn: tăng trưởng PEO/Paycor + guide FY27. Vốn hóa ~$38–41B, chưa có vùng duyệt — chỉ theo dõi."
   }
  ],
  "playlist": {},
