@@ -1,28 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "HEI",
-   "name": "HEICO Corporation",
-   "date": "2026-12-21",
-   "when": "T2 21/12 BMO",
-   "status": "PENDING",
-   "eps_est": 1.64,
-   "rev_est": "$1.43B",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS ~$1,64–1,65, doanh thu ~$1,43B (lịch earnings 21/12). Vốn hóa ~$19B, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "EBF",
-   "name": "Ennis, Inc.",
-   "date": "2026-12-21",
-   "when": "T2 21/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.4,
-   "rev_est": "$101.9M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,40, doanh thu ~$101,9M (lịch earnings 21/12). Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "RFIL",
    "name": "RF Industries, Ltd.",
    "date": "2026-12-21",
@@ -31,18 +9,24 @@
    "eps_est": 0.2,
    "rev_est": "$24.8M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $0,20, doanh thu ~$24,8M (lịch earnings 21/12). Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ AMC (call 13:30 PT 21/12) — kỳ vọng EPS $0,20, doanh thu ~$24,8M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "CTXR",
-   "name": "Citius Pharmaceuticals, Inc.",
+   "ticker": "EBF",
+   "name": "Ennis, Inc.",
    "date": "2026-12-21",
-   "when": "T2 21/12 AMC",
-   "status": "PENDING",
-   "eps_est": -0.42,
-   "rev_est": "$3.0M",
+   "when": "T2 21/12 BMO",
+   "status": "DONE",
+   "eps_est": 0.4,
+   "rev_est": "$101.9M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS −$0,42, doanh thu ~$3,0M (lịch earnings 21/12). Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, rủi ro nhị phân."
+   "eps_act": 0.39,
+   "rev_act": "$100.0M",
+   "verdict": "MISS",
+   "guidance": "Không đưa guidance mới trong thông cáo 21/12; cổ tức quý $0,2625/cp, trả 05/02/2027.",
+   "reaction_pct": "+0,6% premarket → ~$18,58 lúc 05:24 PT 21/12 (thanh khoản mỏng)",
+   "price_after": 18.58,
+   "essence": "Hụt nhẹ cả EPS lẫn doanh thu; biên gộp 30,4% (từ 31,9% YoY) do chi phí đầu vào. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "PAYX",
@@ -54,6 +38,17 @@
    "rev_est": "$1.62B",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $1,28, doanh thu $1,62B. Điểm nhìn: tăng trưởng PEO/Paycor + guide FY27. Vốn hóa ~$38–41B, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CTXR",
+   "name": "Citius Pharmaceuticals, Inc.",
+   "date": "2026-12-22",
+   "when": "T3 22/12 AMC",
+   "status": "PENDING",
+   "eps_est": -0.41,
+   "rev_est": "$2.95M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS −$0,41, doanh thu ~$2,95M. Biotech vốn hóa rất nhỏ (~$15M), chưa có vùng duyệt — chỉ theo dõi, rủi ro nhị phân."
   },
   {
    "date": "2026-12-22",
