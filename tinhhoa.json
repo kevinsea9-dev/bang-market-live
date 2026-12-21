@@ -1,15 +1,48 @@
 {
  "entries": [
   {
-   "date": "2026-12-22",
-   "eps_est": 1.19,
-   "implied": null,
-   "name": "KB Home",
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,19, doanh thu $1,53B (Zacks 18/12; consensus khác $1,21–1,22/$1,56B). Điểm nhìn: giao nhà 3.000–3.500 căn + doanh thu nhà ở guide $1,45–1,65B, guide FY27. Chưa có vùng duyệt — chỉ theo dõi.",
-   "rev_est": "$1.53B",
+   "ticker": "HEI",
+   "name": "HEICO Corporation",
+   "date": "2026-12-21",
+   "when": "T2 21/12 BMO",
    "status": "PENDING",
-   "ticker": "KBH",
-   "when": "T3 22/12 AMC"
+   "eps_est": 1.64,
+   "rev_est": "$1.43B",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS ~$1,64–1,65, doanh thu ~$1,43B (lịch earnings 21/12). Vốn hóa ~$19B, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "EBF",
+   "name": "Ennis, Inc.",
+   "date": "2026-12-21",
+   "when": "T2 21/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.4,
+   "rev_est": "$101.9M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $0,40, doanh thu ~$101,9M (lịch earnings 21/12). Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "RFIL",
+   "name": "RF Industries, Ltd.",
+   "date": "2026-12-21",
+   "when": "T2 21/12 AMC",
+   "status": "PENDING",
+   "eps_est": 0.2,
+   "rev_est": "$24.8M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $0,20, doanh thu ~$24,8M (lịch earnings 21/12). Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CTXR",
+   "name": "Citius Pharmaceuticals, Inc.",
+   "date": "2026-12-21",
+   "when": "T2 21/12 AMC",
+   "status": "PENDING",
+   "eps_est": -0.42,
+   "rev_est": "$3.0M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS −$0,42, doanh thu ~$3,0M (lịch earnings 21/12). Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, rủi ro nhị phân."
   },
   {
    "ticker": "PAYX",
@@ -21,6 +54,17 @@
    "rev_est": "$1.62B",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $1,28, doanh thu $1,62B. Điểm nhìn: tăng trưởng PEO/Paycor + guide FY27. Vốn hóa ~$38–41B, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "date": "2026-12-22",
+   "eps_est": 1.19,
+   "implied": null,
+   "name": "KB Home",
+   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $1,19, doanh thu $1,53B (Zacks 18/12; consensus khác $1,21–1,22/$1,56B). Điểm nhìn: giao nhà 3.000–3.500 căn + doanh thu nhà ở guide $1,45–1,65B, guide FY27. Chưa có vùng duyệt — chỉ theo dõi.",
+   "rev_est": "$1.53B",
+   "status": "PENDING",
+   "ticker": "KBH",
+   "when": "T3 22/12 AMC"
   }
  ],
  "playlist": {},
