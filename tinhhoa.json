@@ -15,7 +15,8 @@
    "guidance": "Không đưa guidance mới trong thông cáo 21/12; cổ tức quý $0,2625/cp, trả 05/02/2027.",
    "reaction_pct": "+0,6% premarket → ~$18,58 lúc 05:24 PT 21/12 (thanh khoản mỏng)",
    "price_after": 18.58,
-   "essence": "Hụt nhẹ cả EPS lẫn doanh thu; biên gộp 30,4% (từ 31,9% YoY) do chi phí đầu vào. Chưa có vùng duyệt — chỉ theo dõi."
+   "essence": "Hụt nhẹ cả EPS lẫn doanh thu; biên gộp 30,4% (từ 31,9% YoY) do chi phí đầu vào. Chưa có vùng duyệt — chỉ theo dõi.",
+   "audio": "earnings-ebf-2026-12-21.mp3"
   },
   {
    "ticker": "RFIL",
@@ -32,7 +33,8 @@
    "guidance": "Không đưa guidance số cho FY27; BLĐ nói vị thế tốt cho năm tăng trưởng có lãi nữa, dẫn dắt bởi integrated systems/DAC.",
    "reaction_pct": "-11,3% after-hours → ~$7,94 lúc 15:15 PT 21/12 (đóng cửa $8,95; thanh khoản mỏng)",
    "price_after": 7.94,
-   "essence": "Doanh thu quý kỷ lục $24,9M (+10% YoY), EPS non-GAAP $0,20 đúng kỳ vọng; GAAP $0,46 nhờ lợi ích thuế phi tiền mặt $3,7M. Biên gộp 33,1% giảm từ 36,8% YoY, backlog $16,6M tại 21/12. Chưa có vùng duyệt — chỉ theo dõi."
+   "essence": "Doanh thu quý kỷ lục $24,9M (+10% YoY), EPS non-GAAP $0,20 đúng kỳ vọng; GAAP $0,46 nhờ lợi ích thuế phi tiền mặt $3,7M. Biên gộp 33,1% giảm từ 36,8% YoY, backlog $16,6M tại 21/12. Chưa có vùng duyệt — chỉ theo dõi.",
+   "audio": "earnings-rfil-2026-12-21.mp3"
   },
   {
    "ticker": "CTXR",
@@ -68,6 +70,12 @@
    "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS $1,28, doanh thu $1,62B. Điểm nhìn: tăng trưởng PEO/Paycor + guide FY27. Vốn hóa ~$38–41B, chưa có vùng duyệt — chỉ theo dõi."
   }
  ],
- "playlist": {},
- "playlist_en": {}
+ "playlist": {
+  "file": "playlist-earnings-2026-12-21.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 21/12/2026 — 2 mã, ~3,7 phút"
+ },
+ "playlist_en": {
+  "file": "playlist-earnings-2026-12-21-en.mp3",
+  "label": "🎵 EARNINGS PLAYLIST Mon evening 12/21/2026 — 2 names, ~4.3 min"
+ }
 }

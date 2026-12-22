@@ -3058,6 +3058,22 @@
       "promise": "Guide FY27 doanh thu $635–643M, EPS điều chỉnh $0,25–0,26 (nâng quý 3 liên tiếp); Q4 doanh thu $155–163M, EPS $0,05–0,06; QNX làn sóng tăng trưởng nhiều năm, royalty backlog >$1,2B",
       "due": "2027-FY",
       "status": "open"
+    },
+    {
+      "ticker": "EBF",
+      "said_on": "2026-12-21",
+      "source": "EBF Q3 FY27 release 21/12/2026 (Keith Walters, Business Wire/Morningstar)",
+      "promise": "Tiếp tục hợp nhất sản xuất/di dời cơ sở, còn thêm chi phí di dời; 1 địa điểm thành kho chứa-phân phối giấy nhập khẩu số lượng lớn; giữ không nợ, dùng thanh khoản cho mua lại + cổ tức quý $0,2625 trả 05/02/2027; không guidance số",
+      "due": "2027-FY",
+      "status": "open"
+    },
+    {
+      "ticker": "RFIL",
+      "said_on": "2026-12-21",
+      "source": "RFIL Q4 FY26 release + call 21/12/2026 (Robert Dawson, ACCESS Newswire/MarketBeat)",
+      "promise": "FY27 thêm 1 năm tăng trưởng có lãi dẫn dắt bởi integrated systems/DAC, doanh thu mạnh hơn nửa sau năm, biên gộp quanh mid-30%; CEO sẽ thất vọng nếu doanh thu DAC FY27 không đạt/gần $20M (FY26 vượt mục tiêu $10M); thử nghiệm DAC thị trường mới đóng góp từ giữa FY27; không guidance số chính thức",
+      "due": "2027-FY",
+      "status": "open"
     }
   ]
 }
