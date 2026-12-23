@@ -27,7 +27,8 @@
    "guidance": "FY27: doanh thu +5–6% giữ nguyên; EPS adj +8–9% (nâng đáy từ 7–9%); PEO/Insurance nâng 8,5–9,5%, Management Solutions hạ 4–4,5% (từ 5–6%).",
    "reaction_pct": "+1,9% đóng cửa $109,50 ngày 22/12 (đóng 21/12 $107,46); after-hours ~$109,40 lúc 14:56 PT 22/12 (thanh khoản mỏng)",
    "price_after": 109.4,
-   "essence": "Beat nhẹ cả EPS adj ($1,30 vs kỳ vọng $1,28) lẫn doanh thu ($1,626B vs $1,62B, +4% YoY); PEO +11% đỡ Management Solutions +3%, biên adj 40,4% (từ 41,7%). Chưa có vùng duyệt — chỉ theo dõi."
+   "essence": "Beat nhẹ cả EPS adj ($1,30 vs kỳ vọng $1,28) lẫn doanh thu ($1,626B vs $1,62B, +4% YoY); PEO +11% đỡ Management Solutions +3%, biên adj 40,4% (từ 41,7%). Chưa có vùng duyệt — chỉ theo dõi.",
+   "audio": "earnings-payx-2026-12-22.mp3"
   },
   {
    "date": "2026-12-22",
@@ -45,7 +46,8 @@
    "guidance": "Q1 FY27: doanh thu nhà ở $900–950M, biên gộp nhà ở 11,2–12,8%; BLĐ nói Q1 là đáy doanh thu/lợi nhuận của năm.",
    "reaction_pct": "-4,4% after-hours → ~$37,00 lúc 13:33 PT 22/12 (đóng cửa $38,70; thanh khoản mỏng)",
    "price_after": 37.0,
-   "essence": "Doanh thu $1,54B (−9% YoY) nhỉnh trên kỳ vọng $1,53B của entry nhưng EPS GAAP $1,07 dưới kỳ vọng điều chỉnh $1,19; đơn hàng ròng −24%, hủy đơn 25% (từ 18%), biên gộp nhà ở 14,1% (từ 17,0%). Chưa có vùng duyệt — chỉ theo dõi."
+   "essence": "Doanh thu $1,54B (−9% YoY) nhỉnh trên kỳ vọng $1,53B của entry nhưng EPS GAAP $1,07 dưới kỳ vọng điều chỉnh $1,19; đơn hàng ròng −24%, hủy đơn 25% (từ 18%), biên gộp nhà ở 14,1% (từ 17,0%). Chưa có vùng duyệt — chỉ theo dõi.",
+   "audio": "earnings-kbh-2026-12-22.mp3"
   },
   {
    "ticker": "EBF",
@@ -85,11 +87,11 @@
   }
  ],
  "playlist": {
-  "file": "playlist-earnings-2026-12-21.mp3",
-  "label": "🎵 PLAYLIST EARNINGS tối 21/12/2026 — 2 mã, ~3,7 phút"
+  "file": "playlist-earnings-2026-12-22.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 22/12/2026 — 2 mã, ~3,8 phút"
  },
  "playlist_en": {
-  "file": "playlist-earnings-2026-12-21-en.mp3",
-  "label": "🎵 EARNINGS PLAYLIST Mon evening 12/21/2026 — 2 names, ~4.3 min"
+  "file": "playlist-earnings-2026-12-22-en.mp3",
+  "label": "🎵 EARNINGS PLAYLIST evening 22/12/2026 — 2 stocks, ~4.9 min"
  }
 }
