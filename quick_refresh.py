@@ -118,6 +118,40 @@ def fetch_prices(tickers):
     return out, lows, highs
 
 
+def _prev_trading_day(d):
+    """Ngày giao dịch liền trước d (bỏ T7/CN; lễ không biết trước —
+    caller phải chịu được kích hoạt thừa)."""
+    from datetime import timedelta as _td
+    d = d - _td(days=1)
+    while d.weekday() >= 5:
+        d -= _td(days=1)
+    return d
+
+
+def _recover_close_1m(t, d):
+    """Đóng cửa phiên thường ngày d từ print 1m cuối <16:00 ET.
+    Dùng khi nến ngày d bị Yahoo trả null (23/12: nến 22/12 null toàn
+    thị trường). Không có print phiên thường (lễ/mã chưa giao dịch)
+    -> None, caller giữ prev cũ, không đoán."""
+    try:
+        url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{t}"
+               f"?interval=1m&range=5d&includePrePost=true")
+        with urlopen(Request(url, headers=UA), timeout=15) as r:
+            res = json.load(r)["chart"]["result"][0]
+        ny = ZoneInfo("America/New_York")
+        last = None
+        for tsx, cx in zip(res.get("timestamp") or [],
+                           res["indicators"]["quote"][0]["close"]):
+            if cx is None:
+                continue
+            dt1 = datetime.fromtimestamp(tsx, ny)
+            if dt1.date() == d and (dt1.hour, dt1.minute) < (16, 0):
+                last = float(cx)
+        return last
+    except Exception:
+        return None
+
+
 def fetch_close_map(tickers):
     """Bản đồ giá ĐÓNG chính thức {ticker: (giá đóng, %)} từ nến ngày đã
     hoàn tất — xây trên fetch_daily_closes(ticker) có sẵn (luật 23/10:
@@ -5191,7 +5225,23 @@ def fetch_pm_prices(tickers):
                 d = json.load(r)["chart"]["result"][0]
             closes = [c for c in d["indicators"]["quote"][0]["close"] if c]
             last_day = datetime.fromtimestamp(d["timestamp"][-1], et).date()
-            prev = closes[-2] if last_day == today_et and len(closes) >= 2 else closes[-1]
+            # VÁ GỐC 23/12 (kiểm số 13:45): prev phải theo NGÀY nến.
+            # closes đã lọc null nên closes[-2] lùi qua nến 22/12 null
+            # về 21/12 -> % AH/premarket sai dấu hàng loạt. Prev đúng =
+            # đóng cửa ngày giao dịch liền trước hôm nay; nến ngày đó
+            # null/thiếu -> khôi phục từ print 1m cuối phiên thường.
+            _pairs = [(datetime.fromtimestamp(_tsx, et).date(), float(_c))
+                      for _tsx, _c in zip(d.get("timestamp") or [],
+                                          d["indicators"]["quote"][0]["close"])
+                      if _c]
+            _exp_prev = _prev_trading_day(today_et)
+            _before = [p for p in _pairs if p[0] < today_et]
+            if _before and _before[-1][0] == _exp_prev:
+                prev = _before[-1][1]
+            elif _before and _before[-1][0] < _exp_prev:
+                prev = _recover_close_1m(t, _exp_prev) or _before[-1][1]
+            else:
+                prev = closes[-1]
             # 27/11/2026 — VÁ GỐC NẾN NGÀY STALE SAU SPLIT (drift-watch 04:30 PT):
             # SNDK split 8:1 ngày 20/11 nhưng nến ngày Yahoo thiếu hẳn
             # 20–25/11, closes[-1] còn là $94,39 tiền-split (11/19) trong
@@ -5291,8 +5341,8 @@ def fetch_pm_prices(tickers):
                         # nhánh này tự tắt (lt.date() == today_et).
                         elif lt.date() != today_et:
                             px = closes[-1]
-                            if len(closes) >= 2:
-                                prev = closes[-2]
+                            # prev giữ nguyên bản theo-ngày ở trên
+                            # (closes[-2] lùi qua nến null — vá 23/12)
             except Exception:
                 pass
             # 06/11 (vá gốc — kiểm số 13:45 phát hiện 31 xe lệch 0,5–2,7%):
@@ -6283,6 +6333,15 @@ def ensure_block_footers(h):
         foot_txt = f"Giá trực tiếp • cập nhật {_foot_stamp()}"
         # 1) làm tươi giờ MỌI chân khối sẵn có trên toàn bảng
         h = _FOOT_PAT.sub(foot_txt, h)
+        # VÁ GỐC 23/12 (kiểm số 13:45): chân khối dạng "cập nhật đóng
+        # cửa DD/MM" (317 chỗ) và "Giá đóng cửa DD/MM • kiểm số ..."
+        # (18 chỗ) không khớp _FOOT_PAT nên hóa thạch ở 22/12 trong
+        # khi giá đã là đóng 23/12. Chuẩn hoá về chân giờ chuẩn —
+        # không tự nhận "kiểm số" khi chưa kiểm.
+        h = re.sub(r"Giá trực tiếp • cập nhật đóng cửa \d{2}/\d{2}",
+                   foot_txt, h)
+        h = re.sub(r"Giá đóng cửa \d{2}/\d{2} • kiểm số 13:45 PT "
+                   r"\d{2}/\d{2}", foot_txt, h)
         # 2) alert blocks theo từng section
         for sec in _FOOT_ALERT_SECS:
             try:
