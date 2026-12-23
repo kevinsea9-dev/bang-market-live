@@ -6342,6 +6342,24 @@ def ensure_block_footers(h):
                    foot_txt, h)
         h = re.sub(r"Giá đóng cửa \d{2}/\d{2} • kiểm số 13:45 PT "
                    r"\d{2}/\d{2}", foot_txt, h)
+        # Header bảng "Mã Giá đóng cửa DD/MM" (sec-etf/sec-dram) +
+        # nhãn "Giá NAV DD/MM" mục cổ tức (226 chỗ kẹt 27/11) cũng
+        # hóa thạch cùng bệnh — chuẩn hoá theo phiên đóng gần nhất.
+        _now = now_pt()
+        _hol = {"2026-11-26", "2026-12-25", "2027-01-01",
+                "2027-01-18", "2027-02-15", "2027-03-26",
+                "2027-05-31", "2027-06-18", "2027-07-05",
+                "2027-09-06", "2027-11-25", "2027-12-24"}
+        _cd = _now.date()
+        if ((_now.hour, _now.minute) < (13, 5) or _cd.weekday() >= 5
+                or _cd.isoformat() in _hol):
+            _cd = _prev_trading_day(_cd)
+            while _cd.isoformat() in _hol:
+                _cd = _prev_trading_day(_cd)
+        h = re.sub(r"(Mã )Giá đóng cửa \d{2}/\d{2}",
+                   rf"\g<1>Giá đóng cửa {_cd.strftime('%d/%m')}", h)
+        h = re.sub(r"Giá NAV \d{2}/\d{2}",
+                   f"Giá trực tiếp {_now.strftime('%d/%m')}", h)
         # 2) alert blocks theo từng section
         for sec in _FOOT_ALERT_SECS:
             try:
