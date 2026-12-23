@@ -42,11 +42,11 @@
    "when": "T3 22/12 AMC",
    "eps_act": 1.07,
    "rev_act": "$1.54B",
-   "verdict": "MIXED",
+   "verdict": "MISS",
    "guidance": "Q1 FY27: doanh thu nhà ở $900–950M, biên gộp nhà ở 11,2–12,8%; BLĐ nói Q1 là đáy doanh thu/lợi nhuận của năm.",
-   "reaction_pct": "-4,4% after-hours → ~$37,00 lúc 13:33 PT 22/12 (đóng cửa $38,70; thanh khoản mỏng)",
-   "price_after": 37.0,
-   "essence": "Doanh thu $1,54B (−9% YoY) nhỉnh trên kỳ vọng $1,53B của entry nhưng EPS GAAP $1,07 dưới kỳ vọng điều chỉnh $1,19; đơn hàng ròng −24%, hủy đơn 25% (từ 18%), biên gộp nhà ở 14,1% (từ 17,0%). Chưa có vùng duyệt — chỉ theo dõi.",
+   "reaction_pct": "-3,9% after-hours → ~$37,19 lúc 16:43 PT 22/12 (đóng cửa $38,70; thanh khoản mỏng)",
+   "price_after": 37.19,
+   "essence": "Miss cả EPS $1,07 (kỳ vọng $1,19–1,23) lẫn doanh thu $1,54B (consensus $1,56B, −9% YoY); đơn ròng −24%, hủy đơn 25% (từ 18%), biên gộp nhà ở 14,1% (từ 17,0%), Q1 FY27 là đáy năm. Chưa có vùng duyệt — chỉ theo dõi.",
    "audio": "earnings-kbh-2026-12-22.mp3"
   },
   {
