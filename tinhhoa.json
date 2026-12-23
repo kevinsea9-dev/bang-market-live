@@ -1,6 +1,28 @@
 {
  "entries": [
   {
+   "ticker": "MLEC",
+   "name": "Moolec Science SA",
+   "date": "2026-12-23",
+   "when": "T4 23/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — mã rất nhỏ, chưa có kỳ vọng EPS/doanh thu xác nhận, chưa có vùng duyệt — chỉ theo dõi. Không có mã lớn đạt chuẩn BMO hôm nay 23/12 theo lịch đã kiểm tra."
+  },
+  {
+   "ticker": "—",
+   "name": "Không có mã AMC đạt chuẩn 23/12",
+   "date": "2026-12-23",
+   "when": "T4 23/12 AMC",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — không có mã AMC đạt chuẩn hôm nay 23/12 theo lịch đã kiểm tra sáng 23/12 (không bịa mã)."
+  },
+  {
    "ticker": "CTXR",
    "name": "Citius Pharmaceuticals, Inc.",
    "date": "2026-12-22",
