@@ -23,6 +23,24 @@
    "note": "⏳ CHỜ KẾT QUẢ BMO — công ty đang thanh lý chính thức, ngừng giao dịch từ 02/11/2026; chưa thấy thông cáo kết quả 23/12. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
+   "ticker": "CTXR",
+   "name": "Citius Pharmaceuticals, Inc.",
+   "date": "2026-12-23",
+   "when": "T4 23/12 AMC",
+   "status": "DONE",
+   "eps_est": -0.41,
+   "rev_est": "$2.95M",
+   "implied": null,
+   "note": "Kết quả Q4/FY2026 ra chiều 23/12; kỳ vọng EPS −$0,41, doanh thu ~$2,95M. Chưa có vùng duyệt — chỉ theo dõi.",
+   "eps_act": -0.36,
+   "rev_act": "$2.10M",
+   "verdict": "MIXED",
+   "guidance": "Không đưa guidance số; tiền mặt $6,5M tại 30/09/2026, vốn đủ vận hành tới 03/2027, còn nghi ngờ going-concern và hạn tuân thủ Nasdaq 08/02/2027.",
+   "reaction_pct": "-10,5% đóng cửa $0,51 ngày 23/12 (đóng 22/12 $0,57); after-hours ~$0,51 lúc ~15:04 PT 23/12 (thanh khoản mỏng)",
+   "price_after": 0.51,
+   "essence": "EPS Q4 −$0,36 đỡ hơn kỳ vọng −$0,41 nhưng doanh thu Q4 ~$2,10M hụt kỳ vọng $2,95M; cả FY2026 doanh thu $9,2M từ LYMPHIR (năm đầu có doanh thu), lỗ ròng thuộc cổ đông thường $48,2M (−$1,98/cp). Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
    "ticker": "HUBG",
    "name": "Hub Group, Inc.",
    "date": "2026-12-24",
@@ -32,17 +50,6 @@
    "rev_est": "$963M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 23/12; kỳ vọng EPS $0,26, doanh thu ~$963M (lịch ước tính, giờ chưa rõ; thị trường đóng sớm 10:00 PT). Điểm nhìn: EY từ chối tái bổ nhiệm kiểm toán FY26, chưa nộp 10-K 2025 — rủi ro quản trị cao. Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "CTXR",
-   "name": "Citius Pharmaceuticals, Inc.",
-   "date": "2026-12-22",
-   "when": "T3 22/12 AMC",
-   "status": "PENDING",
-   "eps_est": -0.41,
-   "rev_est": "$2.95M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS −$0,41, doanh thu ~$2,95M; tới chiều 23/12 chưa thấy số thật, ngày báo cáo là ước tính (kết quả đầy đủ kèm 10-K trong tháng 12). Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "PAYX",
