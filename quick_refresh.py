@@ -172,7 +172,22 @@ def fetch_close_map(tickers):
             else:
                 price = dc[-1][1]
                 prev = dc[-2][1] if len(dc) >= 2 else price
-                if len(dc) >= 2 and (dc[-1][0] - dc[-2][0]).days > 3:
+                # VÁ GỐC 23/12 (kiểm số 13:45 bắt): nến ngày 22/12 NULL
+                # toàn thị trường, dc[-2] lùi về 21/12 — khoảng cách chỉ
+                # 2 ngày nên cổng cũ (>3) không kích hoạt, % đóng 23/12
+                # tính so 21/12: 393/518 mã sai >0,5pp, 137 mã sai dấu
+                # (MRVL in -5,9% thật +1,9%). Cổng mới: dc[-2] cũ hơn
+                # NGÀY GIAO DỊCH liền trước dc[-1] (bỏ T7/CN; ngày lễ
+                # kích hoạt thừa vẫn an toàn — series 5d không có nến
+                # lễ thì prev giữ nguyên, nến lễ null thì 1m không có
+                # print phiên thường nên prev cũng giữ nguyên).
+                _exp_prev = dc[-1][0]
+                from datetime import timedelta as _td
+                while True:
+                    _exp_prev -= _td(days=1)
+                    if _exp_prev.weekday() < 5:
+                        break
+                if len(dc) >= 2 and dc[-2][0] < _exp_prev:
                     # VÁ GỐC 23/11 (SNDK — ngày tách cp 20/11): nến ngày
                     # trước có close=None (có timestamp nhưng không có giá
                     # đóng), fetch_daily_closes bỏ qua nến null nên dc[-2]
