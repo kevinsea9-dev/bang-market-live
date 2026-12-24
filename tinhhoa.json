@@ -2,14 +2,36 @@
  "entries": [
   {
    "ticker": "—",
-   "name": "Không có mã AMC đạt chuẩn 23/12",
-   "date": "2026-12-23",
-   "when": "T4 23/12 AMC",
+   "name": "Không có mã BMO đạt chuẩn 24/12",
+   "date": "2026-12-24",
+   "when": "T5 24/12 BMO",
    "status": "PENDING",
    "eps_est": null,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — không có mã AMC đạt chuẩn hôm nay 23/12 theo lịch earnings đã kiểm tra."
+   "note": "⏳ CHỜ KẾT QUẢ BMO — không có mã lớn đạt chuẩn BMO hôm nay 24/12 (phiên đóng sớm 10:00 PT, 25/12 đóng cửa); HUBG giờ chưa rõ đã nạp riêng, chỉ theo dõi."
+  },
+  {
+   "ticker": "—",
+   "name": "Không có mã AMC đạt chuẩn 24/12",
+   "date": "2026-12-24",
+   "when": "T5 24/12 AMC",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — không có mã lớn đạt chuẩn AMC hôm nay 24/12 (phiên đóng sớm 10:00 PT, 25/12 đóng cửa); HUBG giờ chưa rõ đã nạp riêng, chỉ theo dõi."
+  },
+  {
+   "ticker": "HUBG",
+   "name": "Hub Group, Inc.",
+   "date": "2026-12-24",
+   "when": "T5 24/12 (giờ chưa rõ)",
+   "status": "PENDING",
+   "eps_est": 0.26,
+   "rev_est": "$963M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 23/12; kỳ vọng EPS $0,26, doanh thu ~$963M (lịch ước tính, giờ chưa rõ; thị trường đóng sớm 10:00 PT). Điểm nhìn: EY từ chối tái bổ nhiệm kiểm toán FY26, chưa nộp 10-K 2025 — rủi ro quản trị cao. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "MLEC",
@@ -21,6 +43,17 @@
    "rev_est": null,
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ BMO — công ty đang thanh lý chính thức, ngừng giao dịch từ 02/11/2026; chưa thấy thông cáo kết quả 23/12. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "—",
+   "name": "Không có mã AMC đạt chuẩn 23/12",
+   "date": "2026-12-23",
+   "when": "T4 23/12 AMC",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — không có mã AMC đạt chuẩn hôm nay 23/12 theo lịch earnings đã kiểm tra."
   },
   {
    "ticker": "CTXR",
@@ -41,17 +74,6 @@
    "essence": "EPS Q4 −$0,36 đỡ hơn kỳ vọng −$0,41 nhưng doanh thu Q4 ~$2,10M hụt kỳ vọng $2,95M; cả FY2026 doanh thu $9,2M từ LYMPHIR (năm đầu có doanh thu), lỗ ròng thuộc cổ đông thường $48,2M (−$1,98/cp). Chưa có vùng duyệt — chỉ theo dõi.",
    "audio": "earnings-ctxr-2026-12-23.mp3",
    "audio_en": "earnings-ctxr-2026-12-23-en.mp3"
-  },
-  {
-   "ticker": "HUBG",
-   "name": "Hub Group, Inc.",
-   "date": "2026-12-24",
-   "when": "T5 24/12 (giờ chưa rõ)",
-   "status": "PENDING",
-   "eps_est": 0.26,
-   "rev_est": "$963M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 23/12; kỳ vọng EPS $0,26, doanh thu ~$963M (lịch ước tính, giờ chưa rõ; thị trường đóng sớm 10:00 PT). Điểm nhìn: EY từ chối tái bổ nhiệm kiểm toán FY26, chưa nộp 10-K 2025 — rủi ro quản trị cao. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "PAYX",
