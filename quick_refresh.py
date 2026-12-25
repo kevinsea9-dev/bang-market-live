@@ -530,6 +530,10 @@ def _strip_lta_fossils(h):
     pat = re.compile(r'<span id="lta-zone-([A-Z]{2,6})"[^>]*>')
     for m in reversed(list(pat.finditer(h))):
         end = _balanced_span_end(h, m.start())
+        if end >= len(h):
+            # Span lta-zone mất cân bằng (thẻ đóng hỏng/mất): stack-scan
+            # chạy tới cuối file — bỏ qua, tuyệt đối không cắt bảng.
+            continue
         j = end
         while True:
             fm = _LTA_FOSSIL.match(h, j)
@@ -595,6 +599,18 @@ def update_ltalloc_signals(h, prices):
             _out.append(h[_i:])
             break
         _end = _balanced_span_end(h, _m.start())
+        if _end >= len(h):
+            # VÁ 25/12/2026: span lta-zone-DFAW trong canon hỏng thẻ đóng
+            # ("</span</span>") -> stack-scan không bao giờ về depth 0,
+            # _balanced_span_end trả len(h) và vòng thay thế nuốt sạch
+            # mọi mục sau DFAW (validate "thẻ div lệch", refresh chết).
+            # Span mất cân bằng = giữ nguyên phần còn lại của bảng,
+            # chỉ bỏ cập nhật span đó + các span sau trong lượt này.
+            print(f"  ! ltalloc: span lta-zone-{_m.group(1)} mất cân "
+                  f"bằng — giữ nguyên bảng, bỏ qua cập nhật span này",
+                  file=sys.stderr, flush=True)
+            _out.append(h[_i:])
+            break
         _out.append(h[_i:_m.start()])
         _out.append(rep(_m))
         _i = _end
@@ -623,8 +639,9 @@ def update_ltalloc_signals(h, prices):
         _sv = _vol_line_html('SGOV', _vd_all, gold=True)
         if _sv:
             _send = _balanced_span_end(h, _sm.start())
-            h = (h[:_send] + f'<div class="ltavol">{_sv}</div>'
-                 + h[_send:])
+            if _send < len(h):
+                h = (h[:_send] + f'<div class="ltavol">{_sv}</div>'
+                     + h[_send:])
     h = h.replace('<div class="alert"><b>SGOV</b>',
                   '<div class="alert"><b>SGOV</b>'
                   f'<div class="ltaplan">💰 Góp tháng: '
