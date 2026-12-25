@@ -2,6 +2,61 @@
  "entries": [
   {
    "ticker": "—",
+   "name": "Không có mã BMO đạt chuẩn 25/12",
+   "date": "2026-12-25",
+   "when": "T6 25/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "Không có mã đạt chuẩn BMO hôm nay 25/12 — thị trường Mỹ đóng cửa Giáng Sinh, mở lại Thứ Hai 28/12."
+  },
+  {
+   "ticker": "—",
+   "name": "Không có mã AMC đạt chuẩn 25/12",
+   "date": "2026-12-25",
+   "when": "T6 25/12 AMC",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "Không có mã đạt chuẩn AMC hôm nay 25/12 — thị trường Mỹ đóng cửa Giáng Sinh, mở lại Thứ Hai 28/12."
+  },
+  {
+   "ticker": "ENGN",
+   "name": "enGene Therapeutics Inc.",
+   "date": "2026-12-28",
+   "when": "T2 28/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.47,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: dữ liệu detalimogene (LEGEND) + tiến độ BLA với FDA, tiền mặt/runway. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "MODV",
+   "name": "ModivCare Inc.",
+   "date": "2026-12-28",
+   "when": "T2 28/12 BMO",
+   "status": "PENDING",
+   "eps_est": -0.13,
+   "rev_est": "$694.7M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — báo cáo bù 2 quý: Q3/2026 kỳ vọng EPS −$0,13, doanh thu ~$694,7M; Q2/2026 EPS −$0,27, doanh thu ~$691M. Công ty trong Chapter 11 từ 08/2025 — rủi ro cao. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "—",
+   "name": "Không có mã BMO đạt chuẩn 24/12",
+   "date": "2026-12-24",
+   "when": "T5 24/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "Không có mã lớn đạt chuẩn BMO hôm nay 24/12 (phiên đóng sớm 10:00 PT, 25/12 đóng cửa); HUBG đã nạp riêng, chỉ theo dõi."
+  },
+  {
+   "ticker": "—",
    "name": "Không có mã AMC đạt chuẩn 24/12",
    "date": "2026-12-24",
    "when": "T5 24/12 AMC",
@@ -23,37 +78,15 @@
    "note": "Không có kết quả 24/12 — ngày trên lịch chỉ là ước tính chưa xác nhận; công ty chưa báo cáo quý nào của 2026 (lần cuối Q3/2025), 10-K 2025 quá hạn, mục tiêu nộp 29/01/2027 kèm cập nhật sơ bộ 2026; EY không tái bổ nhiệm kiểm toán FY26, BDO kế nhiệm. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "—",
-   "name": "Không có mã BMO đạt chuẩn 24/12",
-   "date": "2026-12-24",
-   "when": "T5 24/12 BMO",
+   "ticker": "MLEC",
+   "name": "Moolec Science SA",
+   "date": "2026-12-23",
+   "when": "T4 23/12 BMO",
    "status": "PENDING",
    "eps_est": null,
    "rev_est": null,
    "implied": null,
-   "note": "Không có mã lớn đạt chuẩn BMO hôm nay 24/12 (phiên đóng sớm 10:00 PT, 25/12 đóng cửa); HUBG đã nạp riêng, chỉ theo dõi."
-  },
-  {
-   "ticker": "ENGN",
-   "name": "enGene Therapeutics Inc.",
-   "date": "2026-12-28",
-   "when": "T2 28/12 AMC",
-   "status": "PENDING",
-   "eps_est": -0.47,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 24/12. Kỳ vọng EPS −$0,47; chưa có doanh thu (kỳ vọng doanh thu không xác minh được). Điểm nhìn: dữ liệu detalimogene (LEGEND) + tiến độ BLA với FDA, tiền mặt/runway. Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "MODV",
-   "name": "ModivCare Inc.",
-   "date": "2026-12-28",
-   "when": "T2 28/12 BMO",
-   "status": "PENDING",
-   "eps_est": -0.13,
-   "rev_est": "$694.7M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 24/12. Báo cáo bù 2 quý: Q3/2026 kỳ vọng EPS −$0,13, doanh thu ~$694,7M; Q2/2026 EPS −$0,27, doanh thu ~$691M. Công ty trong Chapter 11 từ 08/2025 — rủi ro cao. Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "Không có thông cáo kết quả 23/12 — công ty đang thanh lý chính thức (lệnh tòa Cayman 03/11/2026), Nasdaq đã ngừng giao dịch từ 03/11/2026. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "—",
@@ -65,17 +98,6 @@
    "rev_est": null,
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ AMC — không có mã AMC đạt chuẩn hôm nay 23/12 theo lịch earnings đã kiểm tra."
-  },
-  {
-   "ticker": "MLEC",
-   "name": "Moolec Science SA",
-   "date": "2026-12-23",
-   "when": "T4 23/12 BMO",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "Không có thông cáo kết quả 23/12 — công ty đang thanh lý chính thức (lệnh tòa Cayman 03/11/2026), Nasdaq đã ngừng giao dịch từ 03/11/2026. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "CTXR",
