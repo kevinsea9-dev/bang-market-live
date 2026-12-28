@@ -95,7 +95,7 @@ def pct(x):
     return ("+" if x >= 0 else "−") + f"{abs(x):.1f}".replace(".", ",") + "%"
 
 
-def block(t, px, pc, pace, drug, note, veh, z, cook=False, trigger=None, fda=False, hunt=False):
+def block(t, px, pc, pace, drug, note, veh, z, cook=False, trigger=None, fda=False, hunt=False, pace_date="11/12"):
     lo, hi = [float(v) for v in z["entry"][:2]]
     t1, t2 = [float(v) for v in z["targets"][:2]]
     cut = float(z["cut"])
@@ -143,13 +143,13 @@ def block(t, px, pc, pace, drug, note, veh, z, cook=False, trigger=None, fda=Fal
         f'<span>Vùng {money(lo)}–{money(hi)}</span>'
         f'<span>Chốt {money(t1)}→{money(t2)}</span></div></div>')
     if pace is None:
-        vol = ('<div class="gemvol">💰 Dòng tiền 11/12: 138 triệu '
+        vol = ('<div class="gemvol">💰 Dòng tiền ' + pace_date + ': 138 triệu '
                'cổ phiếu đổi tay — tiền vào rất mạnh</div>')
     else:
         word = ("rất mạnh" if pace >= 2 else "mạnh" if pace >= 1.5
                 else "bình thường" if pace >= 0.8 else "yếu")
         glow = " gld" if pace >= 1.5 else ""
-        vol = (f'<div class="gemvol">💰 Dòng tiền 11/12: tiền vào '
+        vol = (f'<div class="gemvol">💰 Dòng tiền {pace_date}: tiền vào '
                f'{word} — gấp {str(pace).replace(".", ",")} lần '
                f'ngày thường</div>'
                f'<div class="gemvolbar"><div class="gemvolbar-track">'
@@ -215,7 +215,8 @@ def render():
     cook = "".join(
         block(r["ticker"], r["px"], r["pc"], r.get("pace"), r["drug"],
               r["note"], r.get("veh"), zones[r["ticker"]], cook=True,
-              trigger=r.get("trigger"))
+              trigger=r.get("trigger"),
+              pace_date=r.get("pace_date", "11/12"))
         for r in cook_rows() if r["ticker"] in zones)
     if cook:
         blocks += (
@@ -235,7 +236,8 @@ def render():
     fda = "".join(
         block(r["ticker"], r["px"], r["pc"], r.get("pace"), r["drug"],
               r["note"], r.get("veh"), zones[r["ticker"]], fda=True,
-              trigger=r.get("trigger"))
+              trigger=r.get("trigger"),
+              pace_date=r.get("pace_date", "11/12"))
         for r in fda_rows() if r["ticker"] in zones)
     if fda:
         blocks += (
@@ -254,7 +256,8 @@ def render():
     hunt = "".join(
         block(r["ticker"], r["px"], r["pc"], r.get("pace"), r["drug"],
               r["note"], r.get("veh"), zones[r["ticker"]], hunt=True,
-              trigger=r.get("trigger"))
+              trigger=r.get("trigger"),
+              pace_date=r.get("pace_date", "11/12"))
         for r in hunt_rows() if r["ticker"] in zones)
     if hunt:
         blocks += (
