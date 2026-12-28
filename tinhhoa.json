@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "LMNR",
-   "name": "Limoneira Company",
-   "date": "2026-12-28",
-   "when": "T2 28/12 AMC",
-   "status": "PENDING",
-   "eps_est": 0.05,
-   "rev_est": "$35.25M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — kỳ vọng EPS $0,05, doanh thu ~$35,25M (MarketBeat lịch tuần 28/12). Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
-  },
-  {
    "ticker": "ENGN",
    "name": "enGene Therapeutics Inc.",
    "date": "2026-12-28",
@@ -20,7 +9,7 @@
    "eps_est": -0.47,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ BMO — kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: dữ liệu detalimogene (LEGEND) + tiến độ BLA với FDA, tiền mặt/runway. Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ — ngày 28/12 chỉ là lịch ước tính, công ty chưa xác nhận/chưa nộp kết quả FY2026 tính đến 28/12. Kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA, tiền mặt ~$245,8M (ước tính 31/10). Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "MODV",
@@ -31,7 +20,62 @@
    "eps_est": -0.13,
    "rev_est": "$694.7M",
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — báo cáo bù 2 quý: Q3/2026 kỳ vọng EPS −$0,13, doanh thu ~$694,7M; Q2/2026 EPS −$0,27, doanh thu ~$691M. Công ty trong Chapter 11 từ 08/2025 — rủi ro cao. Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ — chưa thấy số công bố 28/12. Báo cáo bù: Q3/2026 kỳ vọng EPS −$0,13, doanh thu ~$694,7M; Q2/2026 EPS −$0,27, doanh thu ~$691M. Chapter 11 từ 08/2025 — rủi ro cao. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "DRVN",
+   "name": "Driven Brands Holdings Inc.",
+   "date": "2026-12-29",
+   "when": "T3 29/12",
+   "status": "PENDING",
+   "eps_est": 0.26,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 28/12. Kỳ vọng EPS $0,26; doanh thu chưa xác minh được. Điểm nhìn: báo cáo Q3 bị hoãn + điều chỉnh lại sổ sách tài sản cố định (công bố 03/11) — rủi ro số liệu. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "DRUG",
+   "name": "Bright Minds Biosciences Inc.",
+   "date": "2026-12-29",
+   "when": "T3 29/12",
+   "status": "PENDING",
+   "eps_est": -0.79,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 28/12. Kỳ vọng EPS −$0,79; doanh thu chưa xác minh được. Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "DAVA",
+   "name": "Endava plc",
+   "date": "2026-12-29",
+   "when": "T3 29/12",
+   "status": "PENDING",
+   "eps_est": 0.01,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 28/12. Kỳ vọng EPS $0,01; doanh thu chưa xác minh được. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "AVXL",
+   "name": "Anavex Life Sciences Corp.",
+   "date": "2026-12-29",
+   "when": "T3 29/12 AMC",
+   "status": "PENDING",
+   "eps_est": -0.11,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 28/12. Kỳ vọng EPS −$0,11; doanh thu chưa xác minh được. Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "LMNR",
+   "name": "Limoneira Company",
+   "date": "2027-01-11",
+   "when": "T2 11/01 AMC",
+   "status": "PENDING",
+   "eps_est": 0.0675,
+   "rev_est": "$35.25M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — công ty thông báo 28/12 sẽ báo Q4 + cả năm FY2026 ngày 11/01/2027 sau đóng cửa. Kỳ vọng EPS ~$0,07, doanh thu ~$35,25M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
   }
  ]
 }
