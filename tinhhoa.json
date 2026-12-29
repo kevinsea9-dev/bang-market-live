@@ -9,7 +9,7 @@
    "eps_est": 0.26,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 28/12. Kỳ vọng EPS $0,26; doanh thu chưa xác minh được. Điểm nhìn: báo cáo Q3 bị hoãn + điều chỉnh lại sổ sách tài sản cố định (công bố 03/11) — rủi ro số liệu. Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được công bố chính thức ngày 29/12; Q3 bị hoãn do điều chỉnh lại sổ sách tài sản cố định. Kỳ vọng EPS $0,26. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "DRUG",
@@ -20,7 +20,7 @@
    "eps_est": -0.79,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 28/12. Kỳ vọng EPS −$0,79; doanh thu chưa xác minh được. Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ — lịch 29/12 là ước tính, chưa xác minh được kết quả công bố. Kỳ vọng EPS −$0,79. Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "DAVA",
@@ -31,7 +31,7 @@
    "eps_est": 0.01,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 28/12. Kỳ vọng EPS $0,01; doanh thu chưa xác minh được. Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được kết quả công bố ngày 29/12; báo cáo năm FY2026 còn chờ hoàn tất tài liệu tín dụng và điều chỉnh doanh thu 2–4% doanh thu FY2025. Kỳ vọng EPS $0,01. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "AVXL",
@@ -50,6 +50,39 @@
    "reaction_pct": -5.02,
    "price_after": 0.6774,
    "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. Phản ứng AH thanh khoản mỏng (16:08 ET 29/12)."
+  },
+  {
+   "ticker": "UCFI",
+   "name": "CN Healthy Food Tech Group Corp.",
+   "date": "2026-12-30",
+   "when": "T4 30/12",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$288M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "TAYD",
+   "name": "Taylor Devices, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12",
+   "status": "PENDING",
+   "eps_est": 0.88,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS $0,88; doanh thu chưa xác minh được. Vốn hóa nhỏ (~$190M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "LMNR",
@@ -71,7 +104,7 @@
    "eps_est": -0.47,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — ngày 28/12 chỉ là lịch ước tính, công ty chưa xác nhận/chưa nộp kết quả FY2026 tính đến 28/12. Kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA, tiền mặt ~$245,8M (ước tính 31/10). Chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ — lịch 28/12 là ước tính, chưa xác minh được kết quả FY2026 công bố. Kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA. Chưa có vùng duyệt — chỉ theo dõi."
   }
  ]
 }
