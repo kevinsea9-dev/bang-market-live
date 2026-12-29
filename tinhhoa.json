@@ -38,11 +38,18 @@
    "name": "Anavex Life Sciences Corp.",
    "date": "2026-12-29",
    "when": "T3 29/12 AMC",
-   "status": "PENDING",
+   "status": "DONE",
    "eps_est": -0.11,
    "rev_est": null,
    "implied": "±43.18%",
-   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 28/12. Kỳ vọng EPS −$0,11; doanh thu chưa xác minh được. Implied move ±43,18% (TipRanks 29/12). Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+   "note": "❌ MISS — EPS −$0,20 vs kỳ vọng −$0,11 (GlobeNewswire 16:00 ET 29/12). Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎.",
+   "eps_act": -0.2,
+   "rev_act": null,
+   "verdict": "MISS",
+   "guidance": "Tiền mặt $108,6M (30/09/2026) dự kiến đủ vận hành tới hết FY2028; topline ADME/DDI blarcamesine dự kiến Q1/2027, Rett + Fragile X tạm dừng chờ FDA thống nhất liều trẻ em",
+   "reaction_pct": -5.02,
+   "price_after": 0.6774,
+   "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. Phản ứng AH thanh khoản mỏng (16:08 ET 29/12)."
   },
   {
    "ticker": "LMNR",
