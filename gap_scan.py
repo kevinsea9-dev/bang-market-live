@@ -287,10 +287,17 @@ def main():
     marks = "".join(f"<!-- {dedup_key(a.mode, r['t'], date_s)} -->" for r in fresh)
     anchor = "<h2>🦈 CÁ MẬP GOM HÀNG"  # có <h2> để không nhầm comment CSS chứa cùng chữ
     i = h.find(anchor)
-    if i == -1:
-        print("không thấy anchor CÁ MẬP GOM HÀNG", file=sys.stderr)
-        return 2
-    j = h.find("</h2>", i) + len("</h2>")
+    if i != -1:
+        j = h.find("</h2>", i) + len("</h2>")
+    else:
+        # 29/12: tiêu đề h2 mục Cá Mập bị mất khỏi canon (sec-urgent còn nguyên)
+        # → chèn ngay sau thẻ mở sec-urgent, không để cả lượt gap chết vì anchor.
+        sec = '<div class="sec" id="sec-urgent">'
+        i = h.find(sec)
+        if i == -1:
+            print("không thấy anchor CÁ MẬP GOM HÀNG lẫn sec-urgent", file=sys.stderr)
+            return 2
+        j = i + len(sec)
     h = h[:j] + "\n" + marks + alert + h[j:]
 
     # 🦈 Tom lệnh 16/10: gap premarket ≥4% là tín hiệu cá mập — đưa thẳng vào urgentBox ngay,
