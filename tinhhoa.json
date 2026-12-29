@@ -41,8 +41,8 @@
    "status": "PENDING",
    "eps_est": -0.11,
    "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 28/12. Kỳ vọng EPS −$0,11; doanh thu chưa xác minh được. Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+   "implied": "±43.18%",
+   "note": "⏳ CHỜ KẾT QUẢ AMC — nạp trước tối 28/12. Kỳ vọng EPS −$0,11; doanh thu chưa xác minh được. Implied move ±43,18% (TipRanks 29/12). Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "LMNR",
@@ -65,17 +65,6 @@
    "rev_est": null,
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — ngày 28/12 chỉ là lịch ước tính, công ty chưa xác nhận/chưa nộp kết quả FY2026 tính đến 28/12. Kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA, tiền mặt ~$245,8M (ước tính 31/10). Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "MODV",
-   "name": "ModivCare Inc.",
-   "date": "2026-12-28",
-   "when": "T2 28/12 BMO",
-   "status": "PENDING",
-   "eps_est": -0.13,
-   "rev_est": "$694.7M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — chưa thấy số công bố 28/12. Báo cáo bù: Q3/2026 kỳ vọng EPS −$0,13, doanh thu ~$694,7M; Q2/2026 EPS −$0,27, doanh thu ~$691M. Chapter 11 từ 08/2025 — rủi ro cao. Chưa có vùng duyệt — chỉ theo dõi."
   }
  ]
 }
