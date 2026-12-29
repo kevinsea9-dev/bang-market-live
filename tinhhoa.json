@@ -12,17 +12,6 @@
    "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được công bố chính thức ngày 29/12; Q3 bị hoãn do điều chỉnh lại sổ sách tài sản cố định. Kỳ vọng EPS $0,26. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "DRUG",
-   "name": "Bright Minds Biosciences Inc.",
-   "date": "2026-12-29",
-   "when": "T3 29/12",
-   "status": "PENDING",
-   "eps_est": -0.79,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — lịch 29/12 là ước tính, chưa xác minh được kết quả công bố. Kỳ vọng EPS −$0,79. Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "DAVA",
    "name": "Endava plc",
    "date": "2026-12-29",
@@ -32,6 +21,24 @@
    "rev_est": null,
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được kết quả công bố ngày 29/12; báo cáo năm FY2026 còn chờ hoàn tất tài liệu tín dụng và điều chỉnh doanh thu 2–4% doanh thu FY2025. Kỳ vọng EPS $0,01. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "DRUG",
+   "name": "Bright Minds Biosciences Inc.",
+   "date": "2026-12-29",
+   "when": "T3 29/12",
+   "status": "DONE",
+   "eps_est": -0.79,
+   "rev_est": null,
+   "implied": null,
+   "note": "❌ MISS — EPS −$1,23 vs kỳ vọng −$0,79 (Form 40-F FY2026 nộp 29/12). Biotech vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎.",
+   "eps_act": -1.23,
+   "rev_act": null,
+   "verdict": "MISS",
+   "guidance": "Tiền mặt C$297,3M (30/09/2026) dự kiến đủ vận hành 12 tháng tới; BMB-101 cho DEE bị FDA partial clinical hold, công ty dự kiến phản hồi trước cuối năm lịch",
+   "reaction_pct": 0.69,
+   "price_after": 35.25,
+   "essence": "Lỗ ròng FY2026 C$37,4M do chi R&D C$44,5M (gấp ~4 lần năm trước); chưa có doanh thu sản phẩm, điểm nhìn là gỡ FDA hold cho BMB-101. Giá đóng cửa 29/12 $35,25 (+0,69% so với đóng cửa 28/12), chưa có print after-hours xác minh được — thanh khoản mỏng."
   },
   {
    "ticker": "AVXL",
@@ -47,9 +54,9 @@
    "rev_act": null,
    "verdict": "MISS",
    "guidance": "Tiền mặt $108,6M (30/09/2026) dự kiến đủ vận hành tới hết FY2028; topline ADME/DDI blarcamesine dự kiến Q1/2027, Rett + Fragile X tạm dừng chờ FDA thống nhất liều trẻ em",
-   "reaction_pct": -5.02,
-   "price_after": 0.6774,
-   "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. Phản ứng AH thanh khoản mỏng (16:08 ET 29/12)."
+   "reaction_pct": -13.98,
+   "price_after": 0.6135,
+   "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. After-hours 15:37 PT 29/12 $0,6135 (−13,98% so với đóng cửa $0,7132), thanh khoản mỏng."
   },
   {
    "ticker": "UCFI",
