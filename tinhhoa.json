@@ -1,28 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "TAYD",
-   "name": "Taylor Devices, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.88,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS $0,88; doanh thu chưa xác minh được. Vốn hóa nhỏ (~$190M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "CAAS",
-   "name": "China Automotive Systems, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 BMO",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "UCFI",
    "name": "CN Healthy Food Tech Group Corp.",
    "date": "2026-12-30",
@@ -39,10 +17,65 @@
    "date": "2026-12-30",
    "when": "T4 30/12 AMC",
    "status": "PENDING",
+   "eps_est": -0.09,
+   "rev_est": "$5.71M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — 10-K FY2026 nộp trễ (12b-25 ngày 29/12), số sơ bộ FY2026: doanh thu $22,0M (+14,7%), lỗ hoạt động $3,1M; chưa có EPS Q4 chính thức. Kỳ vọng EPS −$0,09, doanh thu $5,71M. Vốn hóa rất nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "TAYD",
+   "name": "Taylor Devices, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.88,
+   "rev_est": "$14.00M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — ngày 30/12 là ước tính, chưa xác minh được công bố chính thức. Kỳ vọng EPS $0,88, doanh thu $14,00M. Vốn hóa nhỏ (~$195M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
    "eps_est": null,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ (AMC, sau giờ đóng — ngày ước tính theo MarketBeat, chưa có xác nhận chính thức của công ty). Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "UXIN",
+   "name": "Uxin Limited",
+   "date": "2026-12-31",
+   "when": "T5 31/12 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$202M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "QUIT",
+   "name": "Achieve Life Sciences, Inc.",
+   "date": "2026-12-31",
+   "when": "T5 31/12 AMC",
+   "status": "PENDING",
+   "eps_est": -0.17,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/12. Kỳ vọng EPS −$0,17; chưa có doanh thu sản phẩm. Điểm nhìn: cytisinicline cai thuốc lá, kế hoạch nộp lại NDA. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "HUBG",
+   "name": "Hub Group, Inc.",
+   "date": "2026-12-31",
+   "when": "T5 31/12 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": 0.26,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 30/12. Kỳ vọng EPS $0,26; doanh thu chưa xác minh được. Điểm nhìn: restatement kế toán + hạn nộp hồ sơ Nasdaq 31/12, nguy cơ delisting. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "LMNR",
