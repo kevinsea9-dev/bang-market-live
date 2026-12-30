@@ -1,6 +1,61 @@
 {
  "entries": [
   {
+   "ticker": "TAYD",
+   "name": "Taylor Devices, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.88,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS $0,88; doanh thu chưa xác minh được. Vốn hóa nhỏ (~$190M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "UCFI",
+   "name": "CN Healthy Food Tech Group Corp.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$288M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "YCBD",
+   "name": "cbdMD Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 AMC",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ (AMC, sau giờ đóng — ngày ước tính theo MarketBeat, chưa có xác nhận chính thức của công ty). Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "LMNR",
+   "name": "Limoneira Company",
+   "date": "2027-01-11",
+   "when": "T2 11/01 AMC",
+   "status": "PENDING",
+   "eps_est": 0.0675,
+   "rev_est": "$35.25M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — công ty thông báo 28/12 sẽ báo Q4 + cả năm FY2026 ngày 11/01/2027 sau đóng cửa. Kỳ vọng EPS ~$0,07, doanh thu ~$35,25M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
+  },
+  {
    "ticker": "DRVN",
    "name": "Driven Brands Holdings Inc.",
    "date": "2026-12-29",
@@ -59,50 +114,6 @@
    "price_after": 0.6135,
    "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. After-hours 15:37 PT 29/12 $0,6135 (−13,98% so với đóng cửa $0,7132), thanh khoản mỏng.",
    "audio": "earnings-avxl-2026-12-29.mp3"
-  },
-  {
-   "ticker": "UCFI",
-   "name": "CN Healthy Food Tech Group Corp.",
-   "date": "2026-12-30",
-   "when": "T4 30/12",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$288M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "TAYD",
-   "name": "Taylor Devices, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12",
-   "status": "PENDING",
-   "eps_est": 0.88,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS $0,88; doanh thu chưa xác minh được. Vốn hóa nhỏ (~$190M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "CAAS",
-   "name": "China Automotive Systems, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "LMNR",
-   "name": "Limoneira Company",
-   "date": "2027-01-11",
-   "when": "T2 11/01 AMC",
-   "status": "PENDING",
-   "eps_est": 0.0675,
-   "rev_est": "$35.25M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — công ty thông báo 28/12 sẽ báo Q4 + cả năm FY2026 ngày 11/01/2027 sau đóng cửa. Kỳ vọng EPS ~$0,07, doanh thu ~$35,25M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
   },
   {
    "ticker": "ENGN",
