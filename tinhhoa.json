@@ -38,7 +38,8 @@
    "guidance": "Tiền mặt C$297,3M (30/09/2026) dự kiến đủ vận hành 12 tháng tới; BMB-101 cho DEE bị FDA partial clinical hold, công ty dự kiến phản hồi trước cuối năm lịch",
    "reaction_pct": 0.69,
    "price_after": 35.25,
-   "essence": "Lỗ ròng FY2026 C$37,4M do chi R&D C$44,5M (gấp ~4 lần năm trước); chưa có doanh thu sản phẩm, điểm nhìn là gỡ FDA hold cho BMB-101. Giá đóng cửa 29/12 $35,25 (+0,69% so với đóng cửa 28/12), chưa có print after-hours xác minh được — thanh khoản mỏng."
+   "essence": "Lỗ ròng FY2026 C$37,4M do chi R&D C$44,5M (gấp ~4 lần năm trước); chưa có doanh thu sản phẩm, điểm nhìn là gỡ FDA hold cho BMB-101. Giá đóng cửa 29/12 $35,25 (+0,69% so với đóng cửa 28/12), chưa có print after-hours xác minh được — thanh khoản mỏng.",
+   "audio": "earnings-drug-2026-12-29.mp3"
   },
   {
    "ticker": "AVXL",
@@ -56,7 +57,8 @@
    "guidance": "Tiền mặt $108,6M (30/09/2026) dự kiến đủ vận hành tới hết FY2028; topline ADME/DDI blarcamesine dự kiến Q1/2027, Rett + Fragile X tạm dừng chờ FDA thống nhất liều trẻ em",
    "reaction_pct": -13.98,
    "price_after": 0.6135,
-   "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. After-hours 15:37 PT 29/12 $0,6135 (−13,98% so với đóng cửa $0,7132), thanh khoản mỏng."
+   "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. After-hours 15:37 PT 29/12 $0,6135 (−13,98% so với đóng cửa $0,7132), thanh khoản mỏng.",
+   "audio": "earnings-avxl-2026-12-29.mp3"
   },
   {
    "ticker": "UCFI",
@@ -113,5 +115,9 @@
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — lịch 28/12 là ước tính, chưa xác minh được kết quả FY2026 công bố. Kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA. Chưa có vùng duyệt — chỉ theo dõi."
   }
- ]
+ ],
+ "playlist": {
+  "file": "playlist-earnings-2026-12-29.mp3",
+  "label": "🎵 PLAYLIST EARNINGS tối 29/12 — 2 mã, ~3,4 phút"
+ }
 }
