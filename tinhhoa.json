@@ -34,6 +34,17 @@
    "note": "⏳ CHỜ KẾT QUẢ — ngày 31/12 là ước tính lịch, chưa xác minh công bố earnings; điểm thật: Nasdaq gia hạn niêm yết tới 26/02/2027 (quyết định 30/12), BDO làm kiểm toán 2026, hạn nộp 10-K 2025 là 29/01/2027. Kỳ vọng EPS $0,26. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
+   "ticker": "DRVN",
+   "name": "Driven Brands Holdings Inc.",
+   "date": "2027-01-04",
+   "when": "T2 04/01 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": 0.28,
+   "rev_est": "$516.73M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 31/12. Q3/2026 bị hoãn do điều chỉnh lại sổ sách; lịch 04/01/2027 là ước tính, chưa xác nhận giờ. Kỳ vọng EPS $0,28, doanh thu $516,73M. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
    "ticker": "LMNR",
    "name": "Limoneira Company",
    "date": "2027-01-11",
@@ -43,17 +54,6 @@
    "rev_est": "$35.25M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — công ty thông báo 28/12 sẽ báo Q4 + cả năm FY2026 ngày 11/01/2027 sau đóng cửa. Kỳ vọng EPS ~$0,07, doanh thu ~$35,25M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
-  },
-  {
-   "ticker": "CAAS",
-   "name": "China Automotive Systems, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 BMO",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "UCFI",
@@ -78,6 +78,17 @@
    "note": "⏳ CHỜ KẾT QUẢ — 10-K FY2026 nộp trễ (12b-25 ngày 29/12), số sơ bộ FY2026: doanh thu $22,0M (+14,7%), lỗ hoạt động $3,1M; chưa có EPS Q4 chính thức. Kỳ vọng EPS −$0,09, doanh thu $5,71M. Vốn hóa rất nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
    "ticker": "TAYD",
    "name": "Taylor Devices, Inc.",
    "date": "2026-12-30",
@@ -94,17 +105,6 @@
    "reaction_pct": -3.16,
    "price_after": 56.7,
    "essence": "Q2 FY2027 (kết thúc 30/11/2026) công bố sáng 31/12: doanh thu $9,44M (−18,6% YoY) vs kỳ vọng $14,00M, EPS $0,20 vs kỳ vọng $0,88 trên bảng (consensus nguồn khác $0,92); lãi ròng $0,65M, giảm mạnh YoY. Premarket 31/12 ~$56,70 (−3,16% so với đóng cửa 30/12 $58,55), thanh khoản mỏng. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
-  },
-  {
-   "ticker": "DRVN",
-   "name": "Driven Brands Holdings Inc.",
-   "date": "2026-12-29",
-   "when": "T3 29/12",
-   "status": "PENDING",
-   "eps_est": 0.26,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được công bố chính thức ngày 29/12; Q3 bị hoãn do điều chỉnh lại sổ sách tài sản cố định. Kỳ vọng EPS $0,26. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "DAVA",
