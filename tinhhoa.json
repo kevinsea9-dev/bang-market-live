@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "UCFI",
-   "name": "CN Healthy Food Tech Group Corp.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 (giờ chưa xác nhận)",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$288M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "YCBD",
-   "name": "cbdMD Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 AMC",
-   "status": "PENDING",
-   "eps_est": -0.09,
-   "rev_est": "$5.71M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — 10-K FY2026 nộp trễ (12b-25 ngày 29/12), số sơ bộ FY2026: doanh thu $22,0M (+14,7%), lỗ hoạt động $3,1M; chưa có EPS Q4 chính thức. Kỳ vọng EPS −$0,09, doanh thu $5,71M. Vốn hóa rất nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "TAYD",
-   "name": "Taylor Devices, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 BMO",
-   "status": "PENDING",
-   "eps_est": 0.88,
-   "rev_est": "$14.00M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — ngày 30/12 là ước tính, chưa xác minh được công bố chính thức. Kỳ vọng EPS $0,88, doanh thu $14,00M. Vốn hóa nhỏ (~$195M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "CAAS",
-   "name": "China Automotive Systems, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 BMO",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "UXIN",
    "name": "Uxin Limited",
    "date": "2026-12-31",
@@ -87,6 +43,50 @@
    "rev_est": "$35.25M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — công ty thông báo 28/12 sẽ báo Q4 + cả năm FY2026 ngày 11/01/2027 sau đóng cửa. Kỳ vọng EPS ~$0,07, doanh thu ~$35,25M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
+  },
+  {
+   "ticker": "TAYD",
+   "name": "Taylor Devices, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
+   "eps_est": 0.88,
+   "rev_est": "$14.00M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — ngày 30/12 là ước tính, chưa xác minh được công bố chính thức. Kỳ vọng EPS $0,88, doanh thu $14,00M. Vốn hóa nhỏ (~$195M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "UCFI",
+   "name": "CN Healthy Food Tech Group Corp.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$288M), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "YCBD",
+   "name": "cbdMD Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 AMC",
+   "status": "PENDING",
+   "eps_est": -0.09,
+   "rev_est": "$5.71M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — 10-K FY2026 nộp trễ (12b-25 ngày 29/12), số sơ bộ FY2026: doanh thu $22,0M (+14,7%), lỗ hoạt động $3,1M; chưa có EPS Q4 chính thức. Kỳ vọng EPS −$0,09, doanh thu $5,71M. Vốn hóa rất nhỏ, chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "DRVN",
