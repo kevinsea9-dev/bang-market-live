@@ -1,6 +1,39 @@
 {
  "entries": [
   {
+   "ticker": "ENGN",
+   "name": "enGene Therapeutics Inc.",
+   "date": "2027-01-04",
+   "when": "T2 04/01 BMO (ước tính)",
+   "status": "PENDING",
+   "eps_est": -0.4869,
+   "rev_est": null,
+   "implied": "±18.88%",
+   "note": "⏳ CHỜ KẾT QUẢ — lịch 04/01/2027 là ước tính, chưa công ty xác nhận. Kỳ vọng EPS −$0,49; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "DRVN",
+   "name": "Driven Brands Holdings Inc.",
+   "date": "2027-01-04",
+   "when": "T2 04/01 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": 0.28,
+   "rev_est": "$516.73M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — lịch 04/01/2027 là ước tính, giờ chưa xác nhận. Kỳ vọng EPS $0,28, doanh thu $516,73M. Điểm nhìn: báo cáo Q3/2026 bị hoãn do điều chỉnh lại sổ sách. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "LMNR",
+   "name": "Limoneira Company",
+   "date": "2027-01-11",
+   "when": "T2 11/01 AMC",
+   "status": "PENDING",
+   "eps_est": 0.0675,
+   "rev_est": "$35.25M",
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — công ty thông báo 28/12 sẽ báo Q4 + cả năm FY2026 ngày 11/01/2027 sau đóng cửa. Kỳ vọng EPS ~$0,07, doanh thu ~$35,25M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
+  },
+  {
    "ticker": "UXIN",
    "name": "Uxin Limited",
    "date": "2026-12-31",
@@ -34,26 +67,15 @@
    "note": "⏳ CHỜ KẾT QUẢ — ngày 31/12 là ước tính lịch, chưa xác minh công bố earnings; điểm thật: Nasdaq gia hạn niêm yết tới 26/02/2027 (quyết định 30/12), BDO làm kiểm toán 2026, hạn nộp 10-K 2025 là 29/01/2027. Kỳ vọng EPS $0,26. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "DRVN",
-   "name": "Driven Brands Holdings Inc.",
-   "date": "2027-01-04",
-   "when": "T2 04/01 (giờ chưa xác nhận)",
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
    "status": "PENDING",
-   "eps_est": 0.28,
-   "rev_est": "$516.73M",
+   "eps_est": null,
+   "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 31/12. Q3/2026 bị hoãn do điều chỉnh lại sổ sách; lịch 04/01/2027 là ước tính, chưa xác nhận giờ. Kỳ vọng EPS $0,28, doanh thu $516,73M. Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "LMNR",
-   "name": "Limoneira Company",
-   "date": "2027-01-11",
-   "when": "T2 11/01 AMC",
-   "status": "PENDING",
-   "eps_est": 0.0675,
-   "rev_est": "$35.25M",
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — công ty thông báo 28/12 sẽ báo Q4 + cả năm FY2026 ngày 11/01/2027 sau đóng cửa. Kỳ vọng EPS ~$0,07, doanh thu ~$35,25M. Vốn hóa nhỏ, chưa có vùng duyệt — chỉ theo dõi, không phải 💎."
+   "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được kết quả mới; kỳ vọng EPS/doanh thu chưa xác minh. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "UCFI",
@@ -64,7 +86,7 @@
    "eps_est": null,
    "rev_est": null,
    "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$288M), chưa có vùng duyệt — chỉ theo dõi."
+   "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được kết quả mới; kỳ vọng EPS/doanh thu chưa xác minh. Vốn hóa nhỏ (~$288M), chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "YCBD",
@@ -76,17 +98,6 @@
    "rev_est": "$5.71M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — 10-K FY2026 nộp trễ (12b-25 ngày 29/12), số sơ bộ FY2026: doanh thu $22,0M (+14,7%), lỗ hoạt động $3,1M; chưa có EPS Q4 chính thức. Kỳ vọng EPS −$0,09, doanh thu $5,71M. Vốn hóa rất nhỏ, chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
-   "ticker": "CAAS",
-   "name": "China Automotive Systems, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 BMO",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ (BMO, trước giờ mở) — nạp trước tối 29/12. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "TAYD",
@@ -155,17 +166,6 @@
    "price_after": 0.6135,
    "essence": "Lỗ Q4 FY2026 $18,3M do chi G&A vọt lên $10,3M (phí pháp lý + tranh chấp ĐHĐCĐ 2026); chưa có doanh thu sản phẩm, điểm nhìn là FDA + topline Q1/2027. After-hours 15:37 PT 29/12 $0,6135 (−13,98% so với đóng cửa $0,7132), thanh khoản mỏng.",
    "audio": "earnings-avxl-2026-12-29.mp3"
-  },
-  {
-   "ticker": "ENGN",
-   "name": "enGene Therapeutics Inc.",
-   "date": "2026-12-28",
-   "when": "T2 28/12 BMO",
-   "status": "PENDING",
-   "eps_est": -0.47,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — lịch 28/12 là ước tính, chưa xác minh được kết quả FY2026 công bố. Kỳ vọng EPS −$0,47; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA. Chưa có vùng duyệt — chỉ theo dõi."
   }
  ],
  "playlist": {
