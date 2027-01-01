@@ -1,1 +1,46 @@
-{"regime": null, "pc": -0.85, "time": "2027-01-01T13:27:08.319377-08:00"}
+{
+ "regime": null,
+ "pc": -0.85,
+ "time": "2027-01-01T13:27:08.319377-08:00",
+ "signal_score": {
+  "updated": "2027-01-01",
+  "by_type": {
+   "bounce": {
+    "n": 2910,
+    "winrate": 32.5,
+    "avg_ret": -0.06
+   },
+   "bounce_watch": {
+    "n": 613,
+    "winrate": 49.9,
+    "avg_ret": -0.07
+   },
+   "capitulation": {
+    "n": 166,
+    "winrate": 25.9,
+    "avg_ret": -0.8
+   },
+   "gap": {
+    "n": 2008,
+    "winrate": 46.3,
+    "avg_ret": 0.46
+   },
+   "money_flow": {
+    "n": 642,
+    "winrate": 53.0,
+    "avg_ret": 0.5
+   },
+   "reversal": {
+    "n": 427,
+    "winrate": 38.4,
+    "avg_ret": -0.71
+   },
+   "urgent": {
+    "n": 59,
+    "winrate": 32.2,
+    "avg_ret": -0.61
+   }
+  },
+  "line": "🎓 Điểm signal 30 ngày: bounce 33% (946/2910, -0.1% TB) • bounce_watch 50% (306/613, -0.1% TB) • capitulation 26% (43/166, -0.8% TB) • gap 46% (930/2008, +0.5% TB) • money_flow 53% (340/642, +0.5% TB) • reversal 38% (164/427, -0.7% TB) • urgent 32% (19/59, -0.6% TB)"
+ }
+}
