@@ -1,17 +1,6 @@
 {
  "entries": [
   {
-   "ticker": "ENGN",
-   "name": "enGene Therapeutics Inc.",
-   "date": "2027-01-04",
-   "when": "T2 04/01 BMO (ước tính)",
-   "status": "PENDING",
-   "eps_est": -0.4869,
-   "rev_est": null,
-   "implied": "±18.88%",
-   "note": "⏳ CHỜ KẾT QUẢ — lịch 04/01/2027 là ước tính, chưa công ty xác nhận. Kỳ vọng EPS −$0,49; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA. Chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "DRVN",
    "name": "Driven Brands Holdings Inc.",
    "date": "2027-01-04",
@@ -21,6 +10,28 @@
    "rev_est": "$516.73M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — lịch 04/01/2027 là ước tính, giờ chưa xác nhận. Kỳ vọng EPS $0,28, doanh thu $516,73M. Điểm nhìn: báo cáo Q3/2026 bị hoãn do điều chỉnh lại sổ sách. Chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "DJCO",
+   "name": "Daily Journal Corporation",
+   "date": "2027-01-04",
+   "when": "T2 04/01 (giờ chưa xác nhận)",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — nạp trước tối 01/01; lịch 04/01/2027 là ước tính, giờ chưa xác nhận. Kỳ vọng EPS/doanh thu chưa xác minh được. Vốn hóa ~$594M (31/12), chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "ENGN",
+   "name": "enGene Therapeutics Inc.",
+   "date": "2027-01-04",
+   "when": "T2 04/01 BMO (ước tính)",
+   "status": "PENDING",
+   "eps_est": -0.4869,
+   "rev_est": null,
+   "implied": "±18.88%",
+   "note": "⏳ CHỜ KẾT QUẢ — lịch 04/01/2027 là ước tính, chưa công ty xác nhận. Kỳ vọng EPS −$0,49; chưa có doanh thu. Điểm nhìn: detalimogene (LEGEND) + tiến độ BLA FDA. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "LMNR",
@@ -67,17 +78,6 @@
    "note": "⏳ CHỜ KẾT QUẢ — ngày 31/12 là ước tính lịch, chưa xác minh công bố earnings; điểm thật: Nasdaq gia hạn niêm yết tới 26/02/2027 (quyết định 30/12), BDO làm kiểm toán 2026, hạn nộp 10-K 2025 là 29/01/2027. Kỳ vọng EPS $0,26. Chưa có vùng duyệt — chỉ theo dõi."
   },
   {
-   "ticker": "CAAS",
-   "name": "China Automotive Systems, Inc.",
-   "date": "2026-12-30",
-   "when": "T4 30/12 BMO",
-   "status": "PENDING",
-   "eps_est": null,
-   "rev_est": null,
-   "implied": null,
-   "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được kết quả mới; kỳ vọng EPS/doanh thu chưa xác minh. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
-  },
-  {
    "ticker": "UCFI",
    "name": "CN Healthy Food Tech Group Corp.",
    "date": "2026-12-30",
@@ -98,6 +98,17 @@
    "rev_est": "$5.71M",
    "implied": null,
    "note": "⏳ CHỜ KẾT QUẢ — 10-K FY2026 nộp trễ (12b-25 ngày 29/12), số sơ bộ FY2026: doanh thu $22,0M (+14,7%), lỗ hoạt động $3,1M; chưa có EPS Q4 chính thức. Kỳ vọng EPS −$0,09, doanh thu $5,71M. Vốn hóa rất nhỏ, chưa có vùng duyệt — chỉ theo dõi."
+  },
+  {
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "date": "2026-12-30",
+   "when": "T4 30/12 BMO",
+   "status": "PENDING",
+   "eps_est": null,
+   "rev_est": null,
+   "implied": null,
+   "note": "⏳ CHỜ KẾT QUẢ — chưa xác minh được kết quả mới; kỳ vọng EPS/doanh thu chưa xác minh. Vốn hóa nhỏ (~$126M), chưa có vùng duyệt — chỉ theo dõi."
   },
   {
    "ticker": "TAYD",
